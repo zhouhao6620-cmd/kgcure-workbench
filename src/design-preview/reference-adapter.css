@@ -190,13 +190,13 @@
 .sp-refined-config :is(input,textarea,select):disabled { background:#f3f4f6; color:#7a8493; cursor:default; }
 @media(max-width:699px) { .sp-chain-node > div > button { padding:0; } .sp-chain-node button > span { font-size:12px; } }
 /* Agent identity and open reading rhythm, informed by DeepSeek and the X independent demo. */
-.sp-agent-identity { display:flex; align-items:center; gap:10px; padding:2px 0; margin:0 0 18px; }
+.sp-agent-identity { display:flex; align-items:center; gap:6px; padding:2px 0; margin:0 0 18px; }
 .sp-agent-identity > img { width:40px; height:44px; object-fit:contain; flex-shrink:0; }
 .sp-agent-identity > .sp-conversation-skill-icon { color:var(--ds-primary); stroke-width:1.2; }
 .sp-agent-identity > div { min-width:0; }
 .sp-agent-identity > div > div { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .sp-agent-identity strong { font-size:14px; line-height:22px; font-weight:600; color:#252b35; }
-.sp-agent-identity > div > span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; line-height:20px; color:#9098a4; margin-top:3px; }
+.sp-agent-identity > div > span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; line-height:20px; color:#9098a4; margin-top:1px; }
 .sp-task-summary { border:0; border-radius:0; border-bottom:1px solid #eceef2; margin-bottom:20px; }
 .sp-task-summary summary { padding:8px 0 12px; color:#8a939f; }
 .sp-task-summary summary strong { font-size:14px; font-weight:400; color:#7e8794; }
