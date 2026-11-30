@@ -38,10 +38,8 @@ export function MyFavorites({ kind, items, onNavigate, onFavorite, onToast }) {
         {managing ? '完成' : '管理收藏'}
       </Button>
     </header>
-    <div className="files-library-toolbar">
-      <Tabs className="ds-detail-tabs files-library-tabs" items={tabItems} value={kind}
-        onChange={next => onNavigate('/workspace/my-favorites' + (next === 'agent' ? '?kind=agent' : ''))} ariaLabel="收藏类型"/>
-    </div>
+    <Tabs className="sp-filter-chips ds-pill-tabs favorites-tabs" items={tabItems} value={kind}
+      onChange={next => onNavigate('/workspace/my-favorites' + (next === 'agent' ? '?kind=agent' : ''))} ariaLabel="收藏类型"/>
     {visible.length ? <ul className={`favorites-grid ${isSkill ? 'sp-skill-grid' : 'sp-agent-grid'}`}
       aria-label={isSkill ? '收藏的 Skill' : '收藏的 Agent'}>
       {visible.map(item => <li className="favorites-card" key={item.id}>

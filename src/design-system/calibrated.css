@@ -302,10 +302,11 @@
 .billing-plan-name { color: var(--ds-primary); }
 .billing-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .billing-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
-.sp-design-app .approval-filters .tab { height: var(--ds-filter-height, 36px); min-height: var(--ds-filter-height, 36px); padding: 0 var(--ds-filter-inline-padding, 16px); border: 0; border-radius: 999px; background: var(--ds-nav-selected); color: var(--ds-secondary); font-size: 14px; line-height: 22px; font-weight: 500; }
-.sp-design-app .approval-filters .tab.is-active { background: var(--ds-ink); color: white; font-weight: 600; }
-.approval-filters .tab.is-active::after { content: none; }
-.approvals-view .approval-filters { border-bottom: 0; margin-bottom: 16px; }
+.sp-design-app .ds-pill-tabs { border-bottom: 0; }
+.sp-design-app .ds-pill-tabs .tab { height: var(--ds-filter-height, 36px); min-height: var(--ds-filter-height, 36px); padding: 0 var(--ds-filter-inline-padding, 16px); border: 0; border-radius: 999px; background: var(--ds-nav-selected); color: var(--ds-secondary); font-size: 14px; line-height: 22px; font-weight: 500; }
+.sp-design-app .ds-pill-tabs .tab.is-active { background: var(--ds-ink); color: white; font-weight: 600; }
+.sp-design-app .ds-pill-tabs .tab.is-active::after { content: none; }
+.approvals-view .approval-filters { margin-bottom: 16px; }
 .ds-document-empty-art {display:grid;place-items:center;width:92px;height:74px;margin:0}
 .ds-document-empty-art svg {grid-area:1/1;width:68px;height:76px;fill:#f7f8fa;color:#b9c1cc}
 .ds-document-empty-art svg:first-child {transform:translate(11px,3px) rotate(10deg);fill:#f0f3f7;color:#ced6df}
@@ -320,7 +321,6 @@
   .billing-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
-.sp-design-app .approval-filters .tab.is-active::after { display: none; }
 .business-workspace .profile-view :is(.info-row, .avatar-row) .sp-button { --sp-secondary: var(--ds-primary); font-weight: 400; }
 .quota-analysis .stat-card { border: 0; background: transparent; padding-inline: 0; min-width: 0; }
 .quota-analysis .chart-block { border: 0; background: transparent; }

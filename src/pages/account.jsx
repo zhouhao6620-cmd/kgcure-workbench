@@ -565,7 +565,7 @@ export function Approvals({ incoming = [], outgoing = [], onResolve, onFiles }) 
   return (
     <div className="view acct-view account-flat approvals-view">
       <header className="acct-head"><h1>我的审批</h1><p>查看发起的下载申请和待处理审批。</p></header>
-      <Tabs className="sp-filter-chips approval-filters" ariaLabel="下载审批" items={['我发起的', '待我审批']} value={tab} onChange={setTab} />
+      <Tabs className="sp-filter-chips ds-pill-tabs approval-filters" ariaLabel="下载审批" items={['我发起的', '待我审批']} value={tab} onChange={setTab} />
       <div className="billing-records" role="tabpanel" aria-label={tab}>
         {records.length ? <ul className="workApprovalList">{records.map(request => {
           const status = APPROVAL_STATUS[request.status];

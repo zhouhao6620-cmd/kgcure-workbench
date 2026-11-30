@@ -202,7 +202,7 @@ body:has(.bu-page) { min-width: 0; }
 .bu-page .bu-period-tabs > .tab.is-active { background: var(--ds-ink); color: #fff; font-weight: 600; }
 .bu-page .bu-period-tabs > .tab.is-active::after { content: none; }
 .bu-page .bu-record-tabs { margin: 8px 0 16px; }
-.business-workspace :is(.approvals-view .approval-filters, .files-library .files-library-tabs, .bu-page .bu-view-tabs, .bu-page .bu-record-tabs) { margin-top: calc(24px + 6px); }
+.business-workspace :is(.approvals-view .approval-filters, .files-library .files-library-tabs, .favorites-library .favorites-tabs, .bu-page .bu-view-tabs, .bu-page .bu-record-tabs) { margin-top: calc(24px + 6px); }
 
 .bu-donut-figure figcaption strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bu-analysis-notes { margin-top: 16px; }
