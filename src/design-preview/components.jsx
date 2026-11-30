@@ -35,6 +35,14 @@ export function IconButton({ label, children, className, ...props }) {
  return <button type="button" title={tooltip ? undefined : label} aria-label={label} data-tooltip={tooltip ? text : undefined} className={cx("sp-icon-button", tooltip && "sp-deepseek-action", isShare && "sp-share-action", className)} {...props}>{icon}</button>;
 }
 
+export function AttachmentChip({ name, onRemove }) {
+ return <span className="sp-attachment">
+  <FileText size={14} aria-hidden="true"/>
+  <span title={name}>{name}</span>
+  {onRemove && <IconButton label={"移除附件 " + name} onClick={onRemove}><X size={12} aria-hidden="true"/></IconButton>}
+ </span>;
+}
+
 function CapabilityGlyph({ design, size = 20, ...props }) {
  return <svg width={size} height={size} viewBox={design.viewBox} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} data-capability-glyph="" strokeWidth={design.strokeWidth}>
   {design.shapes.map(([tag, attributes], index) => createElement(tag, { ...attributes, key: index }))}
@@ -299,7 +307,7 @@ export function Composer({ chat = false, draft, onDraft, model, onModel, ability
   return <div className={cx("sp-compose-block", chat ? "sp-compose-chat" : "sp-compose-home", annotate && "sp-measured")} ref={wrapper} data-measure={chat ? "输入框 776 × 124px" : "首页输入框 776 × 176px"}>
     <form className="sp-composer" onSubmit={send} aria-label={chat ? "对话输入框" : "创建任务输入框"}>
       <textarea ref={input} value={draft} onChange={event => onDraft(event.target.value)} rows={2} aria-label={inputLabel || (chat ? "继续对话" : "输入科研问题")} placeholder={placeholder || (chat ? "继续描述你的问题，或补充研究材料…" : "描述你的科研问题，或上传已有的研究资料…")} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form.requestSubmit(); } }} />
-      {attachments.length > 0 && <div className="sp-attachments">{attachments.map(file => <span className="sp-attachment" key={file.id}><FileText size={14} /><span title={file.name}>{file.name}</span><IconButton label={"移除附件 " + file.name} onClick={() => onRemove(file.id)}><X size={12} /></IconButton></span>)}</div>}
+      {attachments.length > 0 && <div className="sp-attachments">{attachments.map(file => <AttachmentChip key={file.id} name={file.name} onRemove={() => onRemove(file.id)} />)}</div>}
       {configuration}
       <div className="sp-composer-tools"><div className="sp-composer-left"><div className="sp-picker-anchor">
         <IconButton label="添加附件" className="sp-attachment-icon" aria-haspopup="menu" aria-expanded={open === "attachment"}
@@ -427,7 +435,7 @@ export function AgentParameters({ item, initialTopic, onRun, locked = false }) {
     <div className="sp-agent-config-grid"><label className="sp-field"><span>主要结局 <span className="sp-required">*</span></span><input disabled={locked} aria-label="Agent 主要结局" value={outcome} onChange={e=>setOutcome(e.target.value)} aria-invalid={error&&!outcome.trim()}/></label><label className="sp-field"><span>文献范围</span><select disabled={locked} aria-label="Agent 文献范围" value={range} onChange={e=>setRange(e.target.value)}><option>近 5 年</option><option>近 10 年</option><option>不限时间</option></select></label></div>
     <p className="sp-config-field-hint">以上为系统建议，请按实际研究问题核对。</p>
     <div className="sp-config-material-label">研究资料 <span>可选</span></div>
-    {material ? <div className="sp-config-material-file"><FileText size={20}/><span>{material}</span><button type="button" disabled={locked} aria-label="移除任务配置附件" onClick={()=>setMaterial("")}><X size={14}/></button></div> : <label className="sp-config-upload"><Upload size={20}/><span>上传文件</span><input disabled={locked} type="file" aria-label="Agent 研究资料" onChange={e=>setMaterial(e.target.files[0]?.name || "")}/></label>}
+    {material ? <div className="sp-attachments sp-config-attachments"><AttachmentChip name={material} onRemove={locked ? undefined : () => setMaterial("")} /></div> : <label className="sp-config-upload"><Upload size={20}/><span>上传文件</span><input disabled={locked} type="file" aria-label="Agent 研究资料" onChange={e=>setMaterial(e.target.files[0]?.name || "")}/></label>}
 
     {error&&<p className="sp-field-error" role="alert">请补齐研究问题、研究对象、干预与对照和主要结局。</p>}
     <footer className="sp-parameter-foot"><button type="submit" disabled={locked} className="sp-button sp-button-primary">{locked?"配置已确认":"确认配置并继续"}</button><span>已填写 {filled} / 4 项必填信息</span></footer>

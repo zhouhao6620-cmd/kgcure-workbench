@@ -15,8 +15,15 @@ export function ThinkingSummary({children,expanded,onToggle,label="已思考",du
  const [localOpen,setOpen]=useState(false); const open=expanded ?? localOpen;
  return <section className="sp-think sp-initial-think" aria-label="问题理解摘要"><button type="button" aria-expanded={open} onClick={()=>onToggle?onToggle():setOpen(!open)}><Sparkles size={16}/><strong>{label}</strong><span className="sp-think-time">{duration}</span><ChevronDown size={14}/></button>{open&&<div>{children || <><p>已识别研究对象、干预与心血管结局。先确认研究目标，再补充研究范围，便于选择后续任务。</p><small>处理摘要示例</small></>}</div>}</section>;
 }
+export function conversationCapabilityName(item) {
+ return item.name.replace(/\s+(?:Skill|Agent)$/i, '');
+}
 export function AgentIdentity({ item, description }) {
- return <div className="sp-agent-identity"><img src={sitePath("/design-preview/agent-robot.webp")} alt=""/><div><div><strong>{item.name}</strong></div><span>{description}</span></div></div>;
+ return <div className="sp-agent-identity">
+  {item.kind === 'skill' ? <SkillGlyph size={32} className="sp-conversation-skill-icon"/>
+   : <img src={sitePath("/design-preview/agent-robot.webp")} alt=""/>}
+  <div><div><strong>{conversationCapabilityName(item)}</strong></div>{description && <span title={description}>{description}</span>}</div>
+ </div>;
 }
 export function IntentConfirmation({ onChoose, selected = null, locked = false }) {
  const choices=[{label:'系统评价与 Meta 分析',description:'整理 GLP-1 与心血管结局的证据'},{label:'识别关键危险因素',description:'识别与治疗结局相关的关键因素'},{label:'比较治疗效果',description:'梳理不同方案的效果与证据差异'}];

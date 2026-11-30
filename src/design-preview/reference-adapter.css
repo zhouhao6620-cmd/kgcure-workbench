@@ -102,9 +102,7 @@
 .sp-refined-config .sp-config-upload { margin-top:6px; margin-bottom:16px; padding:16px; height:84px; min-height:84px; }
 .sp-refined-config .sp-config-upload > span { font-size:14px; line-height:22px; }
 .sp-refined-config .sp-config-upload small { font-size:12px; line-height:20px; margin-top:3px; }
-.sp-config-material-file { display:flex; align-items:center; gap:8px; padding:12px; margin:6px 0 16px; border:1px solid #dce1e8; background:#fff; border-radius:6px; }
-.sp-config-material-file > span { flex:1; min-width:0; overflow-wrap:anywhere; font-size:12px; }
-.sp-config-material-file button { border:0; background:transparent; color:#7c8593; padding:4px; }
+.sp-refined-config .sp-config-attachments { margin-top:8px; padding:3px; margin-inline:-3px; }
 .sp-config-extra { margin-bottom:16px; }
 .sp-config-extra summary { display:flex; align-items:center; cursor:pointer; font-size:14px; line-height:22px; color:#626873; list-style:none; }
 .sp-config-extra summary::-webkit-details-marker { display:none; }
@@ -194,10 +192,11 @@
 /* Agent identity and open reading rhythm, informed by DeepSeek and the X independent demo. */
 .sp-agent-identity { display:flex; align-items:center; gap:10px; padding:2px 0; margin:0 0 18px; }
 .sp-agent-identity > img { width:40px; height:44px; object-fit:contain; flex-shrink:0; }
+.sp-agent-identity > .sp-conversation-skill-icon { color:var(--ds-primary); stroke-width:1.2; }
 .sp-agent-identity > div { min-width:0; }
 .sp-agent-identity > div > div { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .sp-agent-identity strong { font-size:14px; line-height:22px; font-weight:600; color:#252b35; }
-.sp-agent-identity > div > span { display:block; font-size:12px; line-height:20px; color:#9098a4; margin-top:3px; }
+.sp-agent-identity > div > span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; line-height:20px; color:#9098a4; margin-top:3px; }
 .sp-task-summary { border:0; border-radius:0; border-bottom:1px solid #eceef2; margin-bottom:20px; }
 .sp-task-summary summary { padding:8px 0 12px; color:#8a939f; }
 .sp-task-summary summary strong { font-size:14px; font-weight:400; color:#7e8794; }
@@ -447,6 +446,9 @@
 .sp-agent-config-grid + .sp-config-material-label { margin-top:16px; }
 .sp-design-app .sp-agent-config .sp-config-material-label + .sp-config-upload { margin-top:8px; }
 .sp-design-app :is(.sp-agent-config,.sp-config-v5) .sp-config-upload:hover { border-color:var(--sp-input-hover); color:var(--sp-blue); }
+.sp-design-app .sp-refined-config .sp-field :is(input,textarea):not(:disabled,[aria-invalid="true"]):is(:hover,:focus) { border-color:var(--ds-primary); }
+.sp-design-app .sp-refined-config .sp-field :is(input,textarea):focus { box-shadow:none; }
+.sp-design-app .sp-refined-config .sp-config-upload:has(input:enabled):is(:hover,:focus-within) { border-color:var(--ds-primary); color:var(--ds-primary); outline:none; }
 /* Six-step compact track; preserve icons/labels without secondary descriptions. */
 .sp-intent-prompts h4 { color:#17191e; font-weight:600; }
 .sp-compact-track > ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); min-height:0; gap:10px; margin:0 0 12px; padding:12px 16px; box-shadow:none; }
@@ -495,11 +497,11 @@
  .sp-source-delivery-card { padding:12px; gap:8px; }
 }
 .sp-message-capability { font-size:14px; line-height:22px; }
-.sp-agent-identity > img, .sp-config-robot { width:48px; height:52px; object-fit:contain; }
+.sp-agent-identity > :is(img,.sp-conversation-skill-icon), .sp-config-robot { width:48px; height:52px; object-fit:contain; }
 .sp-task-summary { border-bottom:0; }
 .sp-source-delivery-card { height:var(--ds-delivery-card-height); min-height:var(--ds-delivery-card-height); padding:12px; overflow:hidden; }
 .sp-delivery-main { overflow:hidden; }
-@media(max-width:699px) { .sp-agent-identity > img, .sp-config-robot { width:40px; height:44px; } }
+@media(max-width:699px) { .sp-agent-identity > :is(img,.sp-conversation-skill-icon), .sp-config-robot { width:40px; height:44px; } }
 
 .sp-recommendation-group > h4 { align-items:flex-start; margin-bottom:12px; }
 .sp-recommendation-group > h4 > :is(svg,img) { flex-shrink:0; margin-top:2px; }

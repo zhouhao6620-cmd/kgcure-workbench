@@ -2,6 +2,20 @@ export const capabilityDemoTitle = '能力&案例演示交互';
 export const capabilityDemoPrefix = '/workspace/chats/demo-';
 export const capabilityDemoPath = id => capabilityDemoPrefix + id;
 
+export const researchConversationDemos = [
+  {
+    id: 'agent-flow-demo', title: 'Agent全流程演示', ability: '35a3e188211447888f499c11d0b90345', readOnly: true,
+    values: ['宫颈癌肝转移预后', '围绕接受初始治疗的患者，梳理随访期间肝转移相关的研究问题。',
+      '以公开数据和既有文献为候选资料，核对样本与随访字段。', '比较预后相关因素分析与风险预测的可行性。',
+      '优先确认变量、结局和缺失情况，再决定分析方法。'],
+  },
+  {
+    id: 'skill-flow-demo', title: 'Skill全流程演示', ability: 'sci-paper-evidence-review', readOnly: true,
+    values: ['核对一篇示例论文的主要结局、报告口径和原文位置。', '示例论文（演示材料）'],
+    attachment: '论文正文（演示材料）.pdf',
+  },
+];
+
 export const capabilityDemos = {
   'sci-paper-evidence-review': {
     request: '请精读这篇免疫治疗临床研究，重点核对疗效和安全性结果，标明每条证据在原文中的位置。',

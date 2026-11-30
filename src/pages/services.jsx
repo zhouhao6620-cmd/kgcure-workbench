@@ -14,6 +14,7 @@ import { HighlightedTitle } from "../design-system/Typography.jsx";
 import { Pagination } from "../design-system/Pagination.jsx";
 import "../design-system/drawing.css";
 import { DrawingControls } from "../design-system/DrawingControls.jsx";
+import { RECIPES, createRecipe, getRecipeName } from "../design-system/drawing-recipes.js";
 import { BusinessCases, TaskCaseGallery } from "../design-system/BusinessCases.jsx";
 import { CaseCoverCard } from "../design-system/CaseCoverCard.jsx";
 import { evidenceCases } from "../cases/evidence.js";
@@ -143,10 +144,7 @@ export function DrawingPage({ onOpenChat, onToast, onStart, showCaseType = false
   const [page,setPage]=useState(1);
   const [ratio, setRatio] = useState("自动");
   const [format, setFormat] = useState("自动");
-  const [color, setColor] = useState("自动");
-  const [style, setStyle] = useState("自动");
-  const [lang, setLang] = useState("自动");
-  const [bg, setBg] = useState("自动");
+  const [recipe, setRecipe] = useState(() => createRecipe(RECIPES[0]));
   const [value, setValue] = useState("");
 
   const list = cat === "全部" ? DRAW_CASES : DRAW_CASES.filter((item) => item.cat === cat);
@@ -160,9 +158,10 @@ export function DrawingPage({ onOpenChat, onToast, onStart, showCaseType = false
         <p className="svc-sub ds-one-line" title="描述研究内容，绘制机制图、医学示意图与图文摘要。">描述研究内容，绘制机制图、医学示意图与图文摘要。</p>
         <div className="ds-drawing-studio">
 
-        <DrawingControls values={{ratio,format,color,style,lang,bg}} onChange={(key,value)=>({ratio:setRatio,format:setFormat,color:setColor,style:setStyle,lang:setLang,bg:setBg})[key](value)}/>
-        <BoundComposer value={value} onChange={setValue} placeholder="描述想绘制的科研图片" inputLabel="描述想绘制的科研图片" initialModel="image" showCapabilities={false} showSpace={false} onToast={onToast} onSubmit={data=>onStart({...data,origin:{scene:'drawing',configuration:{drawingType,ratio,format,color,style,lang,bg}}})}/>
+        <DrawingControls values={{ratio,format}} onChange={(key,value)=>({ratio:setRatio,format:setFormat})[key](value)} recipe={recipe} onRecipeChange={setRecipe}/>
+        <BoundComposer value={value} onChange={setValue} placeholder="描述想绘制的科研图片" inputLabel="描述想绘制的科研图片" initialModel="image" showCapabilities={false} showSpace={false} onToast={onToast} onSubmit={data=>onStart({...data,origin:{scene:'drawing',configuration:{drawingType,ratio,format,recipe:getRecipeName(recipe),...recipe}}})}/>
         <div className="ds-drawing-modes" role="tablist" aria-label="绘图类型">{[['自由绘图','P01'],['医学机制图','M01'],['医学示意图','S01'],['图文摘要','G01']].map(([label,file])=><button type="button" role="tab" aria-selected={drawingType===label} key={label} onClick={()=>setDrawingType(label)}><span><img src={sitePath('/cases/'+file+'.webp')} alt=""/></span>{label}</button>)}</div>
+        <p className="ds-recipe-disclaimer">内容由 AI 生成，仅供参考</p>
         </div>
       </div>
 
@@ -187,7 +186,6 @@ export function DrawingPage({ onOpenChat, onToast, onStart, showCaseType = false
         <Pagination page={current} total={pageCount} onChange={setPage} label="绘图案例分页"/>
       </section>
 
-      {ratio || format || color ? null : null}
       <span className="sr-only">
         <ImageIcon size={1} />
         <Palette size={1} />

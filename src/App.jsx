@@ -50,8 +50,8 @@ import { BusinessHome } from "./design-system/BusinessHome.jsx";
 import { DesignPreview } from "./design-preview/DesignPreview.jsx";
 import { ReviewDocument } from './design-system/ReviewDocument.jsx';
 import { EVALUATION_PATH } from './content/review-capabilities.js';
-import { capabilityDemoPath, capabilityDemoPrefix, capabilityDemos, capabilityDemoTitle } from './content/capability-demos.js';
-import { ResearchConversation, makeSession } from './design-system/ResearchConversation.jsx';
+import { capabilityDemoPath, capabilityDemoPrefix, capabilityDemos, capabilityDemoTitle, researchConversationDemos } from './content/capability-demos.js';
+import { ResearchConversation, ResearchConversationDemo, makeSession } from './design-system/ResearchConversation.jsx';
 import { ResearchSpaces, ResearchSpaceSettings, applyResearchSpaceSettings, initialResearchSpaces, rememberOriginalSpaceDeletion, researchSpaceFiles, spaceMembers } from './design-system/ResearchSpaces.jsx';
 import { researchRecordFolderId, spaceMemberPreview, spaceOwnerId, spaceOwnerPreview, useSpaceDownloadRequests } from './design-system/space-access.js';
 import { ComposerSources } from './design-system/composer-sources.js';
@@ -553,7 +553,7 @@ export function App() {
   const [libraryFiles,setLibraryFiles]=useState(()=>{try{return JSON.parse(localStorage.getItem('kgcure-file-library-files-v1')||'[]');}catch{return [];}});
   const [historyOverrides,setHistoryOverrides]=useState(()=>{try{return JSON.parse(localStorage.getItem('kgcure-history-overrides')||'{}');}catch{return {};}});
   useEffect(()=>localStorage.setItem('kgcure-history-overrides',JSON.stringify(historyOverrides)),[historyOverrides]);
-  const visibleHistory=[...localSessions,...CONVERSATIONS].filter(item=>!historyOverrides[item.id]?.hidden).map(item=>({...item,title:historyOverrides[item.id]?.title||item.title}));
+  const visibleHistory=[...researchConversationDemos,...localSessions,...CONVERSATIONS].filter(item=>!historyOverrides[item.id]?.hidden).map(item=>({...item,title:historyOverrides[item.id]?.title||item.title}));
   useEffect(()=>{localStorage.setItem('kgcure-sessions-v2',JSON.stringify(localSessions));},[localSessions]);
   useEffect(()=>{localStorage.setItem('kgcure-spaces-v2',JSON.stringify(spaces));},[spaces]);
   useEffect(()=>{localStorage.setItem('kgcure-file-library-files-v1',JSON.stringify(libraryFiles));},[libraryFiles]);
@@ -920,6 +920,9 @@ export function App() {
     };
     if (demo) return <CapabilityDemo key={id} item={demoItem} demo={demo} delivery={delivery} onExit={exitCapabilityDemo}
       onToast={showToast} onRun={() => runCapability(demoItem)}/>;
+    const conversationDemo = researchConversationDemos.find(item => item.id === id);
+    if (conversationDemo) return <ResearchConversationDemo key={id} definition={conversationDemo} tier={tier}
+      onRequireCapability={requireCapabilityAccess} onNavigate={navigate} delivery={delivery}/>;
     if(session)return <ResearchConversation key={id} session={session} tier={tier} onRequireCapability={requireCapabilityAccess} onUpdate={next=>setLocalSessions(items=>items.map(x=>x.id===next.id?{...next,updatedAt:Date.now()}:x))} onNavigate={navigate} delivery={delivery}/>;
     if (id === "e9dd87e0-b232-479d-b0a9-5ba249a76a78") return <DrawingChat onToast={showToast} delivery={delivery} />;
     if (id === "d00e51b8-6552-4d64-9042-9c537a7f8c61") {
