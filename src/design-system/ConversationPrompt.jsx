@@ -20,11 +20,11 @@ export function ConversationPrompt({ title, description, prefix, badge, outlined
 }
 
 export function FollowUpHeading({ as: Heading = 'h4' }) {
-  return <Heading className="ds-followup-heading"><MessageSquare size={18} aria-hidden="true"/>继续问</Heading>;
+  return <Heading className="ds-followup-heading"><MessageSquare size={18} aria-hidden="true"/>你可以，继续这样问</Heading>;
 }
 
 export function FollowUpQuestions({ questions, onChoose, outlined = false }) {
-  return <section className="ds-chat-followups" aria-label="继续问">
+  return <section className="ds-chat-followups" aria-label="你可以，继续这样问">
     <FollowUpHeading/>
     <div className="ds-chat-prompts">
       {questions.map(question => <ConversationPrompt key={question} title={question} outlined={outlined} onChoose={() => onChoose(question)}/>)}
