@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  Building2, ClipboardCheck, FlaskConical, Gift, GraduationCap, Hospital, Microscope, Upload,
+  Building2, ClipboardCheck, Eye, EyeOff, FlaskConical, Gift, GraduationCap, Hospital, LockKeyhole, Microscope, Upload,
 } from 'lucide-react';
-import { Button } from '../design-preview/components.jsx';
+import { Button, IconButton } from '../design-preview/components.jsx';
 import { WorkspaceSelect } from '../design-system/WorkspaceSelect.jsx';
 import './personal-verification.css';
 
@@ -28,6 +28,7 @@ export function PersonalVerification({ onSubmit }) {
   const [role, setRole] = useState('');
   const [roleDetail, setRoleDetail] = useState('');
   const [proofName, setProofName] = useState('');
+  const [showId, setShowId] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState(null);
 
@@ -48,7 +49,11 @@ export function PersonalVerification({ onSubmit }) {
   function submit(event) {
     event.preventDefault();
     const { elements } = event.currentTarget;
+    const realName = elements.realName.value.trim();
+    const idNumber = elements.idNumber.value.trim();
     onSubmit({
+      realName: realName ? Array.from(realName)[0] + '*' : '',
+      idNumber: idNumber ? idNumber[0] + '*'.repeat(Math.max(0, idNumber.length - 2)) + idNumber.at(-1) : '',
       organization: [organization, elements.institutionName.value.trim()].filter(Boolean).join(' · '),
       role: [role, roleDetail].filter(Boolean).join(' · '),
     });
@@ -113,6 +118,27 @@ export function PersonalVerification({ onSubmit }) {
           </label>
           {error?.field === 'proof' && <small id="verification-error-proof" className="verification-error" role="alert">{error.message}</small>}
         </div>
+      </section>
+
+      <section className="verification-section" aria-labelledby="verification-real-name">
+        <div className="verification-section-heading">
+          <h2 id="verification-real-name">实名认证</h2><span>选填</span>
+        </div>
+        <div className="verification-fields">
+          <div className="sp-field verification-field">
+            <input name="realName" aria-label="姓名" placeholder="请输入姓名" maxLength={50} />
+          </div>
+          <div className="sp-field verification-field">
+            <div className="verification-id-control">
+              <input name="idNumber" aria-label="身份证号" type={showId ? 'text' : 'password'}
+                placeholder="请输入身份证号" maxLength={18} />
+              <IconButton label={showId ? '隐藏身份证号' : '显示身份证号'} onClick={() => setShowId(value => !value)}>
+                {showId ? <EyeOff size={17} aria-hidden="true"/> : <Eye size={17} aria-hidden="true"/>}
+              </IconButton>
+            </div>
+          </div>
+        </div>
+        <p className="verification-privacy"><LockKeyhole size={14} aria-hidden="true"/><span>根据相关法律法规政策，需要您完成实名认证，认证信息不会公开展示</span></p>
       </section>
 
       <div className="verification-actions verification-actions-end">

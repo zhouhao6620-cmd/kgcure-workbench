@@ -5,13 +5,22 @@
 }
 
 .verification-head { margin-bottom: 36px; }
+.business-workspace .ds-secondary-scroll .verification-head.acct-head h1 {
+  font-size: var(--ds-first-level-title-size);
+  line-height: var(--ds-first-level-title-line);
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
 .business-workspace .verification-head.acct-head > p { white-space: normal; }
 .business-workspace .verification-head.acct-head .verification-reward {
   display: flex;
   align-items: center;
   gap: 8px;
   color: #926b2d;
-  font-size: 14px;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
 }
 
 .verification-form {
@@ -74,6 +83,12 @@
 }
 .verification-view .verification-institution { margin-top: 16px; width: calc((100% - var(--verification-field-gap)) / 2); }
 
+.verification-id-control { position: relative; }
+.verification-id-control > button { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); }
+.verification-view .verification-id-control input { padding-right: 40px; }
+.verification-privacy { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; color: var(--sp-danger); font-size: 12px; line-height: 20px; }
+.verification-privacy svg { flex: none; margin-top: 3px; }
+
 .verification-upload {
   position: relative;
   display: flex;
@@ -111,6 +126,7 @@
 
 @media (max-width: 699px) {
   .verification-head { margin-bottom: 28px; }
+  .business-workspace .ds-secondary-scroll .verification-head.acct-head h1 { font-size: 26px; line-height: 38px; }
   .verification-form { gap: 28px; }
   .verification-organizations { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .verification-fields { grid-template-columns: minmax(0, 1fr); }

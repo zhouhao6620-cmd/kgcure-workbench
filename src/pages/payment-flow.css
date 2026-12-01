@@ -1,0 +1,244 @@
+/* Payment and invite-to-pay flow. Receipts use a fine warm outline; checkout remains unchanged. */
+.ds-checkout .order-alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  min-height: 28px;
+  height: auto;
+  margin: 14px auto 0;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: transparent;
+  color: var(--ds-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-checkout .order-alt > span { text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ds-checkout .order-alt > svg { flex: none; }
+.ds-checkout .order-alt:hover { background: transparent; color: var(--ds-primary-hover); }
+.ds-checkout .order-alt:hover > span,
+.ds-checkout .order-alt:focus-visible > span { text-decoration: underline; }
+.ds-checkout .order-alt:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+
+.checkout-selected-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-card);
+  background: #fff;
+}
+.checkout-selected-plan-copy { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+.checkout-selected-plan-copy strong { color: var(--ds-ink); font-size: 16px; line-height: 24px; font-weight: 600; }
+.checkout-selected-plan-copy span { color: var(--ds-secondary); font-size: 14px; line-height: 22px; }
+.checkout-selected-plan .text-link { flex: none; color: var(--ds-primary); font-size: 14px; font-weight: 500; text-decoration: none; }
+.checkout-selected-plan .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The currency mark reads as a unit, not part of the number. Unify its optical size on every payment surface. */
+.pay-currency,
+.proxy-invite-currency,
+.ipay-currency { display: inline-block; margin-right: 2px; font-size: .56em; line-height: 1; font-weight: 500; letter-spacing: 0; vertical-align: baseline; }
+
+.order-total > strong,
+.proxy-invite-total > strong,
+.ipay-bill-total > strong { display: inline-flex; align-items: baseline; justify-content: flex-end; }
+
+@media (max-width: 1023px) {
+  .ds-checkout .order-card { position: relative; }
+}
+
+.proxy-preview-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 0;
+  color: var(--ds-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.proxy-preview-link-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+  color: var(--ds-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.proxy-preview-link-row a:hover { color: var(--ds-primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+.proxy-preview-link-row a:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+
+/* ---------- Invite dialog: a small outlined receipt ---------- */
+.sp-modal.proxy-invite-dialog { position: relative; isolation: isolate; width: 520px; background: #fff; }
+.proxy-invite-dialog .sp-modal-header h2 { font-size: 18px; line-height: 26px; font-weight: 550; }
+.proxy-invite-bill { position: relative; isolation: isolate; overflow: hidden; padding: 18px 20px 16px; border: 1px solid #ead9b8; border-radius: 16px; background: linear-gradient(160deg, #fffbf2, #fdf5e4 62%, #fffdf8); }
+.proxy-invite-bill::before,
+.ipay-bill::before { content: ''; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(127deg, rgb(154 113 34 / 10%) 0 1px, transparent 1px 13px); mask-image: linear-gradient(135deg, #000 0%, rgb(0 0 0 / 42%) 18%, transparent 44%); pointer-events: none; }
+.proxy-invite-bill-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.proxy-invite-bill-head > span:first-child { color: #a17837; font-size: 12px; line-height: 20px; letter-spacing: .12em; }
+.proxy-invite-stamp { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: #f6e7c8; color: #8c6222; font-size: 12px; line-height: 20px; }
+.proxy-invite-bill-rows { display: grid; gap: 9px; margin-top: 12px; }
+.proxy-invite-bill-rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.proxy-invite-bill-rows span { color: #8a6a3a; font-size: 14px; line-height: 22px; font-weight: 600; }
+.proxy-invite-bill-rows strong { color: #2b2419; font-size: 14px; line-height: 22px; font-weight: 600; text-align: right; }
+.proxy-invite-total { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgb(154 113 34 / 18%); }
+.proxy-invite-total-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.proxy-invite-total-copy > span { color: #8a6a3a; font-size: 14px; line-height: 22px; font-weight: 600; }
+.proxy-invite-total > strong { color: #2b2419; font-size: 30px; line-height: 38px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.proxy-invite-caption { margin: 0; color: #8a6a3a; font-size: 12px; line-height: 19px; }
+
+.proxy-invite-copy-block { margin-top: 12px; }
+.proxy-invite-copy { padding: 16px 18px; border: 1px dashed #d8dee8; border-radius: 8px; background: #fafbfc; color: #7b8491; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; cursor: text; transition: border-color 160ms ease, background-color 160ms ease; }
+.proxy-invite-copy:hover { border-color: #c4ccd8; background: #f7f9fb; }
+.proxy-invite-copy ::selection { background: #d9e0ea; }
+.proxy-invite-link { color: #7b8491; }
+.proxy-invite-fallback { margin: 8px 2px 0; color: var(--ds-secondary); font-size: 12px; line-height: 19px; }
+.sp-modal.proxy-invite-dialog .proxy-send-button { min-height: 38px; height: 38px; margin-left: auto; padding: 0 14px; justify-content: center; box-shadow: none; transition: background-color 140ms ease, transform 140ms ease; }
+.proxy-send-button:hover { background: var(--ds-primary-hover); box-shadow: none; }
+.proxy-send-button:active { transform: scale(.985); box-shadow: none; }
+.proxy-invite-dialog .sp-modal-footer { display: flex; justify-content: flex-end; padding-top: 0; }
+
+/* ---------- Invitee page: neutral surface, floating receipt ---------- */
+.ipay-page { position: relative; display: flex; justify-content: center; min-height: 100dvh; overflow-x: hidden; padding: clamp(32px, 7dvh, 64px) 20px 40px; background: linear-gradient(180deg, #fffdfa 0%, #f8f9fb 42%, #f3f5f8 100%); color: var(--ds-ink); }
+.ipay-shell { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: min(100%, 460px); }
+.ipay-logo-plate { display: flex; flex-direction: column; align-items: center; gap: 10px; width: auto; height: auto; margin-top: 4px; }
+.ipay-logo { width: 216px; height: 40px; background-image: url('/design-preview/kgcure-logo.png'); background-repeat: no-repeat; background-size: 121.82% auto; background-position: 50.39% 52.04%; }
+.ipay-logo-note { color: var(--ds-secondary); font-size: 13px; line-height: 20px; letter-spacing: .14em; }
+.ipay-hero { display: flex; flex-direction: column; align-items: center; margin-top: 42px; text-align: center; animation: ipay-rise 480ms cubic-bezier(.22,.8,.3,1) both; }
+.ipay-avatar { display: block; width: 84px; height: 84px; border-radius: 999px; background: #fff; box-shadow: 0 10px 26px rgb(15 17 21 / 12%); overflow: hidden; }
+.ipay-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ipay-hero h1 { margin: 14px 0 0; color: var(--ds-ink); font-size: 24px; line-height: 33px; font-weight: 600; letter-spacing: -.2px; }
+.ipay-hero p { margin: 2px 0 0; color: var(--ds-secondary); font-size: 14px; line-height: 23px; }
+.ipay-bill { position: relative; isolation: isolate; width: 100%; margin-top: 28px; padding: 22px 22px 20px; border: 1px solid #ead9b8; border-radius: 20px; background: radial-gradient(78% 62% at 88% 2%, rgb(255 255 255 / 72%) 0%, rgb(255 255 255 / 0%) 100%), radial-gradient(110% 95% at 100% 18%, #f8ead0 0%, rgb(248 234 208 / 0%) 60%), radial-gradient(90% 80% at 0% 100%, #fffdf8 0%, rgb(255 253 248 / 0%) 58%), linear-gradient(158deg, #fffcf6 0%, #fdf7eb 48%, #f9eedb 100%); color: #2b2419; overflow: hidden; animation: ipay-rise 540ms 60ms cubic-bezier(.22,.8,.3,1) both; }
+.ipay-bill > * { position: relative; z-index: 1; }
+.ipay-bill-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ipay-bill-head > span:first-child { color: #a17837; font-size: 12px; line-height: 20px; letter-spacing: .14em; }
+.ipay-stamp { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: #f6e7c8; color: #8c6222; font-size: 12px; line-height: 20px; }
+.ipay-bill-rows { display: grid; gap: 10px; margin-top: 14px; }
+.ipay-bill-rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.ipay-bill-rows span { flex: none; color: #8a6a3a; font-size: 14px; line-height: 22px; font-weight: 600; }
+.ipay-bill-rows strong { color: #2b2419; font-size: 14px; line-height: 22px; font-weight: 600; text-align: right; }
+.ipay-bill-total { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgb(154 113 34 / 18%); }
+.ipay-bill-total-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ipay-bill-total-copy > span { color: #8a6a3a; font-size: 14px; line-height: 22px; font-weight: 600; }
+.ipay-bill-total > strong { color: #2b2419; font-size: 40px; line-height: 48px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.9px; }
+.ipay-bill-note { margin: 0; color: #9a7c4c; font-size: 12px; line-height: 19px; }
+.ipay-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; margin-top: 72px; border: 0; border-radius: 14px; background: var(--ds-ink); color: #fff; font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .2px; box-shadow: 0 8px 18px rgb(15 17 21 / 10%); cursor: pointer; transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease; animation: ipay-rise 600ms 120ms cubic-bezier(.22,.8,.3,1) both; }
+.ipay-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgb(15 17 21 / 13%); background: #262b35; }
+.ipay-cta:active { transform: scale(.985); box-shadow: 0 4px 10px rgb(15 17 21 / 9%); }
+.ipay-cta:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 3px; }
+.ipay-cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: rgb(255 255 255 / 16%); color: #fff; transition: transform 180ms ease; }
+.ipay-cta:hover .ipay-cta-arrow { transform: translateX(2px); }
+
+@keyframes ipay-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ipay-hero, .ipay-bill, .ipay-cta { animation: none; }
+  .ipay-cta, .ipay-cta-arrow { transition: none; }
+}
+
+/* ---------- Bottom sheet interactions ---------- */
+.ipay-overlay { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgb(9 16 40 / 46%); backdrop-filter: blur(3px); animation: ipay-fade 180ms ease both; }
+.ipay-sheet { width: min(100%, 480px); padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #fff; color: #1a1f2b; box-shadow: 0 -18px 60px rgb(6 16 54 / 26%); animation: ipay-sheet-up 260ms cubic-bezier(.2,.9,.3,1) both; }
+.ipay-sheet:focus { outline: none; }
+@keyframes ipay-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ipay-sheet-up { from { transform: translateY(26px); opacity: .4; } to { transform: none; opacity: 1; } }
+.ipay-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.ipay-sheet-head h2 { margin: 0; color: #121723; font-size: 19px; line-height: 27px; font-weight: 600; }
+.ipay-sheet-head p { margin: 3px 0 0; color: #8b94a2; font-size: 13px; line-height: 20px; }
+.ipay-sheet-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 999px; background: #f2f4f7; color: #68707c; cursor: pointer; transition: background-color 140ms ease; }
+.ipay-sheet-close:hover { background: #e9edf2; color: #1a1f2b; }
+.ipay-method-list { display: grid; gap: 10px; margin-top: 16px; }
+.ipay-method { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-radius: 14px; background: #f5f7fa; color: #1a1f2b; font: inherit; text-align: left; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease; }
+.ipay-method:hover { background: #edf1f6; }
+.ipay-method:active { transform: scale(.99); }
+.ipay-method:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+.ipay-method img { flex: none; width: 36px; height: 36px; border-radius: 9px; }
+.ipay-method-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.ipay-method-copy strong { color: #121723; font-size: 15px; line-height: 23px; font-weight: 600; }
+.ipay-method-copy small { color: #8b94a2; font-size: 12px; line-height: 19px; }
+.ipay-method > svg { flex: none; color: #aab2be; }
+.ipay-sheet-safe { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 14px 0 0; color: #98a1ae; font-size: 12px; line-height: 19px; text-align: center; }
+.ipay-sheet-safe svg { flex: none; }
+.ipay-sheet-cancel { display: block; width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: #68707c; font: inherit; font-size: 14px; line-height: 22px; cursor: pointer; }
+.ipay-sheet-cancel:hover { background: #f6f7f9; color: #1a1f2b; }
+.ipay-sheet-cancel:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+
+.ipay-qr-head { align-items: center; }
+.ipay-sheet-back { display: inline-flex; align-items: center; gap: 3px; padding: 5px 6px; border: 0; border-radius: 6px; background: transparent; color: #68707c; font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; }
+.ipay-sheet-back:hover { background: #f4f5f7; color: #1a1f2b; }
+.ipay-sheet-back:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+.ipay-waiting { display: inline-flex; align-items: center; gap: 7px; color: #93651f; font-size: 12px; line-height: 20px; }
+.ipay-waiting::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: #c7902f; animation: ipay-pulse 1.6s ease-in-out infinite; }
+@keyframes ipay-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(199 144 47 / 34%); } 50% { box-shadow: 0 0 0 5px rgb(199 144 47 / 0%); } }
+.ipay-qr { width: 188px; height: 188px; margin: 14px auto 0; padding: 8px; border-radius: 18px; background: #f6f8fb; box-shadow: inset 0 0 0 1px rgb(20 30 50 / 4%); }
+.ipay-qr img { display: block; width: 100%; height: 100%; border-radius: 12px; background: #fff; }
+.ipay-qr-title { margin: 14px 0 0; color: #121723; font-size: 18px; line-height: 26px; font-weight: 600; text-align: center; }
+.ipay-qr-amount { margin: 2px 0 0; color: #121723; font-size: 30px; line-height: 40px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: center; }
+.ipay-qr-meta { margin: 2px 0 0; color: #8b94a2; font-size: 13px; line-height: 21px; text-align: center; }
+.ipay-qr-tip { margin: 12px 0 0; color: #98a1ae; font-size: 12px; line-height: 19px; text-align: center; }
+.ipay-demo { display: block; margin: 14px auto 0; padding: 4px 6px; border: 0; border-radius: 4px; background: transparent; color: #a2aab6; font: inherit; font-size: 12px; line-height: 19px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ipay-demo:hover { color: #68707c; }
+.ipay-demo:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+
+.ipay-paid { display: flex; flex-direction: column; align-items: center; padding: 6px 2px 0; text-align: center; }
+.ipay-paid-icon { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 999px; background: #e9f8ef; color: #1f8a4c; }
+.ipay-paid h2 { margin: 12px 0 0; color: #121723; font-size: 21px; line-height: 30px; font-weight: 600; }
+.ipay-paid-amount { margin: 2px 0 0; color: #121723; font-size: 28px; line-height: 38px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ipay-paid-copy { margin: 4px 0 0; color: #8b94a2; font-size: 13px; line-height: 21px; }
+.ipay-paid-meta { width: 100%; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #f6f8fb; }
+.ipay-paid-meta > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 13px; line-height: 21px; }
+.ipay-paid-meta > div + div { margin-top: 8px; }
+.ipay-paid-meta span { color: #8b94a2; }
+.ipay-paid-meta strong { color: #1a1f2b; font-weight: 500; text-align: right; }
+.ipay-paid-done { width: 100%; height: 48px; margin-top: 18px; border: 0; border-radius: 12px; background: #1a1f2b; color: #fff; font: inherit; font-size: 15px; line-height: 22px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease; }
+.ipay-paid-done:hover { background: #2b3243; }
+.ipay-paid-done:active { transform: scale(.99); }
+.ipay-paid-done:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  .ipay-page { align-items: center; padding-block: 96px 56px; }
+  .ipay-overlay { align-items: center; }
+  .ipay-sheet { border-radius: 20px; animation: ipay-pop 240ms cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes ipay-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+}
+
+@media (max-width: 699px) {
+  .ipay-page { padding: 46px 16px calc(32px + env(safe-area-inset-bottom)); }
+  .ipay-logo-plate { width: auto; height: auto; }
+  .ipay-logo { width: 186px; height: 35px; }
+  .ipay-hero { margin-top: 32px; }
+  .ipay-avatar { width: 74px; height: 74px; }
+  .ipay-hero h1 { margin-top: 13px; font-size: 22px; line-height: 31px; }
+  .ipay-hero p { font-size: 14px; line-height: 22px; }
+  .ipay-bill { margin-top: 26px; padding: 18px 18px 17px; border-radius: 18px; }
+  .ipay-bill-total > strong { font-size: 36px; line-height: 44px; }
+  .ipay-cta { height: 52px; margin-top: 60px; font-size: 16px; border-radius: 13px; }
+  .ipay-sheet { padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+  .ipay-qr { width: 172px; height: 172px; }
+  .ipay-qr-amount { font-size: 27px; line-height: 37px; }
+  .sp-modal.proxy-invite-dialog { width: 100%; }
+  .proxy-preview-link-row { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 379px) {
+  .ipay-logo { width: 162px; height: 30px; }
+  .ipay-avatar { width: 68px; height: 68px; }
+  .ipay-bill-total > strong { font-size: 32px; line-height: 40px; }
+  .ipay-qr { width: 158px; height: 158px; }
+}

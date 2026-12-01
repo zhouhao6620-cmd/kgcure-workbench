@@ -4,11 +4,14 @@ import { PageActions } from '../design-system/SecondaryPageShell.jsx';
 import { MembershipRedeemDialog } from "./BillingUsage.jsx";
 import { BindPhoneModal } from "./BindPhoneModal.jsx";
 import { ProcurementInquiry } from "./ProcurementInquiry.jsx";
+import { ProxyInviteDialog } from "./ProxyInviteDialog.jsx";
+import { proxyPayPath } from "./proxy-pay.js";
 import { SAMPLE_BALANCE } from "./billing-usage-data.js";
 import { canUseExclusiveCapability, DAILY_TASK_BENEFIT_LABEL, DAILY_TASK_EXAMPLES, membershipBenefits } from '../content/membership.js';
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   BadgeCheck,
   Building2,
   Check,
@@ -30,9 +33,11 @@ import {
   Share2,
   ShieldCheck,
   Search,
+  ThumbsUp,
   Trash2,
   Upload,
   User,
+  Users,
   X,
 } from "lucide-react";
 import { AgentGlyph, ApprovalEmptyIllustration, Button, EmptyState as WorkspaceEmptyState, IconButton, Modal, RecordEmptyIllustration, SearchEmptyIllustration, SkillGlyph, StatusTag, Tag, TrashEmptyIllustration } from "../design-preview/components.jsx";
@@ -275,6 +280,15 @@ const PLANS = [
   { id: 'PRO', name: 'Pro', useCase: '适合高频科研、多项目与复杂任务', checkoutHint: '多项目与复杂任务', price: 999, quota: 150000, icon: Orbit },
 ];
 
+function ProxyPreviewLink({ order }) {
+  return <div className="proxy-preview-link-row">
+    <span>原型预览</span>
+    <a href={proxyPayPath(order)} target="_blank" rel="noopener noreferrer">
+      查看被邀请人状态<ArrowUpRight size={14} aria-hidden="true"/>
+    </a>
+  </div>;
+}
+
 function PlanAvailability({ included, children }) {
   const StatusIcon = included ? Check : X;
   return <li className="plan-feature-line plan-feature-status" data-included={included}>
@@ -399,19 +413,27 @@ function PaymentOptions({ selected, onChange }) {
 }
 
 export function Checkout({ plan = "BASIC", tier, onBack, onToast }) {
-  const [selected, setSelected] = useState(plan);
+  const [selectedPlan, setSelectedPlan] = useState(plan);
   const [months, setMonths] = useState(1);
   const [pay, setPay] = useState("微信支付");
-  const current = PLANS.find(item => item.id === selected) || PLANS[0];
+  const [proxyOpen, setProxyOpen] = useState(false);
+  const current = PLANS.find(item => item.id === selectedPlan) || PLANS[0];
   const price = current.price;
   const total = price * months;
+  const proxyOrder = {
+    kind: 'membership',
+    amount: total,
+    plan: current.name,
+    months,
+    inviter: '周浩',
+  };
 
   return (
     <div className="view acct-view checkout-view ds-checkout">
       <div className="crumb"><button type="button" className="text-link" onClick={onBack}>← 返回套餐列表</button> / <strong>会员套餐结算</strong></div>
       <div className="acct-head checkout-heading">
         <h1>会员套餐结算</h1>
-        <p>选择套餐、购买时长和支付方式。</p>
+        <p>确认套餐与购买时长，选择支付方式。</p>
       </div>
       <PageActions><div className="checkout-membership-meta"><Badge tone="slate">{membershipBenefits(tier).name}</Badge><Button onClick={onBack}><ClipboardCheck size={16} aria-hidden="true"/>查看权益</Button></div></PageActions>
 
@@ -419,15 +441,19 @@ export function Checkout({ plan = "BASIC", tier, onBack, onToast }) {
         <div className="checkout-main">
           <section className="checkout-step">
             <h2>选择会员套餐</h2>
-            <div className="checkout-plans">
-              {PLANS.map(item => (
-                <button key={item.id} type="button" className={"checkout-plan" + (current.id === item.id ? " is-active" : "")} aria-pressed={current.id === item.id} onClick={() => setSelected(item.id)}>
-                  <span className="row-hint">{item.checkoutHint}</span>
-                  <strong>{item.name}</strong>
-                  <span className="checkout-plan-price">¥{planNumber.format(item.price)} / 月</span>
-                  <span className="checkout-plan-detail">赠送科研额度<br />{planNumber.format(item.quota)} 积分/月</span>
-                </button>
-              ))}
+            <div className="checkout-plans" role="group" aria-label="会员套餐">
+              {PLANS.map(item => <button key={item.id} type="button"
+                className={"checkout-plan" + (item.id === current.id ? " is-active" : "")}
+                aria-pressed={item.id === current.id} onClick={() => setSelectedPlan(item.id)}>
+                <span className="checkout-plan-topline">
+                  <span className="checkout-plan-detail">{item.checkoutHint}</span>
+                  {item.id === "PLUS" ? <span className="mini-flag"><ThumbsUp size={12} strokeWidth={2.2} aria-hidden="true" />选择最多</span> : null}
+                </span>
+                <strong>{item.name}</strong>
+                <span className="checkout-plan-price"><span className="checkout-plan-currency">¥</span>{planNumber.format(item.price)}<span className="checkout-plan-period"> / 月</span></span>
+                <span className="checkout-plan-detail">赠送科研额度</span>
+                <span className="checkout-plan-detail">{planNumber.format(item.quota)} 积分/月</span>
+              </button>)}
             </div>
           </section>
 
@@ -437,7 +463,7 @@ export function Checkout({ plan = "BASIC", tier, onBack, onToast }) {
               {[[1, "1个月"], [3, "3个月"], [6, "6个月"], [12, "1年"]].map(([m, label]) => (
                 <button key={m} type="button" className={"duration" + (months === m ? " is-active" : "")} aria-pressed={months === m} onClick={() => setMonths(m)}>
                   <span>{label}</span>
-                  <strong>¥{money.format(price * m)}</strong>
+                  <strong><span className="amount-currency">¥</span>{money.format(price * m)}</strong>
                 </button>
               ))}
             </div>
@@ -463,12 +489,13 @@ export function Checkout({ plan = "BASIC", tier, onBack, onToast }) {
             <div><dt>支付方式</dt><dd>{pay}</dd></div>
             <div><dt>开通账户</dt><dd>微信用户57585</dd></div>
           </dl>
-          <div className="order-total"><span>应付金额</span><strong>¥{money.format(total)}</strong></div>
+          <div className="order-total"><span>应付金额</span><strong><span className="pay-currency">¥</span>{money.format(total)}</strong></div>
           <Btn kind="primary" className={"full checkout-pay-button" + (current.id === 'PRO' ? ' plan-cta-pro' : '')} onClick={() => onToast("原型演示：将生成支付二维码")}>确认并生成支付二维码</Btn>
-          <button type="button" className="order-alt" onClick={() => onToast("请他人代付（原型演示）")}>请他人代付</button>
-          <p className="order-hint">通过微信 / 支付宝完成支付</p>
+          <button type="button" className="order-alt" onClick={() => setProxyOpen(true)}><Users size={15} strokeWidth={1.8} aria-hidden="true"/><span>邀请好友代付</span></button>
         </aside>
       </div>
+      <ProxyPreviewLink order={proxyOrder}/>
+      {proxyOpen && <ProxyInviteDialog order={proxyOrder} onClose={() => setProxyOpen(false)} onToast={onToast}/>}
     </div>
   );
 }
@@ -476,7 +503,14 @@ export function Checkout({ plan = "BASIC", tier, onBack, onToast }) {
 export function Recharge({ onBack, onRecords, onToast }) {
   const [amount, setAmount] = useState(100);
   const [pay, setPay] = useState("微信支付");
+  const [proxyOpen, setProxyOpen] = useState(false);
   const options = [10, 50, 100, 500];
+  const proxyOrder = {
+    kind: 'recharge',
+    amount,
+    points: amount * POINTS_PER_YUAN,
+    inviter: '周浩',
+  };
 
   return (
     <div className="view acct-view checkout-view ds-checkout">
@@ -497,15 +531,26 @@ export function Recharge({ onBack, onRecords, onToast }) {
                 <button key={item} type="button" className={"recharge-option" + (amount === item ? " is-active" : "")} aria-pressed={amount === item} onClick={() => setAmount(item)}>
                   <span className="row-hint">通用积分</span>
                   <strong>{planNumber.format(item * POINTS_PER_YUAN)}</strong>
-                  <span>¥{item.toFixed(2)}</span>
-                  {item === 100 ? <span className="mini-flag">常用额度</span> : null}
+                  <span className="recharge-price"><span className="amount-currency">¥</span>{item.toFixed(2)}</span>
+                  {item === 100 ? <span className="mini-flag"><ThumbsUp size={12} strokeWidth={2.2} aria-hidden="true" />选择最多</span> : null}
                 </button>
               ))}
             </div>
             <div className="custom-amount">
-              <span>自定义金额</span>
-              <div className="amount-input"><span>¥</span><input value={String(amount)} onChange={(event) => { const n = Number(event.target.value.replace(/[^0-9]/g, "")); setAmount(Number.isFinite(n) ? Math.min(8000, n) : 0); }} aria-label="自定义充值金额" /></div>
-              <span className="row-hint">单笔 ¥1–¥8,000，仅支持整数</span>
+              <div className="custom-amount-copy">
+                <span className="custom-amount-title">自定义金额</span>
+                <span className="custom-amount-hint">单笔 ¥1–¥8,000，仅支持整数</span>
+              </div>
+              <div className="custom-amount-control">
+                <label className="amount-input">
+                  <span className="amount-input-currency" aria-hidden="true">¥</span>
+                  <input type="text" inputMode="numeric" autoComplete="off" placeholder="请输入充值金额"
+                    value={amount ? String(amount) : ''}
+                    onChange={(event) => { const n = Number(event.target.value.replace(/[^0-9]/g, "")); setAmount(Number.isFinite(n) ? Math.min(8000, n) : 0); }}
+                    aria-label="自定义充值金额" />
+                </label>
+                <span className="custom-amount-points" aria-live="polite">预计到账 <strong>{planNumber.format(amount * POINTS_PER_YUAN)}</strong> 积分</span>
+              </div>
             </div>
           </section>
 
@@ -526,12 +571,13 @@ export function Recharge({ onBack, onRecords, onToast }) {
             <div><dt>支付方式</dt><dd>{pay}</dd></div>
             <div><dt>到账账户</dt><dd>微信用户57585</dd></div>
           </dl>
-          <div className="order-total"><span>应付金额</span><strong>¥{amount.toFixed(2)}</strong></div>
+          <div className="order-total"><span>应付金额</span><strong><span className="pay-currency">¥</span>{amount.toFixed(2)}</strong></div>
           <Btn kind="primary" className="full checkout-pay-button" onClick={() => onToast("原型演示：将生成支付二维码")}>确认并生成支付二维码</Btn>
-          <button type="button" className="order-alt" onClick={() => onToast("请他人代付（原型演示）")}>请他人代付</button>
-          <p className="order-hint">支付成功后积分自动到账</p>
+          <button type="button" className="order-alt" onClick={() => setProxyOpen(true)}><Users size={15} strokeWidth={1.8} aria-hidden="true"/><span>邀请好友代付</span></button>
         </aside>
       </div>
+      <ProxyPreviewLink order={proxyOrder}/>
+      {proxyOpen && <ProxyInviteDialog order={proxyOrder} onClose={() => setProxyOpen(false)} onToast={onToast}/>}
     </div>
   );
 }

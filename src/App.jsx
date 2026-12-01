@@ -34,6 +34,7 @@ import { categories, researchWorkflows, shortcuts } from "./data.js";
 import { Approvals, Checkout, MembershipPlans, MyFiles, ProfilePage, Recharge, libraryAttachmentFiles } from "./pages/account.jsx";
 import { MyFavorites } from './pages/MyFavorites.jsx';
 import { PersonalVerification } from "./pages/PersonalVerification.jsx";
+import { ProxyPay } from './pages/ProxyPay.jsx';
 import { BillingUsage } from "./pages/BillingUsage.jsx";
 import { SAMPLE_QUOTA_REMAINING } from "./pages/billing-usage-data.js";
 import { DrawingChat, MultiStepChat, WorkflowAssistantChat } from "./pages/chats.jsx";
@@ -690,6 +691,7 @@ export function App() {
 
   const mode = router.get("task") === "research" ? "research" : "chat";
   const isCase = path.startsWith("/workspace/workflows/") && path.includes("/cases/") && !capabilityById(path.split("/")[4]);
+  const isProxyPay = path.startsWith('/proxy-pay/');
   const isChat = path.startsWith("/workspace/chats/") && path !== "/workspace/chats/new";
   const isHome = path === "/workspace" || path === "/workspace/chats/new";
   const demoItem = path.startsWith(capabilityDemoPrefix) ? capabilityById(path.slice(capabilityDemoPrefix.length)) : null;
@@ -931,6 +933,8 @@ export function App() {
     if(!["d6afecac-2d0c-49e5-952f-ea432738f373","d6c2cf5e-73a8-4ec2-999e-07ff5c2f2943"].includes(id))return <div className="ds-page-empty"><h1>当前没有此对话的本地记录</h1><p>请从历史列表打开已有会话，或创建新任务。</p><button className="sp-button" onClick={()=>navigate("/workspace/chats/new")}>创建新任务</button></div>;
     return <MultiStepChat key={id} title={id === "d6afecac-2d0c-49e5-952f-ea432738f373" ? "工作流全流程展示" : undefined} onToast={showToast} delivery={delivery} />;
   }
+
+  if (isProxyPay) return <div className="app-bare"><ProxyPay/></div>;
 
   if (path === "/design-system") return <ComposerSources.Provider value={composerSources}><DesignPreview delivery={{
     spaces,
