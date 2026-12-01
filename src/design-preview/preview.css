@@ -161,7 +161,9 @@
 .sp-tool-select > svg:last-child, .sp-attach-select > svg:last-child { color: #81858c; }
 .sp-tool-select:hover { background: #f3f4f6; }
 .sp-tool-select, .sp-attach-select, .sp-model-select, .sp-capability-view-all { font-weight: 400; }
-.sp-tool-select.is-selected { color: #17191e; background: #edf3fe; }
+.sp-tool-select.is-selected { color: var(--ds-primary); background: transparent; }
+.sp-tool-select.is-selected > svg { color: var(--ds-primary); }
+.sp-tool-select.is-selected:hover { background: transparent; }
 .sp-tool-select.is-muted { color: #a8b0bd; cursor: not-allowed; }
 .sp-tool-select.is-muted > svg:first-child,
 .sp-tool-select.is-muted > svg:last-child { color: #b6bdc8; }
