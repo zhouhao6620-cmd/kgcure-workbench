@@ -178,7 +178,10 @@
 .sp-space-strip { display: flex; align-items: center; width: calc(100% - var(--ds-composer-underlay-inset)); min-height: 76px; margin: -36px auto 0; padding: 36px 8px 0; background: rgba(245,245,245,.9); border-radius: 0 0 24px 24px; color: #626873; font-size: 14px; position: relative; }
 .sp-space-select { display: flex; align-items: center; gap: 6px; height: 36px; max-width: 300px; padding: 8px 12px 8px 10px; border: 0; border-radius: 20px; background: transparent; color: #626873; font-size: 14px !important; }
 .sp-space-select > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-space-select:hover { background: rgb(0 0 0 / 3.5%); }
+.sp-space-select:hover,
+.sp-space-select[aria-expanded='true'] { background: transparent; color: #17191e; }
+.sp-space-select:hover > svg,
+.sp-space-select[aria-expanded='true'] > svg { color: #17191e; }
 .sp-space-select > svg:last-child { color: #9299a4; }
 .sp-space-help { margin-left: auto; font-size: 12px; color: #6b7280; }
 .sp-attachments { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 16px 0; max-height: 112px; overflow-y: auto; }
