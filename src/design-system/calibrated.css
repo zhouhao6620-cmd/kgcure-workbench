@@ -268,6 +268,33 @@
   background: transparent;
 }
 .business-workspace .account-flat .acct-head { margin-bottom: 24px; }
+.business-workspace .ds-secondary-scroll .account-flat .acct-head h1 {
+  font-size: var(--ds-first-level-title-size);
+  line-height: var(--ds-first-level-title-line);
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+.business-workspace .ds-secondary-scroll .account-flat .acct-head > p {
+  margin-top: 6px;
+  color: var(--ds-secondary);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  white-space: normal;
+}
+.business-workspace .ds-secondary-scroll .ds-space-page .ds-space-heading h1 {
+  font-size: var(--ds-first-level-title-size);
+  line-height: var(--ds-first-level-title-line);
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+.business-workspace .ds-secondary-scroll .ds-space-page .ds-space-heading > div > p {
+  margin-top: 6px;
+  color: var(--ds-secondary);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
 .account-flat :is(.rule-banner, .mini-points > div, .verified-box) { border: 0; background: transparent; padding-inline: 0; }
 .account-flat .rule-banner { padding-block: 0; }
 .account-flat .verified-icon { width: auto; height: auto; background: transparent; }
@@ -313,6 +340,8 @@
 .ds-document-empty-art svg:last-child {transform:translateX(-6px)}
 
 @media (max-width: 699px) {
+  .business-workspace .ds-secondary-scroll .account-flat .acct-head h1 { font-size: 26px; line-height: 38px; }
+  .business-workspace .ds-secondary-scroll .ds-space-page .ds-space-heading h1 { font-size: 26px; line-height: 38px; }
   .account-section { grid-template-columns: 1fr; gap: 10px; }
   .account-section .info-label { flex-basis: 65px; }
   .profile-head > p { grid-column: 1 / -1; }

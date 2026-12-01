@@ -2,6 +2,7 @@ import { sitePath } from "../site-path.js";
 import { WorkspaceSelect } from '../design-system/WorkspaceSelect.jsx';
 import { PageActions } from '../design-system/SecondaryPageShell.jsx';
 import { MembershipRedeemDialog } from "./BillingUsage.jsx";
+import { BindPhoneModal } from "./BindPhoneModal.jsx";
 import { ProcurementInquiry } from "./ProcurementInquiry.jsx";
 import { SAMPLE_BALANCE } from "./billing-usage-data.js";
 import { canUseExclusiveCapability, DAILY_TASK_BENEFIT_LABEL, DAILY_TASK_EXAMPLES, membershipBenefits } from '../content/membership.js';
@@ -203,23 +204,13 @@ export function MyFiles({ onToast, sessions=[], libraryFiles=[], onAddFiles }) {
 }
 
 const VERIFIED_PROFILE_EXAMPLE = {
-  realName: '周*', idNumber: '3****************3',
   organization: '医疗机构 · 示例医院', role: '临床医生 · 主治医师',
-  needs: ['文献检索', '数据分析'],
 };
 
-export function ProfilePage({ onToast, verified, verification, reviewSubmission, onVerify }) {
+export function ProfilePage({ onToast, verified, verification, onVerify }) {
   const details = verified ? VERIFIED_PROFILE_EXAMPLE : verification;
-  const verificationSection = useRef(null);
-
-  useEffect(() => {
-    if (!reviewSubmission || !verification) return;
-    const frame = requestAnimationFrame(() => {
-      verificationSection.current?.focus({ preventScroll: true });
-      verificationSection.current?.scrollIntoView({ block: 'start' });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [reviewSubmission, verification]);
+  const [phone, setPhone] = useState('151****5968');
+  const [bindPhoneOpen, setBindPhoneOpen] = useState(false);
 
   return (
     <div className="view acct-view account-flat profile-view">
@@ -233,37 +224,33 @@ export function ProfilePage({ onToast, verified, verification, reviewSubmission,
       </div>
 
       <section className="account-section">
-        <header><h2>账户资料</h2></header>
+        <header><h2>基础信息</h2></header>
         <div>
           <div className="avatar-row">
             <div className="avatar-big"><img src={sitePath("/design-preview/account-avatar.jpg")} alt="周浩头像"/></div>
             <div><strong>头像</strong><p className="row-hint">JPG、PNG 或 WebP，最大 5 MB</p></div>
             <Button small variant="ghost" onClick={() => onToast("更新头像（原型演示）")}>更新头像</Button>
           </div>
+          <InfoRow label="账号ID" value="3879483" />
           <InfoRow label="昵称" value="周浩" action="修改昵称" onAction={() => onToast("修改昵称")} />
+          <InfoRow label="机构名称" value="医疗机构 / 北京协和医院 肿瘤科" action="修改" onAction={onVerify} />
+          <InfoRow label="科研身份" value="临床医生 / 科室主任" action="修改" onAction={onVerify} />
         </div>
       </section>
       <section className="account-section">
         <header><h2>登录与安全</h2></header>
         <div>
-          <InfoRow label="手机号" value="151****5968" action="修改手机号" onAction={() => onToast("修改手机号")} />
+          <InfoRow label="手机号" value={phone} action="修改手机号" onAction={() => setBindPhoneOpen(true)} />
           <InfoRow label="邮箱" value="未设置" action="设置邮箱" onAction={() => onToast("设置邮箱")} />
           <InfoRow label="微信" value="已绑定" action="解绑" onAction={() => onToast("解绑微信（原型演示）")} />
           <InfoRow label="账户密码" value="未设置" action="设置密码" onAction={() => onToast("设置密码（原型演示）")} />
         </div>
       </section>
-      {details && <section className="account-section profile-identity" ref={verificationSection} tabIndex={-1} aria-labelledby="profile-identity-title">
-        <header><h2 id="profile-identity-title">实名认证</h2></header>
-        <div>
-          <InfoRow label="姓名" value={details.realName || '未填写'} trailing={
-            <Tag tone="green" icon={ShieldCheck}>已实名认证</Tag>
-          } />
-          <InfoRow label="身份证号" value={details.idNumber} />
-          <InfoRow label="所属机构" value={details.organization || '未填写'} />
-          <InfoRow label="科研身份" value={details.role || '未选择'} />
-          <InfoRow label="主要科研需求" value={details.needs.join('、') || '未选择'} />
-        </div>
-      </section>}
+      {bindPhoneOpen && <BindPhoneModal onClose={() => setBindPhoneOpen(false)} onToast={onToast} onSuccess={value => {
+        setPhone(value);
+        setBindPhoneOpen(false);
+        onToast('手机号已更新');
+      }} />}
     </div>
   );
 }

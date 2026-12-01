@@ -1,0 +1,69 @@
+.bind-phone-modal .sp-modal-body { padding-top: 4px; }
+.bind-phone-modal .sp-dialog-actions { margin-top: 24px; }
+.bind-phone-footnote { margin-right: auto; color: #926b2d; font-size: 12px; line-height: 20px; }
+.bind-phone-fields { display: grid; gap: 12px; }
+.bind-phone-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-control);
+  background: #fff;
+  color: var(--ds-ink);
+  font-size: 14px;
+  line-height: 22px;
+  outline: 0;
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.bind-phone-input:hover { border-color: var(--ds-card-hover); }
+.bind-phone-input:focus { border-color: var(--ds-primary); box-shadow: 0 0 0 3px rgb(57 100 254 / 10%); }
+.bind-phone-input.is-invalid { border-color: #c95b65; }
+.bind-phone-control {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-control);
+  background: #fff;
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.bind-phone-control:hover { border-color: var(--ds-card-hover); }
+.bind-phone-control:focus-within { border-color: var(--ds-primary); box-shadow: 0 0 0 3px rgb(57 100 254 / 10%); }
+.bind-phone-control.is-invalid { border-color: #c95b65; }
+.bind-phone-control > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--ds-radius-control) 0 0 var(--ds-radius-control);
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.bind-phone-control > input:focus { border: 0; box-shadow: none; }
+.bind-phone-action {
+  flex: none;
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid var(--ds-line);
+  border-radius: 0 var(--ds-radius-control) var(--ds-radius-control) 0;
+  background: transparent;
+  color: var(--ds-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background 160ms, color 160ms;
+}
+.bind-phone-action:hover:not(:disabled) { background: var(--ds-message); }
+.bind-phone-action:disabled { color: var(--ds-secondary); background: var(--ds-sidebar); cursor: default; }
+.bind-phone-error { color: #b23846; font-size: 12px; line-height: 20px; }
+@media (max-width: 699px) {
+  .bind-phone-action { padding-inline: 12px; }
+}
+

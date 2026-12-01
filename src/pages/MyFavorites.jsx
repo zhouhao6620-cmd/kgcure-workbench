@@ -14,9 +14,9 @@ export function MyFavorites({ kind, items, onNavigate, onFavorite, onToast }) {
   const visible = isSkill ? skills : agents;
   const Card = isSkill ? SkillCard : AgentCard;
   const tabItems = [{ key: 'skill', name: '科研Skill', count: skills.length }, { key: 'agent', name: '科研Agent', count: agents.length }]
-    .map(({ key, name, count }) => ({
+    .map(({ key, name }) => ({
       key,
-      label: <span className="files-library-tab-label">{name}<span className="files-library-tab-count">{count}</span></span>,
+      label: name,
     }));
 
   function removeFavorite(item, event) {
@@ -31,6 +31,7 @@ export function MyFavorites({ kind, items, onNavigate, onFavorite, onToast }) {
   return <div className="view acct-view files-library favorites-library">
     <header className="acct-head files-library-head">
       <h1>我的收藏</h1>
+      <p>集中查看和管理收藏的 Skill、Agent。</p>
       <Button ref={manageButton} onClick={() => setManaging(value => !value)}
         aria-pressed={managing}
         disabled={!managing && !visible.length} className="favorites-manage">

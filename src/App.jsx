@@ -859,9 +859,9 @@ export function App() {
     }
     if (path === "/workspace/profile") return <ProfilePage onToast={showToast}
       verified={router.get('verification') === 'verified'}
-      verification={verificationPreview} reviewSubmission={router.get('verification') === 'submitted'}
+      verification={verificationPreview}
       onVerify={() => navigate('/workspace/profile/verification')} />;
-    if (path === "/workspace/profile/verification") return <PersonalVerification onToast={showToast} onSubmit={summary => {
+    if (path === "/workspace/profile/verification") return <PersonalVerification onSubmit={summary => {
       setVerificationPreview(summary);
       setToast(null);
       navigate('/workspace/profile?verification=submitted');
