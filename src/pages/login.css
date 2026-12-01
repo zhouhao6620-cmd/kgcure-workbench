@@ -1,12 +1,21 @@
 .kg-login {
   --login-blue: var(--ds-primary, #3964fe);
+  --login-gold: var(--ds-brand-gold, #8d642e);
+  --login-accent: var(--login-blue);
+  --login-accent-hover: #2c50dc;
   --login-ink: #19191b;
   --login-muted: #646469;
+  /* Reserve the WeChat panel's height so personal/hospital switching never shifts the stage. */
+  --login-side-block: 320px;
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr;
   background: white;
   color: var(--login-ink);
+}
+.kg-login.is-hospital {
+  --login-accent: var(--login-gold);
+  --login-accent-hover: #745125;
 }
 .kg-login button { font-family: inherit; cursor: pointer; }
 .kg-login-top { padding: 20px clamp(16px, 4vw, 56px) 0; }
@@ -15,12 +24,12 @@
   padding: 8px; border: 0; border-radius: 8px; color: var(--login-muted); background: transparent;
 }
 .kg-login-stage {
-  width: min(calc(100% - 40px), 692px);
-  align-self: center; margin: 32px auto 72px;
+  width: min(calc(100% - 40px), 774px);
+  align-self: center; margin: 16px auto 48px;
 }
 .kg-login-heading {
   display: flex; align-items: center; justify-content: center; gap: 16px;
-  margin: 0 0 36px; color: var(--login-ink);
+  margin: 0 0 28px; color: var(--login-ink);
   font-size: clamp(24px, 3.25vw, 31px); line-height: 1.25; font-weight: 650;
 }
 /* Frame the visible ink inside the padded 2172 × 724 wordmark asset. */
@@ -30,7 +39,7 @@
 }
 .kg-modes {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px;
-  min-width: 0; margin: 0 0 48px; padding: 0; border: 0;
+  min-width: 0; margin: 0 0 68px; padding: 0; border: 0;
 }
 .kg-modes label { position: relative; cursor: pointer; }
 .kg-mode {
@@ -40,59 +49,104 @@
 }
 .kg-mode svg { flex: none; }
 .kg-modes input:checked + .kg-mode { background: #1b1b1d; color: white; border-color: #1b1b1d; }
-.kg-login-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 248px); gap: 32px; }
+.kg-login.is-hospital .kg-modes input:checked + .kg-mode {
+  background: var(--login-gold); border-color: var(--login-gold); color: white;
+}
+.kg-login-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 98px; }
 .kg-method-tabs {
-  display: flex; align-items: stretch; gap: 24px; margin-bottom: 40px;
+  display: flex; align-items: stretch; gap: 24px; margin-bottom: 28px;
   box-shadow: inset 0 -1px #e4e4e4;
 }
 .kg-method-tabs button {
   position: relative; min-height: 44px; padding: 0 0 8px;
   border: 0; background: transparent; color: #666; font-size: 16px; line-height: 24px; font-weight: 400;
 }
-.kg-method-tabs button[aria-selected=true] { color: var(--login-blue); font-weight: 600; }
+.kg-method-tabs button[aria-selected=true] { color: var(--login-accent); font-weight: 600; }
 .kg-method-tabs button[aria-selected=true]::after {
   content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor;
 }
 .kg-login-form { display: grid; align-content: start; gap: 16px; }
-.kg-login-body .kg-login-form { gap: 20px; }
+.kg-login-body .kg-login-form { gap: 22px; }
+@media (min-width: 641px) {
+  .kg-login-body section > [role=tabpanel]:not([hidden]) .kg-login-form {
+    min-height: var(--login-side-block); align-content: space-between;
+  }
+}
 .kg-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.kg-field-head label { font-size: 14px; line-height: 20px; font-weight: 600; }
+.kg-field-head label { font-size: 14px; line-height: 20px; font-weight: 400; }
 .kg-login-field {
   display: flex; min-width: 0; width: 100%; align-items: center; height: 44px; box-sizing: border-box;
   padding: 0 12px; border: 1px solid #d8d8d8; border-radius: var(--ds-radius-control, 6px); background: white;
 }
 .kg-login-field input { font: inherit; color: var(--login-ink); font-size: 16px; }
 .kg-login-field input { flex: 1; width: 0; padding: 0; height: 100%; border: none; outline: none; background: transparent; font-weight: 600; }
+.kg-login-field input:-webkit-autofill,
+.kg-login-field input:-webkit-autofill:hover,
+.kg-login-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--login-ink);
+  -webkit-box-shadow: 0 0 0 100px #fff inset;
+  box-shadow: 0 0 0 100px #fff inset;
+  caret-color: var(--login-ink);
+  transition: background-color 9999s ease-out 0s;
+}
 .kg-login input::placeholder { color: #87878d; font-weight: 400; }
-.kg-login-field:focus-within { border-color: var(--login-blue); background: white; }
+.kg-login-field:focus-within { border-color: var(--login-accent); background: white; }
 .kg-login-field:has([aria-invalid=true]) { border-color: #b53d46; }
 .kg-prefix { margin-right: 11px; padding-right: 11px; border-right: 1px solid #d9d9de; font-size: 15px; }
 .kg-text-action, .kg-agreement button {
-  padding: 0; border: 0; background: transparent; color: #315ada; font-size: 13px; line-height: 20px;
+  padding: 0; border: 0; background: transparent; color: var(--login-accent); font-size: 13px; line-height: 20px;
 }
 .kg-code { padding-left: 12px; border-left: 1px solid #d9d9de; font-size: 14px; }
 .kg-agreement { display: flex; align-items: baseline; gap: 8px; color: var(--login-muted); font-size: 13px; line-height: 21px; }
-.kg-agreement input { align-self: flex-start; margin: 3px 0 0; width: 15px; height: 15px; accent-color: var(--login-blue); cursor: pointer; }
+.kg-agreement input { align-self: flex-start; margin: 3px 0 0; width: 15px; height: 15px; accent-color: var(--login-accent); cursor: pointer; }
 .kg-agreement label { cursor: pointer; }
 .kg-login-form p { margin: 0; font-size: 13px; line-height: 20px; color: var(--login-muted); }
 .kg-login-form p[role=alert] { color: #ab2936; }
-.kg-login-feedback { min-block-size: 20px; margin-block: 12px; }
+.kg-login-feedback { min-block-size: 18px; margin-block: 8px; }
 .kg-login-submit {
   width: 100%; min-height: 44px; border: 0; border-radius: var(--ds-radius-control, 6px); padding: 10px 16px;
-  font-size: 16px; font-weight: 600; line-height: 24px; color: white; background: var(--login-blue);
+  font-size: 16px; font-weight: 600; line-height: 24px; color: white; background: var(--login-accent);
 }
 .kg-login-action { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .kg-login-side {
-  display: grid; align-content: center; justify-items: center; min-block-size: 266px;
+  display: grid; align-content: center; justify-items: center; min-block-size: var(--login-side-block);
 }
 .kg-login-wechat {
-  gap: 16px;
-  padding: 20px; border: 1px solid #e4e4e6; border-radius: 16px; background: #f8f8f9;
+  gap: 14px;
+  padding: 18px 16px; border: 1px solid #e4e4e6; border-radius: 16px; background: white;
+  justify-self: center; max-width: 100%;
 }
 .kg-login-wechat h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
-.kg-login-wechat img { display: block; background: white; border-radius: 10px; padding: 6px; }
-.kg-login-wechat p { margin: 0; color: var(--login-muted); font-size: 12px; line-height: 18px; }
-.kg-login-hospital { color: #8a8a8a; }
+.kg-login-qr {
+  display: block; box-sizing: content-box; width: 184px; height: 184px; padding: 4px;
+  border: 1px solid #ececef; border-radius: 12px; background: transparent;
+  /* 184+8+2=194 visual; margins keep the original 210px footprint and +6px shift. */
+  margin: 14px 8px 2px;
+}
+.kg-login-wechat p { margin: 0; color: var(--login-muted); font-size: 14px; line-height: 20px; }
+.kg-login-wechat p strong { color: var(--login-accent); font-weight: 600; }
+.kg-login-update {
+  display: flex; align-items: flex-start; gap: 12px; margin-top: 40px; padding: 16px 14px 16px 18px;
+  border: 1px solid #f2e6dc; border-radius: 10px; background: #fffcf9;
+}
+.kg-login-update-icon {
+  display: flex; flex: none; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-top: 1px; color: #c2622a;
+}
+.kg-login-update > div { flex: 1; min-width: 0; }
+.kg-login-update h2 {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0;
+  color: #b85b23; font-size: 14px; line-height: 20px; font-weight: 600;
+}
+.kg-login-update h2 span { color: #7d8692; font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.kg-login-update p { margin: 4px 0 0; color: #5f6773; font-size: 13px; line-height: 21px; }
+.kg-login-update p span { display: block; }
+.kg-login-update p strong { color: #2f333a; font-weight: 600; white-space: nowrap; }
+.kg-login-update-close {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin: -3px -2px 0 0; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: #9b8f86;
+}
 .kg-login-dialog {
   inset: 0; margin: auto; width: min(400px, calc(100% - 32px)); max-height: calc(100dvh - 40px);
   border: 1px solid #dfdfe2; border-radius: 18px; padding: 24px; color: var(--login-ink); background: white;
@@ -103,25 +157,27 @@
 .kg-login-dialog h2 { margin: 0; font-size: 20px; line-height: 28px; }
 .kg-login-dialog > p { margin: 12px 0 0; color: var(--login-muted); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .kg-login :is(button,input):focus-visible, .kg-modes input:focus-visible + .kg-mode {
-  outline: 2px solid var(--login-blue); outline-offset: 3px;
+  outline: 2px solid var(--login-accent); outline-offset: 3px;
 }
 .kg-login-field input:focus-visible { outline: none; }
 @media (hover: hover) {
   .kg-modes input:not(:checked) + .kg-mode:hover { border-color: #a7a7a7; }
   .kg-method-tabs button[aria-selected=false]:hover { color: var(--login-ink); }
-  .kg-login-submit:hover { background: #2c50dc; }
+  .kg-login-submit:hover { background: var(--login-accent-hover); }
   .kg-text-action:hover, .kg-agreement button:hover { text-decoration: underline; }
   .kg-icon-button:hover, .kg-login-top button:hover { background: #eeeef0; }
+  .kg-login-update-close:hover { background: #f6ece4; color: #b85b23; }
 }
 @media (max-width: 640px) {
-  .kg-login-stage { width: min(calc(100% - 32px), 440px); margin-block: 26px 36px; }
-  .kg-login-heading { gap: 12px; margin-bottom: 32px; }
-  .kg-modes { column-gap: 16px; margin-bottom: 40px; }
+  .kg-login-stage { width: min(calc(100% - 32px), 440px); margin-block: 20px 32px; }
+  .kg-login-heading { gap: 12px; margin-bottom: 26px; }
+  .kg-modes { column-gap: 16px; margin-bottom: 30px; }
   .kg-mode { gap: 6px; padding-inline: 10px; font-size: 14px; }
   .kg-mode svg { width: 16px; height: 16px; }
-  .kg-method-tabs { margin-bottom: 32px; }
+  .kg-method-tabs { margin-bottom: 24px; }
   .kg-login-feedback { margin-block: 8px; }
   .kg-login-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .kg-login-update { margin-top: 28px; padding: 14px; }
 }
 @media (max-width: 365px) {
   body:has(.kg-login) { min-width: 0; }

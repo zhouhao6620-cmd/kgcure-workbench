@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Building2, Eye, EyeOff, UserRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Building2, Eye, EyeOff, RefreshCw, UserRound, X } from 'lucide-react';
 import { sitePath } from '../site-path.js';
 import './login.css';
 
@@ -53,33 +53,20 @@ function MethodTabs({ value, onChange }) {
   </div>;
 }
 
-function WeChatPanel() {
-  return <aside className="kg-login-side kg-login-wechat" aria-labelledby="kg-wechat-title">
+function WeChatPanel({ identity }) {
+  const hospital = identity === 'hospital';
+  return <aside className={'kg-login-side kg-login-wechat' + (hospital ? ' is-hospital' : '')}
+    aria-labelledby="kg-wechat-title">
     <h2 id="kg-wechat-title">
       <svg width="26" height="23" viewBox="0 0 32 27" aria-hidden="true">
         <path fill="#07b75e" d="M12 1C5.8 1 1 4.9 1 10c0 2.9 1.6 5.4 4.1 7.1l-1 3.4 4.2-2c1.1.3 2.3.5 3.5.5-.5-1-.8-2.2-.8-3.4 0-5 4.8-9 10.7-9.1C20 3.2 16.4 1 12 1Z"/>
         <path fill="#07b75e" d="M21.5 7.8c-5.2 0-9.3 3.4-9.3 7.8s4.1 7.9 9.3 7.9c1.1 0 2.2-.2 3.2-.5l3.6 1.8-.8-3c2.2-1.5 3.4-3.7 3.4-6.2 0-4.4-4.2-7.8-9.4-7.8Z"/>
         <g fill="white"><circle cx="8" cy="7.6" r="1.25"/><circle cx="15.5" cy="7.6" r="1.25"/><circle cx="18.1" cy="13.8" r="1.1"/><circle cx="25" cy="13.8" r="1.1"/></g>
-      </svg>微信扫码登录
+      </svg>打开微信扫一扫
     </h2>
-    <img src={sitePath('/design-preview/wechat-demo-qr.svg')} alt="演示二维码" width="150" height="150"/>
-    <p>本地演示二维码</p>
+    <img className="kg-login-qr" src={sitePath('/design-preview/wechat-login-qr.svg')} alt="演示二维码" width="184" height="184"/>
+    <p>{hospital ? <>微信快捷登录 <strong>医院机构版</strong></> : <>微信快捷登录 <strong>个人版</strong></>}</p>
   </aside>;
-}
-
-function HospitalPanel() {
-  return <div className="kg-login-side kg-login-hospital" aria-hidden="true">
-    <svg width="144" height="144" viewBox="15 13 128 128" fill="none" stroke="currentColor"
-      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 113h82M29 113V71a4 4 0 0 1 4-4h17m49-5h15a4 4 0 0 1 4 4v16"/>
-      <path d="M50 113V44a4 4 0 0 1 4-4h41a4 4 0 0 1 4 4v69M58 40v-5a3 3 0 0 1 3-3h27a3 3 0 0 1 3 3v5"/>
-      <path d="M74.5 49v16m-8-8h16" strokeWidth="2.4"/>
-      <path d="M61 78h6m5 0h5m5 0h6m-27 9h6m5 0h5m5 0h6M37 78h5m-5 10h5m-5 10h5m64-23h4"/>
-      <path d="M65 113v-13a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v13m-9.5-16v16"/>
-      <path d="M117 87c4 3 9 5 14 6v9c0 9-6 15-14 19-8-4-14-10-14-19v-9c5-1 10-3 14-6Z"/>
-      <path d="m112 104 3.5 3.5 6.5-7" strokeWidth="2.2"/>
-    </svg>
-  </div>;
 }
 
 function LoginDialog({ title, onClose, children }) {
@@ -94,6 +81,22 @@ function LoginDialog({ title, onClose, children }) {
     <header><h2 id="kg-modal-title">{title}</h2><button type="button" className="kg-icon-button" onClick={onClose} aria-label="关闭"><X size={20}/></button></header>
     {children}
   </dialog>;
+}
+
+const UPDATE_DISMISS_KEY = 'kg-login-update-dismissed';
+
+function UpdateNotice({ onClose }) {
+  return <section className="kg-login-update" aria-labelledby="kg-login-update-title">
+    <span className="kg-login-update-icon" aria-hidden="true"><RefreshCw size={16} strokeWidth={1.8}/></span>
+    <div>
+      <h2 id="kg-login-update-title">系统更新<span>2026-12-01</span></h2>
+      <p>
+        <span>因系统升级，请本网站（<strong>www.kgcure.com</strong>）原用户通过<strong>企业用户入口</strong>进行登录，</span>
+        <span>（<strong>ai.kgcure.com</strong>）子系统用户通过<strong>个人用户入口</strong>进行登录。</span>
+      </p>
+    </div>
+    <button type="button" className="kg-login-update-close" onClick={onClose} aria-label="关闭系统更新说明"><X size={16}/></button>
+  </section>;
 }
 
 function LoginForm({ identity, method, onLogin }) {
@@ -158,8 +161,15 @@ function LoginForm({ identity, method, onLogin }) {
 export function Login({ onBack, onLogin }) {
   const [identity, setIdentity] = useState(() => new URLSearchParams(window.location.search).get('identity') === 'hospital' ? 'hospital' : 'personal');
   const [methods, setMethods] = useState({ personal: 'phone', hospital: 'phone' });
+  const [showUpdate, setShowUpdate] = useState(() => {
+    try { return sessionStorage.getItem(UPDATE_DISMISS_KEY) !== '1'; } catch { return true; }
+  });
+  function dismissUpdate() {
+    setShowUpdate(false);
+    try { sessionStorage.setItem(UPDATE_DISMISS_KEY, '1'); } catch { /* storage unavailable */ }
+  }
   const method = methods[identity];
-  return <main className="kg-login">
+  return <main className={'kg-login' + (identity === 'hospital' ? ' is-hospital' : '')}>
     <header className="kg-login-top"><button type="button" onClick={onBack}><ArrowLeft size={16}/>返回首页</button></header>
     <div className="kg-login-stage">
       <h1 className="kg-login-heading">
@@ -175,8 +185,9 @@ export function Login({ onBack, onLogin }) {
             {method === id && <LoginForm key={identity} identity={identity} method={id} onLogin={() => onLogin(identity)}/>}
           </div>)}
         </section>
-        {identity === 'personal' ? <WeChatPanel/> : <HospitalPanel/>}
+        <WeChatPanel identity={identity}/>
       </div>
+      {showUpdate && <UpdateNotice onClose={dismissUpdate}/>}
     </div>
   </main>;
 }
