@@ -19,7 +19,7 @@ function MiniSwatches({ colors }) {
 
 export function DrawingControls({ values, onChange, recipe, onRecipeChange }) {
   const [open, setOpen] = useState(null);
-  const [dialog, setDialog] = useState(null);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const root = useRef(null);
   const trigger = useRef(null);
   const menu = useRef(null);
@@ -89,11 +89,6 @@ export function DrawingControls({ values, onChange, recipe, onRecipeChange }) {
             {selected === option && <Check size={16} aria-hidden="true" />}
           </button>)}
         </div>
-        {key === 'palette' && <div className="ds-draw-custom-action" role="none">
-          <button type="button" role="menuitem" aria-haspopup="dialog" onClick={() => { closeMenu(); setDialog('recipe'); }}>
-            自定义绘图配方
-          </button>
-        </div>}
       </div>}
     </div>;
   }
@@ -120,12 +115,12 @@ export function DrawingControls({ values, onChange, recipe, onRecipeChange }) {
         onSelect: option => onChange('format', option),
       })}
       <div className="ds-draw-control">
-        <button type="button" className="sp-tool-select" aria-haspopup="dialog" onClick={() => { setOpen(null); setDialog('advanced'); }}>
+        <button type="button" className="sp-tool-select" aria-haspopup="dialog" onClick={() => { setOpen(null); setAdvancedOpen(true); }}>
           <SlidersHorizontal size={16} aria-hidden="true" /><span>高级设置</span>
         </button>
       </div>
     </div>
-    {dialog && <DrawingConfigurationDialog value={recipe} pictureOnly={dialog === 'advanced'}
-      onClose={() => setDialog(null)} onApply={selection => { onRecipeChange(selection); setDialog(null); }} />}
+    {advancedOpen && <DrawingConfigurationDialog value={recipe} pictureOnly
+      onClose={() => setAdvancedOpen(false)} onApply={selection => { onRecipeChange(selection); setAdvancedOpen(false); }} />}
   </>;
 }

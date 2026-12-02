@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { PageNavigation } from './SecondaryPageShell.jsx';
+import { TaskCaseCards } from './TaskCaseCards.jsx';
+import { detailCaseCards } from './review-case-cards.js';
 import { agentGlyph, evaluationAlertGlyph, evaluationShieldGlyph, exclusiveGlyph, skillGlyph } from './capability-glyphs.js';
 import { catalogDetailDocument } from './catalog-detail-document.js';
 import { certifiedEvaluationLabel, hasEvaluationCertification, missingEvaluationLabel } from '../content/review-capabilities.js';
@@ -7,6 +10,7 @@ import certificationTheme from './evaluation-certification.css?raw';
 import detailTheme from './review-pages/detail-theme.css?raw';
 import evaluationTheme from './review-pages/evaluation-theme.css?raw';
 import cardHover from './card-hover.css?raw';
+import taskCaseStyles from './task-case-cards.css?raw';
 import tokens from './tokens.css?raw';
 import './review-document.css';
 
@@ -83,7 +87,7 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
     let current = true;
     documents[kind]().then(({ default: source }) => {
       if (!current) return;
-      const theme = kind === 'evaluation' ? evaluationTheme : `${detailTheme}\n${cardHover}`;
+      const theme = kind === 'evaluation' ? evaluationTheme : `${detailTheme}\n${cardHover}\n${taskCaseStyles}`;
       const certification = kind === 'skill' ? certificationTheme : '';
       const html = source
         .replace('<!-- workbench-theme -->', () => `<style>${tokens}\n${certification}\n${theme}</style>`)
@@ -92,7 +96,10 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
         .replace(`<body data-page="${kind}">`, `<body data-page="${kind}" data-saved="${Boolean(initialSaved)}">`);
       const detail = kind === 'skill' ? withSkillEvaluationCertification(html, certified) : html;
       const content = item && !item.reviewCases ? catalogDetailDocument(detail, item, canLaunch) : detail;
-      setDocument({ html: content, failed: false });
+      // The sandboxed detail document uses the same card markup as the workbench.
+      const withCases = item ? content.replace('<!-- task-case-cards -->', () =>
+        renderToStaticMarkup(<TaskCaseCards cases={detailCaseCards(item)} detail/>)) : content;
+      setDocument({ html: withCases, failed: false });
     }).catch(() => {
       if (current) setDocument({ html: '', failed: true });
     });

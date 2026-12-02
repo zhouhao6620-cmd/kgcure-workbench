@@ -1,5 +1,7 @@
 import { CaseCategory } from '../design-preview/components.jsx';
 import { evidenceCases } from '../cases/evidence.js';
+import { TaskCaseCards } from './TaskCaseCards.jsx';
+import './task-case-cards.css';
 
 const SHORT_CASE_TYPES = {
   论文查新与相似研究核验: '选题查新',
@@ -40,5 +42,12 @@ export function BusinessCases({ title, cases, kind, showCaseType, onOpenCase, cl
 }
 
 export function TaskCaseGallery({ onOpenCase }) {
-  return <BusinessCases title="典型科研案例" cases={evidenceCases} showCaseType onOpenCase={onOpenCase} className="ds-task-case-gallery"/>;
+  return <section className="case-section">
+    <h2 className="ds-case-gallery-title">典型科研案例</h2>
+    <TaskCaseCards cases={taskCases} onOpenCase={() => onOpenCase()}/>
+  </section>;
 }
+
+const taskCases = evidenceCases.map(({ title, tag, svg }) => ({
+  title, category: SHORT_CASE_TYPES[tag] ?? tag, artwork: caseThumbnail(svg, true),
+}));

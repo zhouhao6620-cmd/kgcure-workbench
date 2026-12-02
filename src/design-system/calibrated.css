@@ -134,19 +134,6 @@
   white-space: nowrap;
 }
 
-.ds-first-level .ds-task-case-gallery .case-card > .case-thumb {
-  grid-template-rows: 24px minmax(0, 1fr);
-}
-.ds-task-case-gallery .case-card .ds-case-category {
-  border-color: transparent;
-  border-radius: var(--ds-radius-quick-entry);
-  color: #fff;
-}
-.ds-task-case-gallery .case-card:first-child .ds-case-category { background: var(--ds-ink); }
-.ds-task-case-gallery .case-card:nth-child(2) .ds-case-category { background: var(--ds-primary); }
-.ds-task-case-gallery .case-card:nth-child(3) .ds-case-category { background: var(--ds-brand-purple); }
-.ds-task-case-gallery .case-card:nth-child(4) .ds-case-category { background: var(--ds-brand-gold); }
-
 :is(.ds-spec-preview .sp-spec-channel, .business-workspace .ds-first-level) .case-section .case-title,
 .ds-spec-preview .sp-case-caption strong {
   font-size: 14px;

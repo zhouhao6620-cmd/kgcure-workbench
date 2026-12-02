@@ -116,17 +116,17 @@ export function DrawingConfigurationDialog({ value, onApply, onClose, pictureOnl
 
   return <Modal title={pictureOnly ? '高级设置' : '自定义绘图配方'} onClose={onClose}
     wide={!pictureOnly} className={pictureOnly ? 'ds-draw-advanced-modal' : 'ds-recipe-modal'}
-    footer={<>
-      {pictureOnly ? <Button onClick={resetPicture}>恢复默认</Button> :
-        <button type="button" className="ds-recipe-smart-color" aria-pressed={draft.color === AUTO}
-          onClick={() => setDraft(current => ({ ...current, color: AUTO }))}>
-          <Sparkles size={16} aria-hidden="true" />使用智能配色
-        </button>}
+    footer={pictureOnly ? <>
+      <Button onClick={resetPicture}>恢复默认</Button>
+      <Button variant="primary" onClick={() => onApply(draft)}>完成</Button>
+    </> : <>
+      <button type="button" className="ds-recipe-smart-color" aria-pressed={draft.color === AUTO}
+        onClick={() => setDraft(current => ({ ...current, color: AUTO }))}>
+        <Sparkles size={16} aria-hidden="true" />使用智能配色
+      </button>
       <div className="ds-draw-dialog-actions">
         <Button onClick={onClose}>取消</Button>
-        <Button variant="primary" onClick={() => onApply(draft)}>
-          {pictureOnly ? '完成' : <><Check size={16} aria-hidden="true" />使用此配方方案</>}
-        </Button>
+        <Button variant="primary" onClick={() => onApply(draft)}><Check size={16} aria-hidden="true" />使用此配方方案</Button>
       </div>
     </>}>
     <div className="ds-recipe">

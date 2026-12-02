@@ -69,7 +69,11 @@
 .kg-login-body .kg-login-form { gap: 22px; }
 @media (min-width: 641px) {
   .kg-login-body section > [role=tabpanel]:not([hidden]) .kg-login-form {
-    min-height: var(--login-side-block); align-content: space-between;
+    min-height: var(--login-side-block); align-content: center;
+  }
+  /* Keep the agreement line closer to the verification field above it. */
+  .kg-login-body section > [role=tabpanel]:not([hidden]) .kg-login-form > div:nth-child(3) {
+    margin-top: -10px;
   }
 }
 .kg-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }

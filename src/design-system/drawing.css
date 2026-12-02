@@ -19,9 +19,6 @@
 .ds-draw-mini-swatches i{width:6px;height:6px;border-radius:1px;}
 .ds-draw-palette-menu{display:flex;flex-direction:column;max-height:min(490px,65dvh);}
 .ds-draw-palette-menu .ds-draw-menu-options{min-height:0;overflow-y:auto;overscroll-behavior:contain;}
-.ds-draw-custom-action{flex:none;margin-top:4px;padding-top:4px;border-top:1px solid var(--ds-card-line);}
-.ds-draw-custom-action button{color:var(--ds-primary-hover);}
-.ds-draw-custom-action button:is(:hover,:focus-visible){background:var(--ds-message);color:var(--ds-primary-hover);}
 .ds-draw-controls button:focus-visible{outline:2px solid #8993a3;outline-offset:2px;}
 @media (max-width: 699px) {
  .ds-draw-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
@@ -69,10 +66,8 @@
  text-align: center;
 }
 .ds-recipe-modal.sp-modal { width: 780px; }
-.ds-recipe-modal .sp-modal-header h2,
-.ds-draw-advanced-modal .sp-modal-header h2 { font-size: 18px; line-height: 26px; }
-.ds-recipe-modal .sp-modal-footer,
-.ds-draw-advanced-modal .sp-modal-footer {
+.ds-recipe-modal .sp-modal-header h2 { font-size: 18px; line-height: 26px; }
+.ds-recipe-modal .sp-modal-footer {
  display: flex;
  flex: none;
  justify-content: flex-end;
@@ -80,7 +75,6 @@
  padding-block: 12px;
  border-top: 1px solid var(--ds-card-line);
 }
-.ds-draw-advanced-modal .sp-modal-footer > button:first-child { margin-right: auto; }
 .ds-recipe-modal .sp-modal-footer { flex-wrap: wrap; }
 .ds-draw-dialog-actions { display: flex; align-items: center; gap: 8px; }
 .ds-recipe-smart-color {
@@ -251,14 +245,43 @@
  margin-top: 14px;
 }
 .ds-recipe-modal .ds-field-select-menu { inset: auto auto calc(var(--ds-button-height) + 4px) 0; }
-.ds-recipe .ds-draw-advanced-options { display: grid; gap: 8px; margin-bottom: 16px; }
-.ds-recipe .ds-draw-advanced-options:last-child { margin-bottom: 0; }
-.ds-draw-advanced-options legend { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
-.ds-draw-advanced-options > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.ds-draw-advanced-options button[aria-pressed="true"] {
- border-color: var(--ds-primary);
- color: var(--ds-primary-hover);
- background: var(--ds-message);
+.ds-draw-advanced-modal.sp-modal {
+ --draw-dialog-inset: 24px;
+ width: 512px;
+ border: 1px solid var(--ds-line);
+}
+.ds-draw-advanced-modal .sp-modal-header {
+ position: relative;
+ padding: 20px var(--draw-dialog-inset) 0;
+}
+.ds-draw-advanced-modal .sp-modal-header h2 { font-size: 20px; line-height: 30px; font-weight: 600; }
+.ds-draw-advanced-modal .sp-modal-header .sp-icon-button { position: absolute; top: 8px; right: 8px; }
+.ds-draw-advanced-modal .sp-modal-header .sp-icon-button svg { width: 16px; height: 16px; }
+.ds-draw-advanced-modal .sp-modal-body { padding: 20px var(--draw-dialog-inset) 0; }
+.ds-draw-advanced-modal .sp-modal-footer {
+ display: flex;
+ flex: none;
+ justify-content: flex-end;
+ gap: 8px;
+ padding: 24px var(--draw-dialog-inset);
+}
+.ds-draw-advanced-modal .sp-modal-footer .sp-button { min-height: 38px; padding-inline: 16px; }
+.ds-recipe .ds-draw-advanced-options + .ds-draw-advanced-options { margin-top: 24px; }
+.ds-draw-advanced-options legend { padding: 0; margin-bottom: 10px; font-size: 14px; line-height: 22px; font-weight: 600; }
+.ds-draw-advanced-options > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-draw-advanced-options .sp-button {
+ min-height: 34px;
+ padding: 4px 12px;
+ border-radius: 8px;
+ color: var(--ds-secondary);
+ font-size: 14px;
+ line-height: 20px;
+ font-weight: 400;
+}
+.ds-draw-advanced-options .sp-button[aria-pressed="true"] {
+ border-color: var(--ds-ink);
+ color: #fff;
+ background: var(--ds-ink);
 }
 @container (max-width: 580px) {
  .ds-recipe .ds-recipe-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -266,8 +289,8 @@
  .ds-recipe-preview, .ds-recipe-palette-list { grid-area: auto; }
 }
 @media (max-width: 699px) {
- .ds-recipe-modal .sp-modal-footer,
- .ds-draw-advanced-modal .sp-modal-footer { padding-inline: 18px; }
+ .ds-recipe-modal .sp-modal-footer { padding-inline: 18px; }
+ .ds-draw-advanced-modal.sp-modal { --draw-dialog-inset: 18px; }
 }
 @media (max-width: 380px) {
  .ds-recipe-modal .sp-modal-footer { gap: 6px; padding-inline: 12px; }

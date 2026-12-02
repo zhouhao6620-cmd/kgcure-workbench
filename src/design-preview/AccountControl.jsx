@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, ClipboardCheck, Coins, CreditCard, Crown, Gift, Heart, Languages, LogOut, User } from 'lucide-react';
 import './account-control.css';
 import { QuotaProgress } from '../design-system/QuotaProgress.jsx';
-import { SAMPLE_QUOTA_REMAINING, SAMPLE_RESET } from '../pages/billing-usage-data.js';
+import { SAMPLE_QUOTA_REMAINING, SAMPLE_RESET_REMAINING } from '../pages/billing-usage-data.js';
 import { LanguageOptions, useLanguagePreference } from '../design-system/LanguageOptions.jsx';
 
 const TIERS = { free:'免费', basic:'基础', plus:'Plus', pro:'PRO' };
@@ -53,7 +53,7 @@ export function AccountControl({nickname='周浩',avatar='/design-preview/accoun
     <span className="sp-account-quota-heading"><span>周额度剩余</span><strong>{quotaRemaining === null ? '未开通' : `${quotaRemaining}%`}</strong></span>
     {quotaRemaining !== null && <>
      <QuotaProgress remaining={quotaRemaining} className="sp-account-quota-track" />
-     <span className="sp-account-quota-reset"><time dateTime={SAMPLE_RESET.dateTime}>{SAMPLE_RESET.date}</time>重置</span>
+     <span className="sp-account-quota-reset"><time dateTime="P6DT23H">{SAMPLE_RESET_REMAINING}</time>后重置</span>
     </>}
    </button>
    {GROUPS.map((group,i)=><div className="sp-account-menu-group" role="group" key={i}>{group.map(({label,icon:Icon,target})=><button key={label} role="menuitem" type="button" className={target === 'invite' ? 'sp-account-menu-item sp-account-invite' : 'sp-account-menu-item'} aria-label={target==='/workspace/approvals'&&approvalCount?label+'，'+approvalCount+' 项待审批':undefined} onClick={()=>choose(target)}><Icon size={18}/><span>{label}</span>{target==='/workspace/approvals'&&<ApprovalBadge count={approvalCount}/>}</button>)}</div>)}

@@ -23,6 +23,7 @@ export const POINTS_INVITE = { reward: 500, weeklyLimit: 10 };
 export const SAMPLE_QUOTA_INVITES = 2;
 export const SAMPLE_POINTS_INVITES = 2;
 export const SAMPLE_QUOTA_REMAINING = 38;
+export const SAMPLE_RESET_REMAINING = '6天23小时';
 export const SAMPLE_RESET = {
   dateTime: '2026-11-20T10:00:00+08:00',
   date: '11/20 10:00',
