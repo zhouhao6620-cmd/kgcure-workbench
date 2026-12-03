@@ -11,7 +11,7 @@ import './capability-share.css';
 const features = [
   { icon: Layers3, title: '科研AI能力集' },
   { icon: Cpu, title: '开箱即用零配置' },
-  { icon: ClipboardCheck, title: '科研场景验证' },
+  { icon: ClipboardCheck, title: '真实场景实测' },
 ];
 
 function DesktopIllustration() {
