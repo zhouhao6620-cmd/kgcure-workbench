@@ -224,7 +224,7 @@ export function SpaceDirectoryOptions({ spaces, value, selectedFolder, caption, 
   </>;
 }
 
-export function Composer({ chat = false, draft, onDraft, model, onModel, ability, onAbility, space, spaceFolder, spaces, onSpace, attachments, onAttach, onRemove, onSend, onViewAll, onNewSpace, annotate = false, placeholder, inputLabel, showCapabilities = true, showSpace = true, configuration, skills = SKILLS, agents = AGENTS }) {
+export function Composer({ chat = false, draft, onDraft, model, onModel, ability, onAbility, space, spaceFolder, spaces, onSpace, attachments, onAttach, onRemove, onSend, sendDisabled = false, onViewAll, onNewSpace, annotate = false, placeholder, inputLabel, showCapabilities = true, showSpace = true, configuration, skills = SKILLS, agents = AGENTS }) {
   const sources = useContext(ComposerSources);
   const availableSpaces = spaces ?? sources?.spaces ?? [];
   const selectedSpace = availableSpaces.find(item => item.id === space);
@@ -289,7 +289,8 @@ export function Composer({ chat = false, draft, onDraft, model, onModel, ability
     return () => { window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); window.visualViewport?.removeEventListener("resize", place); };
   }, [open, chat]);
   const selectedModel = MODELS.find(item => item.id === model) || MODELS[0];
-  function send(event) { event.preventDefault(); if (!draft.trim() && !attachments.length) return; setOpen(null); onSend(); }
+  const cannotSend = sendDisabled || (!draft.trim() && !attachments.length);
+  function send(event) { event.preventDefault(); if (cannotSend) return; setOpen(null); onSend(); }
   function capabilityPicker(kind) {
     const isSkill = kind === "skill";
     const items = isSkill ? skills : agents;
@@ -316,7 +317,7 @@ export function Composer({ chat = false, draft, onDraft, model, onModel, ability
         {open === "attachment" && <AttachmentSourceMenu style={menuPosition}
           onLocal={() => { setOpen(null); triggerRef.current?.focus(); fileInput.current?.click(); }}
           onBrowse={source => { setOpen(null); setAttachmentSource(source); }}/>}
-      </div><input className="sp-visually-hidden" tabIndex={-1} type="file" ref={fileInput} multiple aria-label="选择本地附件" onChange={event => { onAttach(Array.from(event.target.files || [])); event.target.value = ""; }} />{!chat && showCapabilities && <>{capabilityPicker("skill")}{capabilityPicker("agent")}</>}</div><div className="sp-composer-right"><div className="sp-picker-anchor"><button type="button" className="sp-model-select" aria-label="选择模型" aria-expanded={open === "model"} aria-haspopup="menu" onClick={event => toggle("model", event.currentTarget)}><span><span className="sp-model-brand">Shuyu </span>{selectedModel.name.replace("Shuyu ", "")}</span><ChevronDown size={12} /></button>{open === "model" && <div className="sp-popover sp-model-picker" style={menuPosition} role="menu" aria-label="选择模型"><div className="sp-menu-caption">选择模型</div>{MODELS.map(item => <button type="button" key={item.id} className="sp-menu-choice" role="menuitemradio" aria-checked={model === item.id} onClick={() => { onModel(item.id); setOpen(null); }}><span><strong>{item.name}</strong><small>{item.description}</small></span>{model === item.id && <Check size={16} />}</button>)}</div>}</div><button type="submit" className="sp-send" aria-label="发送消息" disabled={!draft.trim() && !attachments.length}><ArrowUp size={21} strokeWidth={2} /></button></div></div>
+      </div><input className="sp-visually-hidden" tabIndex={-1} type="file" ref={fileInput} multiple aria-label="选择本地附件" onChange={event => { onAttach(Array.from(event.target.files || [])); event.target.value = ""; }} />{!chat && showCapabilities && <>{capabilityPicker("skill")}{capabilityPicker("agent")}</>}</div><div className="sp-composer-right"><div className="sp-picker-anchor"><button type="button" className="sp-model-select" aria-label="选择模型" aria-expanded={open === "model"} aria-haspopup="menu" onClick={event => toggle("model", event.currentTarget)}><span><span className="sp-model-brand">Shuyu </span>{selectedModel.name.replace("Shuyu ", "")}</span><ChevronDown size={12} /></button>{open === "model" && <div className="sp-popover sp-model-picker" style={menuPosition} role="menu" aria-label="选择模型"><div className="sp-menu-caption">选择模型</div>{MODELS.map(item => <button type="button" key={item.id} className="sp-menu-choice" role="menuitemradio" aria-checked={model === item.id} onClick={() => { onModel(item.id); setOpen(null); }}><span><strong>{item.name}</strong><small>{item.description}</small></span>{model === item.id && <Check size={16} />}</button>)}</div>}</div><button type="submit" className="sp-send" aria-label="发送消息" disabled={cannotSend}><ArrowUp size={21} strokeWidth={2} /></button></div></div>
     </form>
     {!chat && showSpace && <div className="sp-space-strip"><div className="sp-picker-anchor"><button type="button" className="sp-space-select" aria-label="选择任务归属空间" title={directoryName} aria-expanded={open === "space"} aria-haspopup="menu" onClick={event => toggle("space", event.currentTarget)}><DirectoryIcon size={16} strokeWidth={1.7} aria-hidden="true"/><span>{directoryName}</span><ChevronDown size={12} /></button>{open === "space" && <div className="sp-popover sp-space-picker" style={menuPosition} role="menu" aria-label="任务归属空间"><SpaceDirectoryOptions spaces={availableSpaces} value={space} selectedFolder={spaceFolder} caption="请选择空间目录"
         libraryLabel="默认到文件库" librarySelected={!selectedSpace}

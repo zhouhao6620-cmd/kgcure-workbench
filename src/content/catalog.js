@@ -45,4 +45,4 @@ export const STORE_FEATURES = {
     { id: '1046', tone: 'mint', kicker: '证据整合', title: '把综述问题写成研究方案', description: '定义纳入标准，规划检索与筛选' },
   ],
 };
-export function downloadText(name,content){const url=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+export function downloadText(name,content,type='text/markdown;charset=utf-8'){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

@@ -64,6 +64,7 @@
 
 .capability-demo-identity svg { flex: none; }
 .capability-demo-identity[data-kind="agent"] { color: var(--ds-ink); }
+.capability-demo-transcript .msg.is-user .bubble { max-width: var(--ds-chat-user-bubble-max); overflow-wrap: anywhere; }
 
 .capability-demo-configuration {
   margin-block: 12px 0;
@@ -81,15 +82,21 @@
 .capability-demo-configuration dt { font-weight: 600; }
 .capability-demo-configuration dd { margin: 0; color: #596579; }
 
-.capability-demo-steps {
+.msg.is-assistant > .capability-demo-steps {
   display: grid;
   gap: 4px;
   margin: 6px 0 0;
-  padding-left: 24px;
+  padding: 0;
+  list-style: none;
   font-size: 14px;
+  line-height: 22px;
 }
+.capability-demo-steps > li { margin: 0; }
 
-.capability-demo-steps summary { cursor: pointer; }
-.capability-demo-steps summary span { font-weight: 600; }
-.capability-demo-steps small { margin-left: 8px; color: #667085; font-size: 12px; }
-.capability-demo-steps details p { margin: 0; color: #596579; }
+.capability-demo-steps summary { display: flex; align-items: center; gap: 8px; min-height: 30px; list-style: none; cursor: pointer; }
+.capability-demo-steps summary::-webkit-details-marker { display: none; }
+.capability-demo-steps small { margin-inline-start: auto; color: var(--ds-secondary); white-space: nowrap; }
+.capability-demo-steps summary[aria-current="step"] small { color: var(--ds-primary); }
+.capability-demo-steps summary > svg:last-child { flex: none; }
+.capability-demo-steps details:not([open]) summary > svg:last-child { transform: rotate(-90deg); }
+.capability-demo-steps details p { margin: 0 0 0 22px; color: #596579; }

@@ -1,8 +1,16 @@
 // Minimal valid OpenXML package: same local preview text, no external service.
-export function downloadWord(name, text) {
+export function downloadWord(name, text, { structured = false } = {}) {
   const encode = s => new TextEncoder().encode(s);
   const escape = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + text.split('\n').map(line=>'<w:p><w:r><w:t xml:space="preserve">'+escape(line)+'</w:t></w:r></w:p>').join('')+'<w:sectPr/></w:body></w:document>';
+  function paragraph(line) {
+    const heading = structured && line.match(/^(#{1,2}) (.+)$/);
+    const properties = heading ? '<w:pPr><w:keepNext/><w:spacing w:before="220" w:after="100"/></w:pPr>' : '';
+    const size = heading?.[1]?.length === 1 ? 36 : 28;
+    const run = heading ? `<w:rPr><w:b/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr>` : '';
+    const content = heading ? heading[2] : structured ? line.replaceAll('**', '').replace(/^- /, '• ') : line;
+    return `<w:p>${properties}<w:r>${run}<w:t xml:space="preserve">${escape(content)}</w:t></w:r></w:p>`;
+  }
+  const document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + text.split('\n').map(paragraph).join('')+'<w:sectPr/></w:body></w:document>';
   const entries = [['[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],['_rels/.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],['word/document.xml',document]];
   const crc32 = bytes => {let n=0xffffffff;for(const byte of bytes){n^=byte;for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);}return (n^0xffffffff)>>>0;};
   const local=[],central=[];let offset=0;

@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Composer } from '../design-preview/components.jsx';
 import { addComposerAttachments } from './composer-sources.js';
 import { BUSINESS_SKILLS, BUSINESS_AGENTS } from '../content/catalog.js';
-export function BoundComposer({value,onChange,onSubmit,onToast,chat=false,placeholder,inputLabel,showCapabilities=true,showSpace=true,configuration,initialAbility=null,initialModel='pro',initialAttachments=[],initialSpace=null,initialFolder=null,model:externalModel,onModelChange,onNavigate,onRequireCapability}) {
+export function BoundComposer({value,onChange,onSubmit,onToast,chat=false,placeholder,inputLabel,showCapabilities=true,showSpace=true,configuration,initialAbility=null,initialModel='pro',initialAttachments=[],initialSpace=null,initialFolder=null,model:externalModel,onModelChange,onNavigate,onRequireCapability,onChooseAbility}) {
  const [model,setModel]=useState(initialModel),[ability,setAbility]=useState(initialAbility),[destination,setDestination]=useState({space:initialSpace,folderId:initialFolder}),[attachments,setAttachments]=useState(initialAttachments);
  const selectedModel=externalModel ? (/image/i.test(externalModel)?'image':/flash/i.test(externalModel)?'flash':'pro') : model;
  function selectAbility(item) {
-   if (onRequireCapability?.(item) !== false) setAbility(item);
+   if (item && onChooseAbility) onChooseAbility(item, { text: value, attachments, model: selectedModel });
+   else if (onRequireCapability?.(item) !== false) setAbility(item);
  }
  function send() {
    if (!value.trim() && !attachments.length) return;

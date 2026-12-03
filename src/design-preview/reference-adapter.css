@@ -144,10 +144,12 @@
 .sp-thought-chain h4 { font-size:14px; line-height:22px; font-weight:600; margin-bottom:12px; }
 .sp-chain-node { display:grid; grid-template-columns:20px minmax(0,1fr); column-gap:10px; position:relative; padding-bottom:12px; }
 .sp-chain-node:not(:last-child)::after { content:''; position:absolute; left:9px; top:24px; bottom:0; border-left:1px solid #e1e5ed; }
-.sp-chain-dot { display:flex; align-items:center; justify-content:center; width:20px; height:28px; color:#9da5b2; }
-.sp-chain-node.is-success .sp-chain-dot { color:#348260; }
-.sp-chain-node.is-loading .sp-chain-dot { color:var(--sp-blue); }
-.sp-chain-node.is-abort .sp-chain-dot { color:#b37a32; }
+.sp-chain-dot { display:flex; align-items:center; justify-content:center; width:20px; height:28px; }
+.sp-task-step-marker { display:inline-grid; place-items:center; flex:none; width:14px; height:14px; border-radius:50%; color:#7d8795; }
+.sp-task-step-marker[data-status="success"] { background:#e9f4ee; color:#277653; }
+.sp-task-step-marker[data-status="loading"] { color:var(--sp-blue); }
+.sp-task-step-marker[data-status="abort"] { color:#b37a32; }
+@media(prefers-reduced-motion:reduce) { .sp-task-step-marker .sp-spin { animation:none; } }
 .sp-chain-node > div { border:1px solid #e4e7ed; border-radius:6px; background:white; overflow:hidden; }
 .sp-chain-node > div > button { width:100%; display:flex; align-items:center; gap:8px; padding:10px 12px; text-align:left; border:0; background:transparent; font-size:14px; line-height:22px; }
 .sp-chain-node strong { font-size:14px; font-weight:500; }

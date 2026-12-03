@@ -104,7 +104,7 @@
 }
 .sp-design-app .sp-agent-ability {
  display:flex; align-items:center; gap:6px; min-width:0; min-height:32px; padding:6px 7px;
- border-radius:4px; background:#f5f6f7; color:#41454a;
+ border-radius:4px; background:var(--ds-capability-label-surface); color:#41454a;
  font-size:12px; line-height:18px; font-weight:400;
 }
 .sp-design-app .sp-agent-ability > svg { flex:none; color:#686c72; }

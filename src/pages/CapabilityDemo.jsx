@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Loader2, RotateCcw } from 'lucide-react';
-import { capabilityDemoTitle } from '../content/capability-demos.js';
+import { ChevronDown, Loader2, RotateCcw } from 'lucide-react';
 import { downloadText } from '../content/catalog.js';
-import { DeliveryCard, ThinkingSummary } from '../design-preview/ConversationPatterns.jsx';
-import { AgentGlyph, Button, Modal, SkillGlyph, StatusTag } from '../design-preview/components.jsx';
+import { DeliveryCard, FilePanelToggle, TaskStepMarker, ThinkingSummary, taskStepLabels } from '../design-preview/ConversationPatterns.jsx';
+import { AgentGlyph, Button, IconButton, Modal, SkillGlyph, StatusTag } from '../design-preview/components.jsx';
+import { ConversationDemoHeader } from './ConversationDemos.jsx';
 import { ChatFrame } from './chats.jsx';
 import './capability-demo.css';
 
-export function CapabilityDemo({ item, demo, delivery, onExit, onRun, onToast }) {
+export function CapabilityDemo({ item, demo, delivery, onExit, onOpenNav, onRun, onToast }) {
   const [phase, setPhase] = useState(0);
   const [replay, setReplay] = useState(0);
   const [sideOpen, setSideOpen] = useState(false);
@@ -38,13 +38,9 @@ export function CapabilityDemo({ item, demo, delivery, onExit, onRun, onToast })
   useEffect(() => {
     if (completed) return;
     const delay = phase === 1 ? 1800 : 950;
-    const timer = window.setTimeout(() => {
-      const nextPhase = phase + 1;
-      setPhase(nextPhase);
-      if (nextPhase === finalPhase && hasDelivery) setSideOpen(true);
-    }, delay);
+    const timer = window.setTimeout(() => setPhase(value => value + 1), delay);
     return () => window.clearTimeout(timer);
-  }, [completed, finalPhase, hasDelivery, phase, replay]);
+  }, [completed, phase, replay]);
 
   useLayoutEffect(() => {
     const panel = scroll.current;
@@ -75,11 +71,12 @@ export function CapabilityDemo({ item, demo, delivery, onExit, onRun, onToast })
   const deliveryCard = completed && file && <DeliveryCard file={file} delivery={delivery} onDownload={() => downloadText(file.name, file.content)}/>;
 
   return <><ChatFrame
-    title={capabilityDemoTitle}
-    onExit={onExit}
+    header={<ConversationDemoHeader title={item.reviewCases?.[0] ?? item.name} backLabel="退出演示" onBack={onExit} onOpenNav={onOpenNav}>
+      <IconButton label="分享当前示例对话" onClick={() => setShareOpen(true)}/>
+      <FilePanelToggle open={sideOpen} onToggle={() => setSideOpen(open => !open)}/>
+    </ConversationDemoHeader>}
     scrollRef={scroll}
     onScroll={trackScroll}
-    onShare={() => setShareOpen(true)}
     sideOpen={sideOpen}
     onToggleSide={() => setSideOpen(open => !open)}
     side={{
@@ -121,9 +118,17 @@ export function CapabilityDemo({ item, demo, delivery, onExit, onRun, onToast })
       {phase >= 3 && <div className="msg is-assistant">
         <p><strong>执行过程</strong></p>
         <ol className="capability-demo-steps">
-          {demo.steps.slice(0, phase - 2).map(([label, detail], index) => <li key={label}>
-            <details><summary><span>{label}</span><small>{phase > index + 3 ? '已完成' : '演示中'}</small></summary><p>{detail}</p></details>
-          </li>)}
+          {demo.steps.slice(0, phase - 2).map(([label, detail], index) => {
+            const status = phase > index + 3 ? 'success' : 'loading';
+            return <li key={label}>
+              <details>
+                <summary aria-current={status === 'loading' ? 'step' : undefined}>
+                  <TaskStepMarker status={status}/><strong>{label}</strong><small>{taskStepLabels[status]}</small><ChevronDown size={14} aria-hidden="true"/>
+                </summary>
+                <p>{detail}</p>
+              </details>
+            </li>;
+          })}
         </ol>
       </div>}
       {completed && <div className="msg is-assistant">

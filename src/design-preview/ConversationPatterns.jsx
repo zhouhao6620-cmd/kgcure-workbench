@@ -1,7 +1,7 @@
 import { sitePath } from "../site-path.js";
 import { ConversationPrompt, FollowUpQuestions } from '../design-system/ConversationPrompt.jsx';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Archive, Download, FolderInput, ImagePlus, ChevronRight, PenLine, ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, FileText, Folder, Layers, LibraryBig, Loader2, Pause, Play, Square, Pencil, Search, Sparkles, Upload, UserRound, Workflow, X } from 'lucide-react';
+import { Archive, Download, FolderInput, ImagePlus, ChevronRight, PenLine, ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, FileText, Folder, Layers, LibraryBig, Loader2, LoaderCircle, Pause, Play, Square, Pencil, Search, Sparkles, Upload, UserRound, Workflow, X } from 'lucide-react';
 import { SkillGlyph, StatusTag, AgentBadge, Button, CaseCategory, SpaceDirectoryOptions } from './components.jsx';
 
 export function FilePanelToggle({ open, onToggle, controls, label = '文件面板' }) {
@@ -11,9 +11,9 @@ export function FilePanelToggle({ open, onToggle, controls, label = '文件面�
   </button>;
 }
 
-export function ThinkingSummary({children,expanded,onToggle,label="已思考",duration="3 秒 · 示例"}) {
+export function ThinkingSummary({children,expanded,onToggle,label="已思考",duration="3 秒 · 示例",icon: Icon=Sparkles}) {
  const [localOpen,setOpen]=useState(false); const open=expanded ?? localOpen;
- return <section className="sp-think sp-initial-think" aria-label="问题理解摘要"><button type="button" aria-expanded={open} onClick={()=>onToggle?onToggle():setOpen(!open)}><Sparkles size={16}/><strong>{label}</strong><span className="sp-think-time">{duration}</span><ChevronDown size={14}/></button>{open&&<div>{children || <><p>已识别研究对象、干预与心血管结局。先确认研究目标，再补充研究范围，便于选择后续任务。</p><small>处理摘要示例</small></>}</div>}</section>;
+ return <section className="sp-think sp-initial-think" aria-label="问题理解摘要"><button type="button" aria-expanded={open} onClick={()=>onToggle?onToggle():setOpen(!open)}><Icon size={16} strokeWidth={1.7} aria-hidden="true"/><strong>{label}</strong>{duration&&<span className="sp-think-time">{duration}</span>}<ChevronDown size={14} aria-hidden="true"/></button>{open&&<div>{children || <><p>已识别研究对象、干预与心血管结局。先确认研究目标，再补充研究范围，便于选择后续任务。</p><small>处理摘要示例</small></>}</div>}</section>;
 }
 export function conversationCapabilityName(item) {
  return item.name.replace(/\s+(?:Skill|Agent)$/i, '');
@@ -51,6 +51,57 @@ export function RegressionConfig({ onConfirm }) {
   </form>;
 }
 const PROCESS_ICONS=[Search,Layers,FileText,FileCheck2];
+
+export function TaskTrack({ steps, stage, waiting }) {
+ return <ol style={{'--track-count':steps.length}}>{steps.map((step,i)=><li key={step} className={i<stage?'is-done':i===stage&&!waiting?'is-current':''} aria-current={i===stage&&!waiting?'step':undefined}><span><img src={sitePath('/design-preview/reference-icons/med-task-'+(steps.length===6?i:steps.length===4?[0,1,3,5][i]:i%6)+'.svg')} alt=""/></span><strong>{step}</strong></li>)}</ol>;
+}
+
+export function TaskChain({ icon: Icon, children, actions }) {
+ return <section className="sp-thought-chain" aria-label="任务链">
+  <h4>{Icon&&<Icon size={16} strokeWidth={1.7} aria-hidden="true"/>}任务链{actions}</h4>
+  {children}
+ </section>;
+}
+
+export const taskStepLabels = { pending: '待执行', loading: '进行中', success: '已完成' };
+
+export function TaskStepMarker({ status, paused }) {
+ const running = status === 'loading' && !paused;
+ const Icon = status === 'success' ? Check : running ? LoaderCircle : Circle;
+ return <span className="sp-task-step-marker" data-status={status} aria-hidden="true">
+  <Icon size={running ? 14 : status === 'success' ? 10 : 12} strokeWidth={status === 'success' ? 2.2 : 1.8} className={running ? 'sp-spin' : undefined}/>
+ </span>;
+}
+
+export function TaskChainNode({ label, status, nodeStatus, paused, expanded, onToggle, children }) {
+ const row = <><strong>{label}</strong><span>{status}</span>{onToggle && <ChevronDown size={14} aria-hidden="true"/>}</>;
+ return <div className={'sp-chain-node is-'+nodeStatus}>
+  <span className="sp-chain-dot"><TaskStepMarker status={nodeStatus} paused={paused}/></span>
+  <div>
+   {onToggle ? <button type="button" aria-expanded={expanded} onClick={onToggle}>{row}</button> : <div className="sp-chain-label">{row}</div>}
+   {expanded&&<div className="sp-chain-content">{children}</div>}
+  </div>
+ </div>;
+}
+
+export function TaskActivitySummary({ label, elapsed, running, expanded, onToggle, children, ariaLabel='思考摘要' }) {
+ return <section className="sp-think" aria-label={ariaLabel}>
+  <button type="button" aria-expanded={expanded} onClick={onToggle}>
+   {running?<Loader2 className="sp-spin" size={16} aria-hidden="true"/>:<Sparkles size={16} strokeWidth={1.7} aria-hidden="true"/>}
+   <strong>{label}</strong><span className="sp-think-time">{elapsed}</span><ChevronDown size={14} aria-hidden="true"/>
+  </button>
+  {expanded&&<div><p>{children}</p></div>}
+ </section>;
+}
+
+export function TaskStepDetails({ summary, tool, result }) {
+ return <>
+  <p>{summary}</p>
+  <div className="sp-chain-tool"><SkillGlyph size={14}/><span>{tool}</span><small>Skill · 演示</small></div>
+  <p className="sp-chain-result">{result}</p>
+ </>;
+}
+
 export function TaskJourney({ steps, waiting = false, completed = false, autoRun = false, onComplete, runtime, onRuntimeChange }) {
  const [stage,setStage]=useState(completed ? steps.length : runtime?.stage || 0);
  const [elapsed,setElapsed]=useState(runtime?.elapsed || 0);
@@ -68,10 +119,10 @@ export function TaskJourney({ steps, waiting = false, completed = false, autoRun
  const tools=steps.length===6?['研究问题整理','文献智能检索','科研选题整理','研究条件核对','研究方案规划','学术写作整理']:['研究问题整理','文献智能检索','通用统计分析','学术论文润色'];
  const status = waiting ? '等待输入配置' : aborted ? '任务演示已停止' : paused ? '任务演示已暂停' : complete ? '任务摘要已完成' : '正在整理任务：'+steps[stage];
  const toggle=i=>setExpanded(keys=>keys.includes(i)?keys.filter(k=>k!==i):[...keys,i]);
- return <section className="sp-journey sp-source-journey sp-compact-track" aria-label="任务轨道"><ol style={{'--track-count':steps.length}}>{steps.map((step,i)=><li key={step} className={i<stage?'is-done':i===stage&&!waiting?'is-current':''}><span><img src={sitePath('/design-preview/reference-icons/med-task-'+(steps.length===6?i:steps.length===4?[0,1,3,5][i]:i%6)+'.svg')} alt=""/></span><strong>{step}</strong></li>)}</ol>
+ return <section className="sp-journey sp-source-journey sp-compact-track" aria-label="任务轨道"><TaskTrack steps={steps} stage={stage} waiting={waiting}/>
  {!waiting && <><div className="sp-task-runtime"><span>本地任务演示</span>{!waiting&&!complete&&<div>{autoRun ? <>{!aborted&&<><button type="button" onClick={()=>{setPaused(!paused);setAborted(false);}}>{paused?<Play size={12}/>:<Pause size={12}/>} {paused?'继续':'暂停'}</button><button type="button" onClick={()=>{setAborted(true);setThinkOpen(false);}}><Square size={12}/>停止</button></>}{aborted&&<button type="button" onClick={()=>{setAborted(false);setPaused(false);setThinkOpen(true);}}>重试</button>}</> : <button type="button" onClick={()=>{setStage(n=>n+1);setExpanded(stage+1<steps.length?[stage+1]:[]);}}>演示下一阶段</button>}</div>}{complete&&<button type="button" onClick={()=>setExpanded(steps.map((_,i)=>i))}>回看任务链</button>}</div>
- <section className="sp-think" aria-label="思考摘要"><button type="button" aria-expanded={thinkOpen} onClick={()=>setThinkOpen(!thinkOpen)}>{autoRun&&!complete&&!paused&&!aborted?<Loader2 className="sp-spin" size={16}/>:<Sparkles size={16}/>}<strong>{status}</strong><span className="sp-think-time">{Math.floor(elapsed)} 秒</span><ChevronDown size={14}/></button>{thinkOpen&&<div><p>{waiting?'请先确认下方输入配置，再组织后续任务。':complete?'已将研究配置整理为任务说明。下方文件为本地生成的演示产物。':(steps.length===4||steps.length===6)?summaries[Math.min(stage,summaries.length-1)]:'核对当前输入，整理可复核的任务说明。'}</p></div>}</section>
- <section className="sp-thought-chain" aria-label="任务链"><h4>任务链</h4>{steps.map((step,i)=>{const nodeStatus=i<stage?'success':i===stage&&!waiting?(aborted?'abort':'loading'):'pending';return <div key={step} className={'sp-chain-node is-'+nodeStatus}><span className="sp-chain-dot">{nodeStatus==='success'?<Check size={14}/>:nodeStatus==='loading'&&!paused?<Loader2 size={14} className="sp-spin"/>:<Circle size={12}/>}</span><div><button type="button" aria-expanded={expanded.includes(i)} onClick={()=>toggle(i)}><strong>{(steps.length===4||steps.length===6)?chainTitles[i]:steps[i]}</strong><span>{nodeStatus==='success'?'演示完成':nodeStatus==='abort'?'已停止':nodeStatus==='loading'?(paused?'已暂停':'演示处理中'):'待开始'}</span><ChevronDown size={14}/></button>{expanded.includes(i)&&<div className="sp-chain-content"><p>{steps.length===4||steps.length===6?summaries[i]:'核对「'+step+'」的输入条件与正式交付要求。'}</p><div className="sp-chain-tool"><SkillGlyph size={14}/><span>{tools[i] || step}</span><small>Skill · 演示</small></div><p className="sp-chain-result">{nodeStatus==='success'?'已整理本阶段任务摘要':nodeStatus==='pending'?'等待前序任务完成':nodeStatus==='abort'?'已停止，可重试继续':paused?'已暂停，继续后整理当前阶段':'正在整理当前阶段的输入与交付要求'}</p></div>}</div></div>;})}</section></>}
+ <TaskActivitySummary label={status} elapsed={`${Math.floor(elapsed)} 秒`} running={autoRun&&!complete&&!paused&&!aborted} expanded={thinkOpen} onToggle={()=>setThinkOpen(!thinkOpen)}>{waiting?'请先确认下方输入配置，再组织后续任务。':complete?'已将研究配置整理为任务说明。下方文件为本地生成的演示产物。':(steps.length===4||steps.length===6)?summaries[Math.min(stage,summaries.length-1)]:'核对当前输入，整理可复核的任务说明。'}</TaskActivitySummary>
+ <TaskChain>{steps.map((step,i)=>{const nodeStatus=i<stage?'success':i===stage&&!waiting?(aborted?'abort':'loading'):'pending';return <TaskChainNode key={step} label={(steps.length===4||steps.length===6)?chainTitles[i]:step} status={nodeStatus==='success'?'演示完成':nodeStatus==='abort'?'已停止':nodeStatus==='loading'?(paused?'已暂停':'演示处理中'):'待开始'} nodeStatus={nodeStatus} paused={paused} expanded={expanded.includes(i)} onToggle={()=>toggle(i)}><TaskStepDetails summary={steps.length===4||steps.length===6?summaries[i]:'核对「'+step+'」的输入条件与正式交付要求。'} tool={tools[i] || step} result={nodeStatus==='success'?'已整理本阶段任务摘要':nodeStatus==='pending'?'等待前序任务完成':nodeStatus==='abort'?'已停止，可重试继续':paused?'已暂停，继续后整理当前阶段':'正在整理当前阶段的输入与交付要求'}/></TaskChainNode>;})}</TaskChain></>}
  </section>;
 }
 

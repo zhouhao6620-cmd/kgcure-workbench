@@ -9,7 +9,7 @@ import { CapabilityGrid, useCapabilityGrid } from './CapabilityGrid.jsx';
 import { HighlightedTitle } from './Typography.jsx';
 import { Pagination } from './Pagination.jsx';
 import { PageActions } from './SecondaryPageShell.jsx';
-import { EmptyState, IconButton, SearchEmptyIllustration } from '../design-preview/components.jsx';
+import { EmptyState, IconButton, SearchEmptyIllustration, SkillGlyph } from '../design-preview/components.jsx';
 import { STORE_FEATURES, capabilityPath } from '../content/catalog.js';
 import { capabilityChannels, capabilitySearchPath } from '../content/capability-search.js';
 import { useRouter } from '../router.jsx';
@@ -185,7 +185,13 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
       </a>
     </PageActions>
     <div className="sp-section-heading ds-store-heading">
-      <div><h1>{!isSkill && <img className="ds-store-robot" src={sitePath("/design-preview/agent-robot.webp")} alt=""/>}<HighlightedTitle>{`科研 ${type}`}</HighlightedTitle></h1><p>{description}</p></div>
+      <div>
+        <h1>
+          {isSkill ? <SkillGlyph className="ds-store-heading-icon" size={48}/> : <img className="ds-store-heading-icon" src={sitePath("/design-preview/agent-robot.webp")} alt=""/>}
+          <HighlightedTitle>{`科研 ${type}`}</HighlightedTitle>
+        </h1>
+        <p>{description}</p>
+      </div>
       <button type="button" className="sp-search-field sp-capability-query ds-store-search ds-store-search-trigger"
         aria-label={`搜索科研 ${type}`} onClick={() => onNavigate(capabilitySearchPath(kind), { state: { capabilitySearchEntry: true } })}>
         <Search size={16} aria-hidden="true"/>搜索 {isSkill ? 'Skill、科研方法' : 'Agent、科研任务'}

@@ -1,6 +1,7 @@
-export const capabilityDemoTitle = '能力&案例演示交互';
+export const capabilityDemoTitle = '案例演示';
 export const capabilityDemoPrefix = '/workspace/chats/demo-';
 export const capabilityDemoPath = id => capabilityDemoPrefix + id;
+export const defaultCaseDemoId = 'demo-sci-paper-evidence-review';
 
 export const researchConversationDemos = [
   {

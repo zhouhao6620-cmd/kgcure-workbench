@@ -39,6 +39,7 @@ import { BillingUsage } from "./pages/BillingUsage.jsx";
 import { SAMPLE_QUOTA_REMAINING } from "./pages/billing-usage-data.js";
 import { DrawingChat, MultiStepChat, WorkflowAssistantChat } from "./pages/chats.jsx";
 import { CapabilityDemo } from './pages/CapabilityDemo.jsx';
+import { ConversationDemos } from './pages/ConversationDemos.jsx';
 import { Login } from "./pages/Login.jsx";
 import { LandingPage } from "./pages/landing.jsx";
 import { DrawingPage, ServicePage } from "./pages/services.jsx";
@@ -53,7 +54,8 @@ import { BusinessHome } from "./design-system/BusinessHome.jsx";
 import { DesignPreview } from "./design-preview/DesignPreview.jsx";
 import { ReviewDocument } from './design-system/ReviewDocument.jsx';
 import { EVALUATION_PATH } from './content/review-capabilities.js';
-import { capabilityDemoPath, capabilityDemoPrefix, capabilityDemos, capabilityDemoTitle, researchConversationDemos } from './content/capability-demos.js';
+import { capabilityDemoPath, capabilityDemoPrefix, capabilityDemos, defaultCaseDemoId, researchConversationDemos } from './content/capability-demos.js';
+import { conversationDemoHistory, conversationDemosPath, conversationSceneId, conversationScenes } from './content/conversation-demo-scenes.js';
 import { ResearchConversation, ResearchConversationDemo, makeSession } from './design-system/ResearchConversation.jsx';
 import { ResearchSpaces, ResearchSpaceSettings, applyResearchSpaceSettings, initialResearchSpaces, rememberOriginalSpaceDeletion, researchSpaceFiles, spaceMembers } from './design-system/ResearchSpaces.jsx';
 import { researchRecordFolderId, spaceMemberPreview, spaceOwnerId, spaceOwnerPreview, useSpaceDownloadRequests } from './design-system/space-access.js';
@@ -510,7 +512,18 @@ const LEGACY_DETAIL_PATH = /^\/workspace\/workflows\/template\/([^/]+)$/;
 
 export function App() {
   const router = useRouter();
-  const path = router.path;
+  const legacyDemoRoute = router.path === conversationDemosPath;
+  const legacyScene = conversationScenes.find(scene => scene.id === router.get('scene')) ?? conversationScenes[0];
+  const legacyDemoId = router.get('scene') === 'case' ? defaultCaseDemoId : conversationSceneId(legacyScene);
+  const path = legacyDemoRoute ? '/workspace/chats/' + legacyDemoId : router.path;
+  const activeConversationScene = conversationScenes.find(scene => path === '/workspace/chats/' + conversationSceneId(scene));
+  const conversationLaunch = window.history.state?.conversationLaunch;
+  useEffect(() => {
+    if (!legacyDemoRoute) return;
+    const query = new URLSearchParams(router.search);
+    query.delete('scene');
+    router.navigate(path + (query.size ? '?' + query.toString() : ''), { replace: true });
+  }, [legacyDemoRoute, path, router.search, router.navigate]);
   const previewTier = router.get('preview');
   const memberPreview = router.get('space-preview') === 'member';
   const approvalPreview = path === '/workspace/approvals' && router.get('approval-preview') === '1';
@@ -556,7 +569,7 @@ export function App() {
   const [libraryFiles,setLibraryFiles]=useState(()=>{try{return JSON.parse(localStorage.getItem('kgcure-file-library-files-v1')||'[]');}catch{return [];}});
   const [historyOverrides,setHistoryOverrides]=useState(()=>{try{return JSON.parse(localStorage.getItem('kgcure-history-overrides')||'{}');}catch{return {};}});
   useEffect(()=>localStorage.setItem('kgcure-history-overrides',JSON.stringify(historyOverrides)),[historyOverrides]);
-  const visibleHistory=[...researchConversationDemos,...localSessions,...CONVERSATIONS].filter(item=>!historyOverrides[item.id]?.hidden).map(item=>({...item,title:historyOverrides[item.id]?.title||item.title}));
+  const searchableHistory = [...conversationDemoHistory, ...localSessions.filter(item => !historyOverrides[item.id]?.hidden)];
   useEffect(()=>{localStorage.setItem('kgcure-sessions-v2',JSON.stringify(localSessions));},[localSessions]);
   useEffect(()=>{localStorage.setItem('kgcure-spaces-v2',JSON.stringify(spaces));},[spaces]);
   useEffect(()=>{localStorage.setItem('kgcure-file-library-files-v1',JSON.stringify(libraryFiles));},[libraryFiles]);
@@ -698,7 +711,6 @@ export function App() {
   const isHome = path === "/workspace" || path === "/workspace/chats/new";
   const demoItem = path.startsWith(capabilityDemoPrefix) ? capabilityById(path.slice(capabilityDemoPrefix.length)) : null;
   const demo = demoItem && capabilityDemos[demoItem.id];
-  const demoSession = demo ? { id: path.split('/').at(-1), title: capabilityDemoTitle, readOnly: true } : null;
   const isStore = ["/workspace/skills", "/workspace/agents", CAPABILITY_SEARCH_PATH, "/workspace/workflows", "/workspace/research-space"].includes(path);
   const isFirstLevel = isHome || ["/workspace/evidence-search", "/workspace/topic-selection", "/workspace/grant-application", "/workspace/scientific-drawing", "/workspace/skills", "/workspace/agents", "/workspace/research-space", "/workspace/workflows"].includes(path);
 
@@ -786,7 +798,16 @@ export function App() {
       downloadText(item.title+'.md','# '+item.title+'\n\n'+body);
     }
   }
-  function runCapability(item){startTask({ability:item,space:router.get('space')||null,origin:router.get('folder')?{folderId:router.get('folder')}:undefined,text:'使用「'+item.name+'」，请协助我完成科研任务。'});}
+  function runCapability(item, { text = '', attachments = [], model } = {}) {
+    const scene = conversationScenes.find(candidate => candidate.id === item.kind);
+    if (!scene || !requireCapabilityAccess(item)) return false;
+    const target = '/workspace/chats/' + conversationSceneId(scene) + '?ability=' + encodeURIComponent(item.id);
+    navigate(target, { state: {
+      conversationDemoEntry: true,
+      conversationLaunch: { id: crypto.randomUUID(), sceneId: scene.id, ability: item.id, text: text.trim(), attachments, model },
+    }});
+    return true;
+  }
   function openCapabilityDemo(id, search = '') {
     navigate(capabilityDemoPath(id) + search, { state: { capabilityDemoEntry: true } });
   }
@@ -794,14 +815,19 @@ export function App() {
     openCapabilityDemo('sci-paper-evidence-review');
   }
   function exitCapabilityDemo() {
-    if (window.history.state?.capabilityDemoEntry) window.history.back();
+    if (window.history.state?.capabilityDemoEntry || window.history.state?.conversationDemoEntry) window.history.back();
     else navigate('/workspace/chats/new', { replace: true });
+  }
+  function openConversationNavigation() {
+    setCollapsed(false);
+    setMobileOpen(true);
   }
   const hasBillingMembership = tier !== 'free';
 
   function renderStandard() {
     if (path === CAPABILITY_SEARCH_PATH) return <CapabilitySearch onNavigate={navigate} onToast={showToast}/>;
-    if (isHome) return <BusinessHome key={router.search} onStart={startTask} onNavigate={navigate} onToast={showToast} onRequireCapability={requireCapabilityAccess}
+    if (isHome) return <BusinessHome key={router.search} onStart={data => data.ability ? runCapability(data.ability, data) : startTask(data)}
+      onChooseAbility={runCapability} onNavigate={navigate} onToast={showToast} onRequireCapability={requireCapabilityAccess}
       onDemo={openTaskCaseDemo}/>;
     if (path === "/workspace/skills" || path === "/workspace/agents") return <CapabilityStore onRecommend={task=>startTask({text:'我希望'+task.name+'，请先帮我推荐合适的科研能力。',origin:{category:task.category}})} key={path} kind={path.endsWith('skills')?'skill':'agent'} onNavigate={navigate} onToast={showToast}/>;
     if (path === '/workspace/contribute') {
@@ -828,9 +854,8 @@ export function App() {
         onDemo={capabilityDemos[item.id] ? ability => openCapabilityDemo(ability.id, router.search) : undefined}
         onCase={(ability, entry) => {
           if (typeof entry === 'string') {
-            startTask({ ability, space: router.get('space') || null,
-              origin: router.get('folder') ? { folderId: router.get('folder') } : undefined,
-              text: '案例演示：' + entry });
+            if (capabilityDemos[ability.id] && entry === ability.reviewCases?.[0]) openCapabilityDemo(ability.id, router.search);
+            else runCapability(ability, { text: `请参考「${entry}」演示一次科研任务。` });
           } else {
             navigate('/workspace/cases/' + ability.id + '/' + entry.id + router.search);
           }
@@ -850,7 +875,7 @@ export function App() {
       return (
         <WorkflowDetail
           onBack={() => navigate("/workspace/workflows")}
-          onRun={() => navigate("/workspace/chats/d6c2cf5e-73a8-4ec2-999e-07ff5c2f2943")}
+          onRun={() => runCapability(capabilityById('35a3e188211447888f499c11d0b90345'))}
           onCase={() => navigate("/workspace/workflows/template/35a3e188211447888f499c11d0b90345/cases/2cc847b8-ad85-41ba-af44-822c77e69250")}
           onToast={showToast}
         />
@@ -913,10 +938,8 @@ export function App() {
     );
   }
 
-  function renderChat() {
-    const id = path.split("/").pop();
-    const session=localSessions.find(x=>x.id===id);
-    const delivery = {
+  function getChatDelivery(id) {
+    return {
       spaces,
       onSave:(file, spaceId, folderId) => saveDelivery(file, spaceId, folderId, id),
       onNewSpace:() => {
@@ -924,8 +947,14 @@ export function App() {
         showToast('请在科研空间页新建空间');
       },
     };
+  }
+
+  function renderChat() {
+    const id = path.split("/").pop();
+    const session=localSessions.find(x=>x.id===id);
+    const delivery = getChatDelivery(id);
     if (demo) return <CapabilityDemo key={id} item={demoItem} demo={demo} delivery={delivery} onExit={exitCapabilityDemo}
-      onToast={showToast} onRun={() => runCapability(demoItem)}/>;
+      onOpenNav={openConversationNavigation} onToast={showToast} onRun={() => runCapability(demoItem, { text: demo.request })}/>;
     const conversationDemo = researchConversationDemos.find(item => item.id === id);
     if (conversationDemo) return <ResearchConversationDemo key={id} definition={conversationDemo} tier={tier}
       onRequireCapability={requireCapabilityAccess} onNavigate={navigate} delivery={delivery}/>;
@@ -967,7 +996,7 @@ export function App() {
       <div className="app-bare">
         <WorkflowCase
           onExit={() => navigate("/workspace/workflows/template/35a3e188211447888f499c11d0b90345")}
-          onRun={() => navigate("/workspace/chats/d00e51b8-6552-4d64-9042-9c537a7f8c61")}
+          onRun={() => runCapability(capabilityById('35a3e188211447888f499c11d0b90345'))}
           onToast={showToast}
         />
         {toast ? <div className="toast" role="status">{toast}</div> : null}
@@ -977,10 +1006,12 @@ export function App() {
 
   return (
     <ComposerSources.Provider value={composerSources}>
-    <BusinessFrame path={path} account={spaceActor} approvalCount={pendingApprovalCount} accountTier={tier} accountQuotaRemaining={hasBillingMembership ? (resetUsed ? 100 : SAMPLE_QUOTA_REMAINING) : null} collapsed={collapsed} mobileOpen={mobileOpen} onCollapsed={setCollapsed} onMobileOpen={setMobileOpen} onNavigate={navigate} onSearch={() => setSearchOpen(true)} onNotice={showToast} sessions={demoSession ? [demoSession, ...visibleHistory] : visibleHistory} onSessionAction={sessionAction} onSpaceAction={spaceAction} spaces={accessibleSpaces}>
-      {isChat ? renderChat() : isStore ? <SecondaryPageShell key={path} path={path} firstLevel onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell> : isFirstLevel ? <div className={cx("page-scroll",isHome&&"ds-business-home-scroll","ds-first-level")} ref={scrollRef}>{renderStandard()}</div> : <SecondaryPageShell key={path} path={path} onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell>}
+    <BusinessFrame path={path} inlineChatNavigation={Boolean(activeConversationScene || demo)} account={spaceActor} approvalCount={pendingApprovalCount} accountTier={tier} accountQuotaRemaining={hasBillingMembership ? (resetUsed ? 100 : SAMPLE_QUOTA_REMAINING) : null} collapsed={collapsed} mobileOpen={mobileOpen} onCollapsed={setCollapsed} onMobileOpen={setMobileOpen} onNavigate={navigate} onSearch={() => setSearchOpen(true)} onNotice={showToast} sessions={conversationDemoHistory} onSessionAction={sessionAction} onSpaceAction={spaceAction} spaces={accessibleSpaces}>
+      <ConversationDemos activeScene={activeConversationScene} launch={conversationLaunch} getDelivery={scene => getChatDelivery(conversationSceneId(scene))}
+        onBack={exitCapabilityDemo} onOpenNav={openConversationNavigation}/>
+      {!activeConversationScene && (isChat ? renderChat() : isStore ? <SecondaryPageShell key={path} path={path} firstLevel onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell> : isFirstLevel ? <div className={cx("page-scroll",isHome&&"ds-business-home-scroll","ds-first-level")} ref={scrollRef}>{renderStandard()}</div> : <SecondaryPageShell key={path} path={path} onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell>)}
       {settingsSpace&&<ResearchSpaceSettings key={settingsSpace.id} space={settingsSpace} onSave={saveSpaceSettings} onClose={()=>setSpaceSettingsId(null)} onToast={showToast} onDelete={()=>spaceAction('delete',settingsSpace)}/>}
-      {searchOpen ? <HistorySearch sessions={visibleHistory} onClose={() => setSearchOpen(false)} onChoose={item=>{setSearchOpen(false);navigate("/workspace/chats/"+item.id);}}/> : null}
+      {searchOpen ? <HistorySearch sessions={searchableHistory} onClose={() => setSearchOpen(false)} onChoose={item=>{setSearchOpen(false);navigate("/workspace/chats/"+item.id,{state:{conversationDemoEntry:true}});}}/> : null}
       {restrictedAgent && <Modal title={restrictedAgent.name} onClose={() => setRestrictedAgent(null)}>
         <p>{EXCLUSIVE_AGENT_REQUIREMENT}</p>
         <div className="sp-dialog-actions"><Button onClick={() => setRestrictedAgent(null)}>关闭</Button><Button variant="primary" onClick={() => navigate('/workspace/membership-plans')}>查看会员权益</Button></div>

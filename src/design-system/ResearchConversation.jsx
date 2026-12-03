@@ -59,8 +59,12 @@ function ConversationReplay({ definition, onReplay, ...props }) {
  return <ResearchConversation {...props} session={session} onUpdate={setSession} onReplay={onReplay} />;
 }
 
-function SourceConfiguration({item,topic,model,onConfirm,locked,saved,initialAttachments=[]}){
- const fields=item.fields.length?item.fields:[{label:'研究目标',required:true,description:'说明希望完成的研究任务与交付形式。'}];
+export const configurationFields = item => item.fields.length ? item.fields : [
+ {label:'研究目标',required:true,description:'说明希望完成的研究任务与交付形式。'},
+];
+
+export function SourceConfiguration({item,topic,model,onConfirm,locked,saved,initialAttachments=[]}){
+ const fields=configurationFields(item);
  const [values,setValues]=useState(saved?.values||Object.fromEntries(fields.map((f,i)=>[i,i===0&&/主题|研究问题|研究目标|分析要求|任务描述|任务目标/.test(f.label)?topic:'']))),[files,setFiles]=useState(saved?.attachments||initialAttachments),[error,setError]=useState(false),[language,setLanguage]=useState(saved?.language||'中文'),[mode,setMode]=useState(saved?.mode||'深度');
  const required=fields.filter(x=>x.required).length,filled=fields.filter((f,i)=>f.required&&values[i]?.trim()).length;
  return <form className="sp-agent-parameters sp-agent-config sp-refined-config ds-real-config" noValidate onSubmit={e=>{e.preventDefault();if(locked)return;if(filled<required){setError(true);return;}setError(false);onConfirm({values,attachments:files,language,mode,model});}}><header className="sp-refined-config-head"><div><strong>输入配置</strong><p>按此能力的实际要求补充材料，带 * 的为必填项</p></div><StatusTag status={locked?'success':'warning'}>{locked?'已确认':'待确认'}</StatusTag></header>

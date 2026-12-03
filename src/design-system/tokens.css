@@ -24,6 +24,8 @@
  --ds-filter-inline-padding:16px;
  --ds-delivery-card-height:80px;
  --ds-chat-title-size:14px;
+ --ds-chat-user-bubble-max:min(500px, 80%);
+ --ds-capability-label-surface:#f5f6f7;
  --ds-radius-control:6px;
  --ds-radius-tag:2px;
  --ds-radius-quick-entry:4px;
