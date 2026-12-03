@@ -4,6 +4,7 @@ import { sitePath } from '../site-path.js';
 import Audience from './portal/Audience.jsx';
 import Capabilities from './portal/Capabilities.jsx';
 import Network from './portal/Network.jsx';
+import { PortalLaptop } from './portal/PortalLaptop.jsx';
 import '../design-system/landing.css';
 import './portal/capabilities.css';
 
@@ -36,9 +37,7 @@ function WindowsMark() {
 function Devices(){
   const root=sitePath('/landing-art/portal/');
   return <figure className="portal-devices" aria-label="Mac 笔记本与手机上的新建任务界面">
-    <div className="device-desktop"><div className="laptop-lid">
-      <div className="device-screen"><img src={root+'new-task.png'} width="1980" height="1230" alt="电脑端新建任务界面，显示科研导航、输入框与能力推荐"/></div>
-    </div><div className="laptop-base" aria-hidden="true"><div className="laptop-deck"><i/><b/></div><div className="laptop-edge"/></div></div>
+    <PortalLaptop><img src={root+'new-task.png'} width="1980" height="1230" alt="电脑端新建任务界面，显示科研导航、输入框与能力推荐"/></PortalLaptop>
     <div className="device-phone"><div className="phone-glass"><i aria-hidden="true"/><img src={root+'new-task-phone.png'} width="585" height="1200" alt="手机端新建任务界面"/></div></div>
   </figure>;
 }

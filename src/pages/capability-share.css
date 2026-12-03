@@ -1,0 +1,163 @@
+body:has(.cs-page) { min-width: 0; min-height: 100dvh; }
+
+.cs-page {
+  --cs-ink: #182238;
+  --cs-muted: #505d73;
+  --cs-stroke: #dbe3ee;
+  --cs-blue: #3964fe;
+  --cs-bottom-surface: #eff3f9;
+  --cs-edge: max(18px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --cs-safe-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: 100dvh;
+  padding-inline: var(--cs-edge);
+  padding-bottom: calc(143px + var(--cs-safe-bottom));
+  background: linear-gradient(180deg, #fcfbf8 0, #f7f9fc 210px, var(--cs-bottom-surface) 100%);
+  color: var(--cs-ink);
+}
+
+.cs-page[data-copy-state="manual"] { padding-bottom: calc(189px + var(--cs-safe-bottom)); }
+.cs-page[data-valid="false"] { padding-bottom: 40px; }
+
+.cs-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  margin-inline: auto;
+  padding-top: calc(clamp(30px, 6vh, 53px) + env(safe-area-inset-top, 0px));
+}
+
+.cs-branding { text-align: center; }
+.cs-brand {
+  display: block;
+  width: 186px;
+  height: 35px;
+  margin-inline: auto;
+  background: url('/design-preview/kgcure-logo.png') 50.39% 52.04% / 121.82% auto no-repeat;
+}
+.cs-branding p { margin: 6px 0 0; color: var(--cs-muted); font-size: 13px; line-height: 20px; }
+
+.cs-illustration {
+  container-type: inline-size;
+  width: 86%;
+  max-width: 408px;
+  margin-top: 23px;
+  padding-bottom: 7px;
+}
+.cs-device-display {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  aspect-ratio: 400 / 248;
+  padding: 8px;
+  background: radial-gradient(ellipse at 50% 15%, #424449, #303237 62%, #282a2e);
+}
+.cs-screen-icon {
+  width: clamp(36px, 15cqi, 60px);
+  height: auto;
+  color: #edf0f4;
+}
+.cs-screen-note {
+  margin: 0;
+  color: #e0e2e7;
+  text-align: center;
+  font-size: clamp(12px, 3.5cqi, 14px);
+  line-height: 1.45;
+}
+.cs-screen-note span { display: block; white-space: nowrap; }
+
+.cs-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 452px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-features li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0 3px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(12px, 3.3vw, 14px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.cs-features li + li { border-inline-start: 1px solid var(--cs-stroke); }
+.cs-features svg { width: 23px; height: 23px; color: #3159c8; }
+
+.cs-network { width: 100%; margin-top: clamp(36px, 10vw, 44px); --cs-logo-width: clamp(94px, 28vw, 128px); }
+.cs-network .portal-logo-card {
+  width: var(--cs-logo-width);
+  height: 67px;
+  grid-template-rows: 26px auto;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 7px;
+}
+.cs-network .portal-logo-card img { display: block; width: 100%; height: 26px; }
+.cs-network .portal-logo-card span { color: var(--cs-muted); line-height: 14px; white-space: normal; }
+
+.cs-dock {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  padding: 20px var(--cs-edge) calc(28px + var(--cs-safe-bottom));
+  background: linear-gradient(to bottom, transparent, var(--cs-bottom-surface) 28px);
+}
+.cs-dock-content { position: relative; max-width: 520px; margin-inline: auto; }
+.cs-copy-guide { margin: 0 0 8px; color: #3159c8; text-align: center; font-size: 12px; line-height: 18px; }
+.cs-copy-feedback {
+  position: absolute;
+  inset: auto 0 calc(100% + 9px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.cs-copy-feedback:not(:empty) {
+  padding: 5px 12px;
+  border: 1px solid var(--cs-stroke);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cs-ink);
+}
+.cs-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 50px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 13px;
+  background: #19233a;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.cs-copy:active { background: #2b3b61; }
+.cs-copy:focus-visible, .cs-network .portal-logo-lane:focus-visible { outline: 2px solid var(--cs-blue); outline-offset: 3px; }
+.cs-manual-link {
+  width: 100%;
+  height: 38px;
+  margin: 0 0 8px;
+  padding-inline: 9px;
+  border: 1px solid var(--cs-stroke);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
+}
+.cs-missing { margin-top: 64px; text-align: center; }
+.cs-missing h1 { margin: 0; font-size: 23px; }
+.cs-missing p { margin: 10px 0 0; color: var(--cs-muted); }

@@ -2,6 +2,7 @@ import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { build } from "vite";
 import { capabilityDemos, capabilityDemoPath, researchConversationDemos } from "../src/content/capability-demos.js";
+import { capabilityShareEntry } from "../src/content/capability-share.js";
 
 const repository = process.argv[2];
 if (!repository || !/^[a-zA-Z0-9_-][a-zA-Z0-9._-]*$/.test(repository)) {
@@ -16,6 +17,7 @@ const directRoutes = [
   "design-system",
   "login",
   "welcome",
+  capabilityShareEntry.slice(1),
   "workspace",
   "workspace/chats/new",
   ...Object.keys(capabilityDemos).map(id => capabilityDemoPath(id).slice(1)),

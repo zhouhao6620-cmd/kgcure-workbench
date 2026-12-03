@@ -5,7 +5,8 @@ import { ArrowLeft, Share2 } from 'lucide-react';
 import { Button, IconButton, Modal } from '../design-preview/components.jsx';
 import './secondary.css';
 import { EVALUATION_PATH } from '../content/review-capabilities.js';
-import { capabilityById, capabilityPath } from '../content/catalog.js';
+import { capabilityById, capabilityPath, hasPreviewDetail } from '../content/catalog.js';
+import { capabilitySharePath } from '../content/capability-share.js';
 import { CAPABILITY_SEARCH_PATH, capabilitySearchPath } from '../content/capability-search.js';
 
 const NavigationContext=createContext(null);
@@ -38,7 +39,9 @@ export function secondaryParent(path){
 }
 export function SecondaryPageShell({path,onNavigate,onToast,children,scrollRef,firstLevel=false}){
  const [target,setTarget]=useState(null),[share,setShare]=useState(false),[navTarget,setNavTarget]=useState(null);
- const link=location.origin+sitePath(path)+location.search;
+ const item=capabilityById(path.split('/').at(-1));
+ const shareCapability=hasPreviewDetail(item) && capabilityPath(item)===path;
+ const link=location.origin+sitePath(shareCapability ? capabilitySharePath(item) : path+location.search);
  const context=new URLSearchParams(location.search);
  const fromSpace=context.get('space');
  let parent=path===EVALUATION_PATH
@@ -60,7 +63,7 @@ export function SecondaryPageShell({path,onNavigate,onToast,children,scrollRef,f
  }else if(path.startsWith('/workspace/cases/')&&(fromSpace||context.get('from')==='favorites')){
   parent+=location.search;
  }
- async function copy(){try{await navigator.clipboard.writeText(link);onToast('已复制本地预览链接');}catch{onToast('请选中并复制链接');}}
+ async function copy(){try{await navigator.clipboard.writeText(link);onToast(shareCapability?'已复制分享链接':'已复制本地预览链接');}catch{onToast('请选中并复制链接');}}
  function goBack() {
   if ((path === CAPABILITY_SEARCH_PATH && window.history.state?.capabilitySearchEntry)
     || (fromCapabilitySearch && window.history.state?.capabilitySearchResult)) window.history.back();
@@ -69,6 +72,6 @@ export function SecondaryPageShell({path,onNavigate,onToast,children,scrollRef,f
  return <ToolbarContext.Provider value={target}><NavigationContext.Provider value={navTarget}><section className="ds-secondary-shell">
   <header className="ds-secondary-bar" aria-label="页面操作栏"><PageBackButton onClick={goBack}/><div className="ds-secondary-navigation" ref={setNavTarget}/><div className="ds-secondary-bar-actions">{path!=='/workspace/my-favorites'&&<IconButton label="分享当前页面" onClick={()=>setShare(true)}><Share2 size={18}/></IconButton>}<div className="ds-secondary-context-actions" ref={setTarget}/></div></header>
   <div className={'page-scroll ds-secondary-scroll'+(firstLevel?' ds-first-level ds-store-scroll':'')} ref={scrollRef}>{children}</div>
-  {share&&<Modal title="分享页面" onClose={()=>setShare(false)}><p className="ds-prose">复制当前页面的本地预览链接。</p><label className="sp-field"><span>页面链接</span><input readOnly aria-label="页面分享链接" value={link} onFocus={e=>e.target.select()}/></label><p className="ds-muted">链接仅在可访问当前本地服务的环境中有效。</p><div className="sp-dialog-actions"><Button onClick={()=>setShare(false)}>关闭</Button><Button variant="primary" onClick={copy}>复制链接</Button></div></Modal>}
+  {share&&<Modal title="分享页面" onClose={()=>setShare(false)}><p className="ds-prose">{shareCapability?'手机可预览，电脑可查看完整详情。':'复制当前页面的本地预览链接。'}</p><label className="sp-field"><span>页面链接</span><input readOnly aria-label="页面分享链接" value={link} onFocus={e=>e.target.select()}/></label>{!shareCapability&&<p className="ds-muted">链接仅在可访问当前本地服务的环境中有效。</p>}<div className="sp-dialog-actions"><Button onClick={()=>setShare(false)}>关闭</Button><Button variant="primary" onClick={copy}>复制链接</Button></div></Modal>}
  </section></NavigationContext.Provider></ToolbarContext.Provider>;
 }
