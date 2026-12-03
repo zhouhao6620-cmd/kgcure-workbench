@@ -2,17 +2,18 @@ import { sitePath } from "../site-path.js";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronLeft, ChevronRight,
-  ClipboardCheck, FileText, FlaskConical, Handshake, ListChecks, Search, X,
+  ClipboardCheck, FileText, FlaskConical, Handshake, ListChecks, Search,
 } from 'lucide-react';
-import { CapabilityFilters, useCapabilityFilters } from './CapabilityFilters.jsx';
+import { CapabilityFilters, useCapabilityFilters, VERIFIED_SOURCE } from './CapabilityFilters.jsx';
+import { CapabilityGrid, useCapabilityGrid } from './CapabilityGrid.jsx';
 import { HighlightedTitle } from './Typography.jsx';
 import { Pagination } from './Pagination.jsx';
 import { PageActions } from './SecondaryPageShell.jsx';
-import { AgentCard, SkillCard, EmptyState, IconButton, SearchEmptyIllustration } from '../design-preview/components.jsx';
-import { BUSINESS_SKILLS, BUSINESS_AGENTS, STORE_FEATURES, capabilityPath } from '../content/catalog.js';
+import { EmptyState, IconButton, SearchEmptyIllustration } from '../design-preview/components.jsx';
+import { STORE_FEATURES, capabilityPath } from '../content/catalog.js';
+import { capabilityChannels, capabilitySearchPath } from '../content/capability-search.js';
 import { useRouter } from '../router.jsx';
-import { EVALUATION_PATH, REVIEW_CAPABILITIES } from '../content/review-capabilities.js';
-import { COMMUNITY_SKILL_EXAMPLES } from '../content/community-skill-examples.js';
+import { EVALUATION_PATH } from '../content/review-capabilities.js';
 import './catalog.css';
 
 const TASKS = [
@@ -22,12 +23,6 @@ const TASKS = [
   { name: '完成论文与申报', description: '把研究资料转化为完整成果', icon: FileText, tone: 'orange', category: '论文写作与投稿' },
 ];
 const FEATURE_ICONS = { skill: ClipboardCheck, agent: ListChecks };
-const STORE_ROWS_PER_PAGE = 6;
-const STORE_SKILLS = BUSINESS_SKILLS.flatMap((item, index) => {
-  const example = index < 6 && index % 2 === 1 ? COMMUNITY_SKILL_EXAMPLES[(index - 1) / 2] : null;
-  return example ? [item, example] : [item];
-});
-
 function StoreFeatures({ kind, type, previewId, onOpenPreview, onUnavailable }) {
   const track = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -137,39 +132,25 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
   const router = useRouter();
   const isSkill = kind === 'skill';
   const type = isSkill ? 'Skill' : 'Agent';
-  const reviewExample = REVIEW_CAPABILITIES.find(item => item.kind === kind);
-  const items = [reviewExample, ...(isSkill ? STORE_SKILLS : BUSINESS_AGENTS)];
+  const items = capabilityChannels[kind];
+  const [reviewExample] = items;
   const openPreview = () => onNavigate(capabilityPath(reviewExample));
   const notifyUnavailable = () => onToast('暂无接入');
   const description = isSkill ? '发现、评测和使用专业科研 AI 技能' : '探索专业科研工作流，让复杂任务更高效地完成';
-  const { query, setQuery, category, setCategory, source, setSource, list: filtered, reset } = useCapabilityFilters(items, `kgcure-store-${kind}`);
+  const { category, setCategory, source, setSource, list: filtered, reset } = useCapabilityFilters(items, `kgcure-store-${kind}`);
   const [page, setPage] = useState(() => {
     try { return Math.max(1, Number(sessionStorage.getItem(`kgcure-store-page-${kind}`)) || 1); }
     catch { return 1; }
   });
-  const grid = useRef(null);
+  const { grid, pageSize } = useCapabilityGrid(kind);
   const hub = useRef(null);
   const returnToHub = useRef(false);
-  const [columns, setColumns] = useState(1);
   const categories = ['全部', ...new Set(items.map(item => item.group || item.category))];
   const demoCount = filtered.filter(item => item.demo).length;
   const catalogCount = filtered.length - demoCount;
-  const pageSize = STORE_ROWS_PER_PAGE * columns;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(page, pageCount);
   const visible = filtered.slice((current - 1) * pageSize, current * pageSize);
-  const Card = isSkill ? SkillCard : AgentCard;
-
-  useLayoutEffect(() => {
-    const layout = grid.current;
-    const updateColumns = () => {
-      const tracks = getComputedStyle(layout).gridTemplateColumns;
-      setColumns(tracks.trim().split(/\s+/).length);
-    };
-    updateColumns();
-    window.addEventListener('resize', updateColumns);
-    return () => window.removeEventListener('resize', updateColumns);
-  }, [kind]);
 
   useLayoutEffect(() => {
     if (!returnToHub.current) return;
@@ -205,7 +186,10 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
     </PageActions>
     <div className="sp-section-heading ds-store-heading">
       <div><h1>{!isSkill && <img className="ds-store-robot" src={sitePath("/design-preview/agent-robot.webp")} alt=""/>}<HighlightedTitle>{`科研 ${type}`}</HighlightedTitle></h1><p>{description}</p></div>
-      <label className="sp-search-field sp-capability-query ds-store-search"><Search size={16}/><input aria-label={`搜索科研 ${type}`} placeholder={`搜索 ${isSkill ? 'Skill、科研方法' : 'Agent、科研任务'}`} value={query} onChange={event => updateFilter(setQuery, event.target.value)}/>{query && <IconButton label="清空搜索" onClick={() => updateFilter(setQuery, '')}><X size={14}/></IconButton>}</label>
+      <button type="button" className="sp-search-field sp-capability-query ds-store-search ds-store-search-trigger"
+        aria-label={`搜索科研 ${type}`} onClick={() => onNavigate(capabilitySearchPath(kind), { state: { capabilitySearchEntry: true } })}>
+        <Search size={16} aria-hidden="true"/>搜索 {isSkill ? 'Skill、科研方法' : 'Agent、科研任务'}
+      </button>
     </div>
     <StoreFeatures kind={kind} type={type} previewId={reviewExample.id}
       onOpenPreview={openPreview} onUnavailable={notifyUnavailable}/>
@@ -218,16 +202,14 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
       <CapabilityFilters categories={categories} category={category} onCategory={value => updateFilter(setCategory, value)}
         source={source} onSource={value => updateFilter(setSource, value)} showSources={isSkill}
         heading={<h2 id={`ds-${kind}-hub`} tabIndex={-1}>{type} Hub</h2>}
-        count={<p className="ds-result-caption" aria-live="polite">{catalogCount > 0 || demoCount === 0 ? <>{query.trim() ? '找到' : '共'} <strong>{catalogCount}</strong> 项 {type}{demoCount > 0 && ' · '}</> : null}{demoCount > 0 && <span>{demoCount} 项演示</span>}</p>}/>
-      <div ref={grid} className={isSkill ? 'sp-skill-grid' : 'sp-agent-grid'}>
-        {visible.map(item => <Card key={item.id} item={item} context="channel" unavailable={item.id !== reviewExample.id}
-          onDetail={openPreview} onUnavailable={notifyUnavailable}/>)}
-      </div>
+        count={<p className="ds-result-caption" aria-live="polite">{catalogCount > 0 || demoCount === 0 ? <>共 <strong>{catalogCount}</strong> 项 {type}{demoCount > 0 && ' · '}</> : null}{demoCount > 0 && <span>{demoCount} 项演示</span>}</p>}/>
+      <CapabilityGrid grid={grid} kind={kind} items={visible} canOpen={item => item.id === reviewExample.id}
+        onOpen={openPreview} onUnavailable={notifyUnavailable}/>
       {!filtered.length &&
         <EmptyState icon={SearchEmptyIllustration}
-          description={source === '独立测评' ? '可切换分类查看。' : '试试其他关键词或分类。'}
+          description="试试其他关键词或分类。"
           onReset={() => { reset(); setPage(1); }}>
-          {source === '独立测评' ? '暂无评测记录' : source === '开源社区' ? '没有匹配的社区贡献' : '没有匹配的科研能力'}
+          {source === VERIFIED_SOURCE ? '暂无实测认证记录' : '没有匹配的科研能力'}
         </EmptyState>}
       <Pagination page={current} total={pageCount} onChange={changePage} label="能力列表分页"/>
     </section>

@@ -22,6 +22,7 @@ const directRoutes = [
   ...researchConversationDemos.map(({ id }) => "workspace/chats/" + id),
   "workspace/skills",
   "workspace/agents",
+  "workspace/capability-search",
   "workspace/skills/sci-paper-evidence-review",
   "workspace/agents/research-topic-feasibility",
   "workspace/evaluation-standards",

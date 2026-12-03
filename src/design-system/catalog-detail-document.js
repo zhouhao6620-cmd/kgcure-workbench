@@ -1,6 +1,7 @@
 import { assessmentDimensions } from '../content/skill-assessment-examples.js';
+import { capabilityTags } from '../content/capability-search.js';
 
-export function catalogDetailDocument(html, item, canLaunch) {
+export function capabilityDetailDocument(html, item, canLaunch) {
   const page = new DOMParser().parseFromString(html, 'text/html');
   const el = (tag, className, text) => {
     const element = page.createElement(tag);
@@ -10,16 +11,64 @@ export function catalogDetailDocument(html, item, canLaunch) {
   };
   const find = selector => page.querySelector(selector);
   const isSkill = item.kind === 'skill';
+  const navigation = find('.anchor-nav');
+  const main = find('.detail-main');
+  const kicker = find('.hero-kicker');
+  const tags = find('.hero-tags');
+  const exclusive = kicker.querySelector('.detail-exclusive');
+  tags.replaceChildren(...capabilityTags(item).map(tag => {
+    const button = el('button', 'category-badge', tag);
+    button.type = 'button';
+    return button;
+  }));
+  if (item.reviewCases || item.exclusive) tags.prepend(exclusive);
+  else exclusive.remove();
+
+  if (isSkill) {
+    const badge = kicker.querySelector('.kind-badge');
+    if (item.alias) {
+      badge.className = 'detail-alias';
+      badge.replaceChildren(badge.querySelector('svg'), el('span', '', item.alias));
+    } else {
+      kicker.remove();
+    }
+  }
+
+  const sourceName = item.source?.name ?? '数愈收录';
+  const sourceHref = item.source?.url;
+  const source = el(sourceHref ? 'a' : 'span', sourceHref ? 'hero-source-link' : '', item.source?.label ?? `来自${sourceName}`);
+  if (sourceHref) {
+    source.href = sourceHref;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.title = `在新标签页打开${sourceName}`;
+    source.insertAdjacentHTML('beforeend', '<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>');
+  }
+  const updated = el('span', '', '更新于 ');
+  if (item.updated) {
+    const date = el('time', '', item.updated);
+    date.dateTime = item.updated;
+    updated.append(date);
+  } else updated.append('—');
+  find('.hero-byline').replaceChildren(el('span', '', item.author || '—'), source, updated);
+
+  if (item.reviewCases) {
+    const caseLink = navigation.querySelector(`a[href="#${item.kind}-cases"]`);
+    const cases = find(`#${item.kind}-cases`);
+    cases.classList.replace('cases-section', 'content-section');
+    navigation.firstElementChild.after(caseLink);
+    main.firstElementChild.after(cases);
+    main.querySelectorAll('.section-no').forEach((number, index) => {
+      number.textContent = String(index + 1).padStart(2, '0');
+    });
+    return '<!doctype html>\n' + page.documentElement.outerHTML;
+  }
+
   const script = find('script[data-review-controls]');
   page.querySelectorAll('script').forEach(element => { if (element !== script) element.remove(); });
 
   find('.hero h1').textContent = item.name;
   find('.hero-lead').textContent = item.description;
-  const kicker = find('.hero-kicker');
-  if (!item.exclusive) kicker.querySelector('.detail-exclusive')?.remove();
-  const tags = [...new Set([item.group, item.category].filter(Boolean))];
-  find('.hero-tags').replaceChildren(...tags.map(tag => el('span', 'category-badge', tag)));
-  find('.hero-byline').textContent = [item.author, item.updated && item.updated + ' 更新'].filter(Boolean).join(' · ');
   find('.demo-link')?.remove();
   if (!canLaunch) {
     page.querySelectorAll('.task-start span').forEach(label => { label.textContent = '查看会员权益'; });
@@ -47,8 +96,6 @@ export function catalogDetailDocument(html, item, canLaunch) {
     aside.replaceChildren(el('h2', 'hero-panel-title', `执行流程 · ${steps.length} 步`), list);
   }
 
-  const navigation = find('.anchor-nav');
-  const main = find('.detail-main');
   navigation.replaceChildren();
   main.replaceChildren();
   const follow = find('.follow-actions');
@@ -66,14 +113,19 @@ export function catalogDetailDocument(html, item, canLaunch) {
     body.id = id;
     const header = el('header', 'section-heading');
     const heading = el('div', 'section-heading-top');
-    heading.append(el('h2', '', title));
+    const number = el('span', 'section-no', String(main.childElementCount + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
+    heading.append(number, el('h2', '', title));
     header.append(heading);
     body.append(header, ...content);
     main.append(body);
   }
 
   const intro = item.intro?.replace(/^业务场景介绍\s*|概括：/g, '') || item.description;
-  section('catalog-overview', '能力介绍', [paragraph(intro)]);
+  section('catalog-overview', '核心能力', [paragraph(intro)]);
+  if (item.cases?.length) {
+    section('catalog-cases', '真实案例', [page.createComment(' task-case-cards ')]);
+  }
   if (!isSkill && item.flow) {
     section('catalog-workflow', '执行流程', [paragraph(item.flow.replace(/^关键流程\s*/, ''))]);
   }
@@ -93,9 +145,6 @@ export function catalogDetailDocument(html, item, canLaunch) {
       metrics.append(el('dt', '', dimension), el('dd', '', String(assessment.scores[index])));
     });
     section('catalog-assessment', '模拟评测', [metrics, paragraph(assessment.summary)]);
-  }
-  if (item.cases?.length) {
-    section('catalog-cases', '应用案例', [page.createComment(' task-case-cards ')]);
   }
   page.title = item.name;
   return '<!doctype html>\n' + page.documentElement.outerHTML;

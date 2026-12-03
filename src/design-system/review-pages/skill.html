@@ -999,6 +999,7 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
   };
   document.querySelectorAll('.task-start').forEach(element=>activate(element,()=>signal('run')));
   document.querySelectorAll('[data-case-index]').forEach(element=>activate(element,()=>signal('case',Number(element.dataset.caseIndex))));
+  document.querySelectorAll('.hero-tags button.category-badge').forEach(button=>activate(button,()=>signal('tag',button.textContent.trim())));
   for(const anchor of document.querySelectorAll('main a[href^="#"]')){
     anchor.addEventListener('click',event=>{
       const target=document.getElementById(anchor.getAttribute('href').slice(1));
@@ -1078,17 +1079,5 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
   window.addEventListener('resize',schedulePosition,{passive:true});
   document.querySelector('.demo-link')?.addEventListener('click',()=>signal('demo'));
   refreshPosition();
-})();
-</script><script></script><script data-version="v11">(() => {
-  'use strict';
-  document.querySelectorAll('.hero-tags').forEach(group => {
-    const tags = Array.from(group.querySelectorAll('button.category-badge'));
-    tags.forEach(button => {
-      button.addEventListener('click', () => {
-        const select = button.getAttribute('aria-pressed') !== 'true';
-        tags.forEach(tag => tag.setAttribute('aria-pressed', String(select && tag === button)));
-      });
-    });
-  });
 })();
 </script></body></html>

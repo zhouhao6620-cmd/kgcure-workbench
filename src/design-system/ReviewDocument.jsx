@@ -4,7 +4,8 @@ import { PageNavigation } from './SecondaryPageShell.jsx';
 import { TaskCaseCards } from './TaskCaseCards.jsx';
 import { detailCaseCards } from './review-case-cards.js';
 import { agentGlyph, evaluationAlertGlyph, evaluationShieldGlyph, exclusiveGlyph, skillGlyph } from './capability-glyphs.js';
-import { catalogDetailDocument } from './catalog-detail-document.js';
+import { capabilityDetailDocument } from './catalog-detail-document.js';
+import { capabilityTags } from '../content/capability-search.js';
 import { certifiedEvaluationLabel, hasEvaluationCertification, missingEvaluationLabel } from '../content/review-capabilities.js';
 import certificationTheme from './evaluation-certification.css?raw';
 import detailTheme from './review-pages/detail-theme.css?raw';
@@ -64,13 +65,10 @@ function withSkillEvaluationCertification(html, certified) {
   panel.querySelector('.hero-certification-link').replaceWith(note);
   page.querySelector('.anchor-nav a[href="#skill-evaluation"]')?.remove();
   page.querySelector('#skill-evaluation')?.remove();
-  page.querySelectorAll('.detail-page .section-no').forEach((number, index) => {
-    number.textContent = String(index + 1).padStart(2, '0');
-  });
   return '<!doctype html>\n' + page.documentElement.outerHTML;
 }
 
-export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = false, canLaunch = true, onRun, onDemo, onCase, favorite = false, onFavorite }) {
+export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = false, canLaunch = true, onRun, onDemo, onCase, onTag, favorite = false, onFavorite }) {
   const certified = kind === 'skill' && !unrated && hasEvaluationCertification(item);
   const frame = useRef(null);
   const [navigation, setNavigation] = useState(null);
@@ -95,10 +93,10 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
         .replace('data-initial-mode="skill"', mode === 'agent' ? 'data-initial-mode="agent"' : 'data-initial-mode="skill"')
         .replace(`<body data-page="${kind}">`, `<body data-page="${kind}" data-saved="${Boolean(initialSaved)}">`);
       const detail = kind === 'skill' ? withSkillEvaluationCertification(html, certified) : html;
-      const content = item && !item.reviewCases ? catalogDetailDocument(detail, item, canLaunch) : detail;
+      const content = item ? capabilityDetailDocument(detail, item, canLaunch) : detail;
       // The sandboxed detail document uses the same card markup as the workbench.
       const withCases = item ? content.replace('<!-- task-case-cards -->', () =>
-        renderToStaticMarkup(<TaskCaseCards cases={detailCaseCards(item)} detail/>)) : content;
+        renderToStaticMarkup(<TaskCaseCards cases={detailCaseCards(item).slice(0, 3)} detail/>)) : content;
       setDocument({ html: withCases, failed: false });
     }).catch(() => {
       if (current) setDocument({ html: '', failed: true });
@@ -115,6 +113,7 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
       if (action === 'navigation' && Array.isArray(value?.labels)) setNavigation(value);
       if (action === 'run') onRun(item);
       if (action === 'demo') onDemo?.(item);
+      if (action === 'tag' && capabilityTags(item).includes(value)) onTag?.(value);
       const cases = item.reviewCases || item.cases;
       if (action === 'case' && Number.isInteger(value) && cases?.[value]) {
         onCase(item, cases[value]);
@@ -125,9 +124,12 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
     }
     window.addEventListener('message', handle);
     return () => window.removeEventListener('message', handle);
-  }, [item, onRun, onDemo, onCase, onFavorite, favorite]);
+  }, [item, onRun, onDemo, onCase, onTag, onFavorite, favorite]);
 
   if (document.failed) return <p className="ds-review-document-status" role="alert">页面加载失败，请刷新后重试。</p>;
   if (!document.html) return <p className="ds-review-document-status" role="status">正在加载页面…</p>;
-  return <>{navigation?.docked && <PageNavigation><nav className="ds-review-tabs" aria-label="详情章节">{navigation.labels.map((label,index)=><button type="button" key={label} aria-current={navigation.active===index?'location':undefined} onClick={()=>frame.current.contentWindow.postMessage({type:'kgcure-review-jump',index},'*')}>{label}</button>)}</nav></PageNavigation>}<iframe ref={frame} className="ds-review-document" title={title} srcDoc={document.html} sandbox="allow-scripts" onLoad={syncFavorite}/></>;
+  const sandbox = item?.source?.url
+    ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
+    : 'allow-scripts';
+  return <>{navigation?.docked && <PageNavigation><nav className="ds-review-tabs" aria-label="详情章节">{navigation.labels.map((label,index)=><button type="button" key={label} aria-current={navigation.active===index?'location':undefined} onClick={()=>frame.current.contentWindow.postMessage({type:'kgcure-review-jump',index},'*')}>{label}</button>)}</nav></PageNavigation>}<iframe ref={frame} className="ds-review-document" title={title} srcDoc={document.html} sandbox={sandbox} onLoad={syncFavorite}/></>;
 }

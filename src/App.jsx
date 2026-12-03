@@ -47,6 +47,8 @@ import { WorkflowCase, WorkflowDetail, WorkflowList } from "./pages/workflows.js
 import { HistorySearch } from "./design-system/HistorySearch.jsx";
 import { BusinessFrame } from "./design-system/BusinessFrame.jsx";
 import { CapabilityStore } from "./design-system/CapabilityStore.jsx";
+import { CapabilitySearch } from './design-system/CapabilitySearch.jsx';
+import { CAPABILITY_SEARCH_PATH, capabilitySearchPath } from './content/capability-search.js';
 import { BusinessHome } from "./design-system/BusinessHome.jsx";
 import { DesignPreview } from "./design-preview/DesignPreview.jsx";
 import { ReviewDocument } from './design-system/ReviewDocument.jsx';
@@ -697,7 +699,7 @@ export function App() {
   const demoItem = path.startsWith(capabilityDemoPrefix) ? capabilityById(path.slice(capabilityDemoPrefix.length)) : null;
   const demo = demoItem && capabilityDemos[demoItem.id];
   const demoSession = demo ? { id: path.split('/').at(-1), title: capabilityDemoTitle, readOnly: true } : null;
-  const isStore = ["/workspace/skills", "/workspace/agents", "/workspace/workflows", "/workspace/research-space"].includes(path);
+  const isStore = ["/workspace/skills", "/workspace/agents", CAPABILITY_SEARCH_PATH, "/workspace/workflows", "/workspace/research-space"].includes(path);
   const isFirstLevel = isHome || ["/workspace/evidence-search", "/workspace/topic-selection", "/workspace/grant-application", "/workspace/scientific-drawing", "/workspace/skills", "/workspace/agents", "/workspace/research-space", "/workspace/workflows"].includes(path);
 
   function requireCapabilityAccess(ability) {
@@ -798,6 +800,7 @@ export function App() {
   const hasBillingMembership = tier !== 'free';
 
   function renderStandard() {
+    if (path === CAPABILITY_SEARCH_PATH) return <CapabilitySearch onNavigate={navigate} onToast={showToast}/>;
     if (isHome) return <BusinessHome key={router.search} onStart={startTask} onNavigate={navigate} onToast={showToast} onRequireCapability={requireCapabilityAccess}
       onDemo={openTaskCaseDemo}/>;
     if (path === "/workspace/skills" || path === "/workspace/agents") return <CapabilityStore onRecommend={task=>startTask({text:'我希望'+task.name+'，请先帮我推荐合适的科研能力。',origin:{category:task.category}})} key={path} kind={path.endsWith('skills')?'skill':'agent'} onNavigate={navigate} onToast={showToast}/>;
@@ -821,6 +824,7 @@ export function App() {
       const unrated = isSkill && router.get('assessment') === 'unrated';
       return <ReviewDocument key={item.id + ':' + unrated} kind={item.kind} title={item.name} item={item} unrated={unrated}
         canLaunch={canUseCapability(item, tier)} onRun={runCapability} favorite={favoriteIds.has(item.id)} onFavorite={updateFavorite}
+        onTag={tag => navigate(capabilitySearchPath(item.kind, tag), { state: { capabilitySearchEntry: true } })}
         onDemo={capabilityDemos[item.id] ? ability => openCapabilityDemo(ability.id, router.search) : undefined}
         onCase={(ability, entry) => {
           if (typeof entry === 'string') {
