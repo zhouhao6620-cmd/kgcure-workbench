@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1a5bff" />
+    <meta name="description" content="数愈科研，医生个人的医学科研助手。覆盖文献、选题、设计、分析与写作，让关键判断有据可查，研究过程可追溯。" />
+    <title>数愈科研 · 白蓝·从问题到成果</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        background: #e5eaf2;
+        font-family:
+          "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      a:focus-visible {
+        outline: 2px solid #f6b94b;
+        outline-offset: 4px;
+      }
+      .frame {
+        container-type: inline-size;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .poster {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9/16;
+        overflow: hidden;
+        background: #fbfdff;
+        color: #11284d;
+      }
+      .brand {
+        position: absolute;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        top: 6.11cqw;
+        display: flex;
+        align-items: center;
+        gap: 2.5cqw;
+      }
+      .brand > .brand-logo {
+        width: 9.9cqw;
+        height: 9.9cqw;
+        flex: none;
+        display: block;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 0;
+      }
+      .brand-name {
+        display: flex;
+        align-items: center;
+        gap: 2cqw;
+        font-size: 5.1cqw;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+      .brand-badge {
+        font-size: 2.5cqw;
+        line-height: 1;
+        padding: 1cqw 1.4cqw;
+        border: 1px solid #bcd0ff;
+        border-radius: 1cqw;
+        color: #1a5bff;
+        letter-spacing: 0;
+      }
+      .brand-tag {
+        font-size: 2.5cqw;
+        line-height: 1.4;
+        color: #596b83;
+        margin-top: 0.8cqw;
+      }
+      .intro {
+        position: absolute;
+        top: 22cqw;
+        left: 6.67cqw;
+        right: 6.67cqw;
+      }
+      .eyebrow {
+        display: flex;
+        gap: 2.1cqw;
+        align-items: center;
+        font-size: 3.15cqw;
+        font-weight: 500;
+        letter-spacing: 0.025em;
+        color: #365a87;
+        margin: 0 0 3cqw;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 5.6cqw;
+        height: 0.6cqw;
+        background: #1a5bff;
+      }
+      h1 {
+        font-size: 11.5cqw;
+        font-weight: 800;
+        line-height: 1.19;
+        letter-spacing: -0.055em;
+        margin: 0;
+      }
+      h1 span {
+        display: block;
+      }
+      .lead {
+        font-size: 3.1cqw;
+        line-height: 1.75;
+        letter-spacing: 0.015em;
+        color: #59708e;
+        margin: 3cqw 0 0;
+      }
+      .hero-art {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 69cqw;
+        height: 41.94cqw;
+      }
+      .hero-art svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .scenes {
+        position: absolute;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        top: 110.8cqw;
+        display: flex;
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .scene {
+        width: 16cqw;
+        text-align: center;
+        font-size: 2.8cqw;
+        font-weight: 500;
+        color: #385479;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.65cqw;
+        position: relative;
+      }
+      .scene > svg {
+        height: 5cqw;
+        width: 5cqw;
+        color: #1a5bff;
+      }
+      .scene + .scene:before {
+        content: "";
+        position: absolute;
+        width: 5.3cqw;
+        height: 1px;
+        background: #cbd9ed;
+        left: -4.6cqw;
+        top: 2.5cqw;
+      }
+      .trust {
+        display: flex;
+        justify-content: space-between;
+        position: absolute;
+        top: 126.2cqw;
+        left: 6.67cqw;
+        right: 6.67cqw;
+      }
+      .trust span {
+        font-size: 2.85cqw;
+        display: flex;
+        align-items: center;
+        gap: 1.1cqw;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .trust svg {
+        width: 3.7cqw;
+        height: 3.7cqw;
+        color: #1a5bff;
+      }
+      .bottom {
+        position: absolute;
+        inset: 135cqw 0 0;
+        background: #1a5bff;
+        color: white;
+        border-radius: 6.6cqw 6.6cqw 0 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: absolute;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        top: 5cqw;
+      }
+      .stat {
+        text-align: left;
+        padding-left: 2.8cqw;
+        position: relative;
+      }
+      .stat:first-child {
+        padding-left: 0;
+      }
+      .stat + .stat:before {
+        content: "";
+        position: absolute;
+        top: 1.2cqw;
+        bottom: 0.9cqw;
+        left: 0;
+        border-left: 1px solid #6b95ff;
+      }
+      .stat strong {
+        font-family: "Arial", sans-serif;
+        font-size: 6cqw;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 700;
+      }
+      .stat strong span {
+        font-size: 3.3cqw;
+        margin-left: 0.3cqw;
+        vertical-align: top;
+        line-height: 1.2;
+      }
+      .stat p {
+        font-size: 2.25cqw;
+        line-height: 1.4;
+        margin: 1.6cqw 0 0;
+        color: #e1ebff;
+        white-space: nowrap;
+      }
+      .conversion {
+        position: absolute;
+        top: 17.2cqw;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .conversion-copy h2 {
+        font-size: 4.7cqw;
+        letter-spacing: -0.025em;
+        line-height: 1.4;
+        margin: 0 0 0.5cqw;
+      }
+      .conversion-copy p {
+        font-size: 2.5cqw;
+        color: #e1ebff;
+        margin: 0 0 2.3cqw;
+      }
+      .cta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3.7cqw;
+        border-radius: 1.9cqw;
+        background: white;
+        color: #174fdc;
+        font-size: 3.1cqw;
+        font-weight: 700;
+        width: 38cqw;
+        min-height: 9cqw;
+      }
+      .cta svg {
+        width: 4cqw;
+        height: 4cqw;
+      }
+      .site {
+        font:
+          500 2.9cqw/1.4 Arial,
+          sans-serif;
+        letter-spacing: 0.035em;
+        display: inline-block;
+        margin-top: 1.6cqw;
+      }
+      .qr {
+        width: 23.3cqw;
+        height: 23.3cqw;
+        padding: 1.25cqw;
+        background: white;
+        border-radius: 2cqw;
+        flex: none;
+        display: block;
+      }
+      .qr img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .foot {
+        position: absolute;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        bottom: 2.8cqw;
+        margin: 0;
+        font-size: 2.25cqw;
+        color: #d6e3ff;
+        text-align: center;
+        line-height: 1.4;
+      }
+      .light .intro:after {
+        content: "";
+        position: absolute;
+        right: -2cqw;
+        top: 3cqw;
+        width: 1px;
+        height: 28cqw;
+        background: #e3ecfa;
+      }
+      .light .lead {
+        margin-top: 3.3cqw;
+      }
+      .light h1 {
+        color: #112b54;
+      }
+      .light .bottom {
+        top: 134cqw;
+      }
+      .dark {
+        background: #081c3c;
+        color: #f4f8ff;
+      }
+      .dark:before {
+        content: "";
+        position: absolute;
+        width: 97cqw;
+        height: 97cqw;
+        border: 1px solid #224779;
+        border-radius: 50%;
+        right: -68cqw;
+        top: -21cqw;
+      }
+      .dark:after {
+        content: "";
+        position: absolute;
+        width: 124cqw;
+        height: 124cqw;
+        border: 1px solid #173861;
+        border-radius: 50%;
+        right: -85cqw;
+        top: -33cqw;
+        pointer-events: none;
+      }
+      .dark .brand-tag {
+        color: #a3b7d5;
+      }
+      .dark .brand-badge {
+        border-color: #355c93;
+        color: #b0cbff;
+      }
+      .dark .eyebrow {
+        color: #a5c6ff;
+      }
+      .dark .eyebrow:before {
+        background: #82b3ff;
+      }
+      .dark .intro {
+        top: 24cqw;
+      }
+      .dark h1 {
+        font-size: 11.8cqw;
+        letter-spacing: -0.05em;
+      }
+      .dark .lead {
+        color: #a6bddc;
+        margin-top: 3.4cqw;
+      }
+      .dark .hero-art {
+        top: 71.5cqw;
+        height: 47.22cqw;
+      }
+      .dark .scenes {
+        top: 117cqw;
+      }
+      .dark .scene {
+        color: #c8d9f1;
+        font-size: 2.7cqw;
+        gap: 1.4cqw;
+      }
+      .dark .scene > svg {
+        color: #8db8ff;
+        width: 4.8cqw;
+        height: 4.8cqw;
+      }
+      .dark .scene + .scene:before {
+        background: #365680;
+      }
+      .dark .trust {
+        top: 132.4cqw;
+      }
+      .dark .trust span {
+        color: #d9e6fb;
+        font-size: 2.65cqw;
+      }
+      .dark .trust svg {
+        color: #9dc5ff;
+      }
+      .dark .bottom {
+        top: 143.8cqw;
+        background: #edf4ff;
+        color: #12335f;
+        border-radius: 0;
+      }
+      .dark .stats {
+        top: -65.6cqw;
+        display: none;
+      }
+      .dark .conversion {
+        top: 4.5cqw;
+      }
+      .dark .conversion-copy h2 {
+        font-size: 4.8cqw;
+        color: #12335f;
+      }
+      .dark .conversion-copy p {
+        color: #577195;
+      }
+      .dark .cta {
+        background: #1a5bff;
+        color: white;
+      }
+      .dark .site {
+        color: #1a5bff;
+      }
+      .dark .qr {
+        border: 1px solid #d3e0f4;
+        width: 23.3cqw;
+        height: 23.3cqw;
+      }
+      .dark .foot {
+        color: #5b7191;
+        bottom: 2.7cqw;
+      }
+      .dark .metrics-rail {
+        position: absolute;
+        top: 60.5cqw;
+        left: 6.67cqw;
+        right: 6.67cqw;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding-top: 3.5cqw;
+        border-top: 1px solid #26436c;
+      }
+      .dark .metrics-rail strong {
+        font-family: Arial, sans-serif;
+        font-size: 5.8cqw;
+        font-weight: 500;
+        line-height: 1;
+        color: #c0d9ff;
+        letter-spacing: -0.035em;
+      }
+      .dark .metrics-rail strong span {
+        font-size: 3.2cqw;
+        vertical-align: top;
+        margin-left: 0.4cqw;
+      }
+      .dark .metrics-rail p {
+        font-size: 2.22cqw;
+        margin: 1.5cqw 0 0;
+        color: #adc1de;
+        white-space: nowrap;
+      }
+      .dark .lead {
+        font-size: 2.9cqw;
+        line-height: 1.6;
+      }
+      .dark .intro {
+        top: 23cqw;
+      }
+      .dark h1 {
+        font-size: 11.2cqw;
+        line-height: 1.15;
+      }
+      .dark .lead {
+        margin-top: 2.4cqw;
+      }
+      .dark .hero-art {
+        top: 74cqw;
+      }
+      .dark .scenes {
+        top: 118.5cqw;
+      }
+      .dark .trust {
+        top: 133cqw;
+      }
+      .dark .conversion-copy {
+        padding-top: 0.5cqw;
+      }
+      @media (min-width: 600px) {
+        body {
+          padding: 28px 0;
+        }
+        .frame {
+          box-shadow: 0 12px 60px #18325b1a;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .cta {
+          transition:
+            background 0.18s,
+            transform 0.18s;
+        }
+        .cta:active {
+          transform: scale(0.98);
+        }
+      }
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .frame {
+          max-width: none;
+          box-shadow: none;
+        }
+      }
+      .light .hero-art {
+        top: 72cqw;
+        height: 39cqw;
+      }
+      .light .trust {
+        top: 123.5cqw;
+      }
+      .light .bottom {
+        top: 129.8cqw;
+      }
+      .light .stats {
+        top: 4.5cqw;
+      }
+      .light .conversion {
+        top: 19.2cqw;
+      }
+      .conversion {
+        top: 15.6cqw;
+      }
+      .conversion-copy h2 {
+        font-size: 4.4cqw;
+        line-height: 1.3;
+        margin-bottom: 0.5cqw;
+      }
+      .conversion-copy p {
+        font-size: 2.3cqw;
+        line-height: 1.4;
+        margin-bottom: 1.5cqw;
+      }
+      .cta {
+        font-size: 2.8cqw;
+        min-height: 8cqw;
+      }
+      .site {
+        font-size: 2.7cqw;
+        line-height: 1.3;
+        margin-top: 1cqw;
+      }
+      .foot {
+        bottom: 1.5cqw;
+        font-size: 2.15cqw;
+      }
+      .dark .metrics-rail {
+        top: 69.5cqw;
+        padding-top: 2.5cqw;
+      }
+      .dark .hero-art {
+        top: 83.8cqw;
+        height: 33.5cqw;
+      }
+      .dark .conversion-copy h2 {
+        font-size: 4.4cqw;
+      }
+      .dark .foot {
+        bottom: 1.5cqw;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="frame">
+      <article class="poster light" aria-label="数愈科研手机推广海报">
+        <header class="brand">
+          <svg
+            class="brand-logo"
+            viewBox="8 4 69 77"
+            role="img"
+            aria-label="数愈科研 LOGO"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <image
+              href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAABVCAYAAAA49ahaAAAACXBIWXMAAAPoAAAD6AG1e1JrAAACxUlEQVR4nO2ca43DMBCEAyHSEAiEQCgBS4VQCIVQCDGDQCiEQCiEQiiDPfWqO117fWfHtXe9Uv7G0SfLO5pxtmlq1apVq1ayQogbhChzHhFpUj8IcZr73TeehUuoUPjmG8/q+H53UBHiggR0+FnDFVSE2CHEAwHo9u863qDuCECP72xdQkWIIwHo4RKoG6gIcUUC2l9bzzxUhNiTztHvTu8OKkJsSefo+t661qFuCUDHR+uahYoQ1wSgu2fWNgkVHIH/Tzq5gYrTOXpI1em9QJ0Iu3TxyjeYgooQh5TSyTxUhLhkmiTuoIIj8M9MEldQwRH4T3d6q1BHZaDHHd/N+aaioULfKHlJOpmDitM5Kp/u9Gag4nSO7pWBbjSAlgx1Sm2SmIYK/ST0KZPELFToGyX7OdKpeKjQT0JVOn3pUHefNEnMQYW+wFeRTsVChb7AV+30xUGFvlHytkliAir0jZJZJokVqNucTJLioUI3CaVJp2KgQl/gUzt99lChn4SqmSQlQ51Kkk7ZQ4VuEqpukhQHFbpJKMUkKRHq2souzQaqGDpPc4PaKnf+5FIqO6iif8skuejPEqroq4CPNK0cobbKRsrkHqpwMv3B9U4V3vXypXuowrH/etc7VTgyK4lRnTVU4ViB9Egle6jCuXZOtQSLgCo196dB7Qk3VDrXO1U4MovSuIqCKpz/TdUdrRKhtoQLv2vXUIX372nvGqpwLv9eHd3hCqpwZJZKFFM61I7wp9/oGqrwhs6sXEMVjsya5WhZgdoSZNbbUYwJqMKTWZNrqMKbNjm4hiq8cR9L71C7OpgmUEYoMUZ/+B2hJNwplFvvUFuCzHoqijELVXiDFh7+gmkaqvBk1t0oxjxU4cmsm43LC9SONJh2dAtVeDLrahTjBqrwZgHKpaPlDWpLGqd8FsW4gipcmfUbxdSqVatWrSZZfQEP9TA1vnoa5AAAAABJRU5ErkJggg=="
+              width="85"
+              height="85"
+            />
+          </svg>
+          <div>
+            <div class="brand-name">
+              数愈科研<span class="brand-badge">数愈AI</span>
+            </div>
+            <div class="brand-tag">医生个人的医学科研助手</div>
+          </div>
+        </header>
+        <section class="intro">
+          <p class="eyebrow">医学人的一站式可信科研工作台</p>
+          <h1><span>从临床问题，</span><span>到科研成果。</span></h1>
+          <p class="lead">AI 助力医学科研，让关键判断有据可查<br />覆盖文献、选题、设计、分析与写作</p>
+        </section>
+
+        <div class="hero-art" role="img" aria-label="从文献证据，经研究分析，走向科研成果的图形示意">
+          <svg
+            viewBox="0 0 360 151"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id="step"
+                x1="77"
+                y1="130"
+                x2="270"
+                y2="36"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#dce8ff" />
+                <stop offset="1" stop-color="#adc7ff" />
+              </linearGradient>
+              <linearGradient
+                id="paper"
+                x1="135"
+                y1="78"
+                x2="232"
+                y2="116"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="white" />
+                <stop offset="1" stop-color="#edf3ff" />
+              </linearGradient>
+              <filter
+                id="sheetShadow"
+                x="-35%"
+                y="-30%"
+                width="180%"
+                height="190%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="6"
+                  stdDeviation="5"
+                  flood-color="#0b3988"
+                  flood-opacity=".10"
+                />
+              </filter>
+            </defs>
+            <ellipse cx="181" cy="131" rx="133" ry="12" fill="#eaf1fd" />
+            <path
+              d="M34 126 93 101 145 109 211 77 266 75 319 41"
+              stroke="#d4e2ff"
+              stroke-width="23"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M34 120 93 95 145 103 211 71 266 69 319 35"
+              stroke="url(#step)"
+              stroke-width="23"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M32 121 94 94 145 102 211 70 266 68 319 35"
+              stroke="#1a5bff"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <g
+              transform="translate(54 38) rotate(-10 38 36)"
+              filter="url(#sheetShadow)"
+            >
+              <rect
+                width="68"
+                height="82"
+                rx="5"
+                fill="white"
+                stroke="#cfddf5"
+              />
+              <rect x="11" y="13" width="23" height="4" rx="2" fill="#1a5bff" />
+              <path
+                d="M11 28h45M11 36h37M11 44h42M11 63h32M11 70h39"
+                stroke="#d2dced"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <rect x="9" y="50" width="48" height="7" rx="1" fill="#c7d8ff" />
+              <path
+                d="m48 13 3 3 6-7"
+                stroke="#1a5bff"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </g>
+            <g
+              transform="translate(139 22) rotate(5 43 49)"
+              filter="url(#sheetShadow)"
+            >
+              <rect
+                width="84"
+                height="98"
+                rx="6"
+                fill="url(#paper)"
+                stroke="#cfddf5"
+              />
+              <rect x="12" y="13" width="28" height="4" rx="2" fill="#1a5bff" />
+              <path d="M12 24h54" stroke="#c7d6ed" stroke-width="2" />
+              <path d="M15 35v40h55M15 62h55M15 49h55" stroke="#dfe7f5" />
+              <path
+                d="m18 66 10-10 10 3 12-15 10 4 10-15"
+                stroke="#1a5bff"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <g fill="#1a5bff">
+                <circle cx="28" cy="56" r="2.5" />
+                <circle cx="50" cy="44" r="2.5" />
+                <circle cx="70" cy="33" r="2.5" />
+              </g>
+              <path
+                d="M13 85h39"
+                stroke="#c7d6ed"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </g>
+            <g
+              transform="translate(242 4) rotate(12 31 41)"
+              filter="url(#sheetShadow)"
+            >
+              <rect width="65" height="85" rx="5" fill="#1a5bff" />
+              <rect x="11" y="13" width="25" height="4" rx="2" fill="white" />
+              <path
+                d="M11 28h42M11 35h36M11 42h39"
+                stroke="#8bafff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M11 72V56h8v16M26 72V51h8v21M41 72V60h8v12"
+                fill="#ccdcff"
+              />
+              <circle cx="57" cy="6" r="11" fill="white" stroke="#c5d8ff" />
+              <path
+                d="m52 6 3 3 6-6"
+                stroke="#1a5bff"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g fill="white" stroke="#1a5bff" stroke-width="2">
+              <circle cx="31" cy="121" r="4" />
+              <circle cx="127" cy="99" r="4" />
+              <circle cx="235" cy="69" r="4" />
+              <circle cx="320" cy="34" r="4" />
+            </g>
+          </svg>
+        </div>
+        <ul class="scenes" aria-label="五大科研场景">
+          <li class="scene">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5v15M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v14c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5z"
+              /></svg
+            ><span>文献精读</span>
+          </li>
+          <li class="scene">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="8.5" />
+              <circle cx="12" cy="12" r="4.5" />
+              <circle cx="12" cy="12" r="1" /></svg
+            ><span>临床选题</span>
+          </li>
+          <li class="scene">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="8.5" y="3" width="7" height="5" rx="1" />
+              <path d="M12 8v5M5.5 16v-3h13v3" />
+              <rect x="2" y="16" width="7" height="5" rx="1" />
+              <rect x="15" y="16" width="7" height="5" rx="1" /></svg
+            ><span>研究设计</span>
+          </li>
+          <li class="scene">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 3v18h17M8 15v-4M13 15V6M18 15V9" /></svg
+            ><span>数据分析</span>
+          </li>
+          <li class="scene">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6" /></svg
+            ><span>论文写作</span>
+          </li>
+        </ul>
+        <div class="trust" aria-label="平台价值">
+          <span
+            ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
+              <path
+                d="m5 8 2 2 4-4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >证据可核验</span
+          ><span
+            ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
+              <path
+                d="m5 8 2 2 4-4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >分析可复核</span
+          ><span
+            ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
+              <path
+                d="m5 8 2 2 4-4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >过程可掌控</span
+          >
+        </div>
+        <footer class="bottom">
+          <section class="stats" aria-label="平台数据">
+            <div class="stat">
+              <strong>3000<span>+</span></strong>
+              <p>一线三甲医生验证</p>
+            </div>
+            <div class="stat">
+              <strong>5800<span>+</span></strong>
+              <p>科研成果交付</p>
+            </div>
+            <div class="stat">
+              <strong>258<span>+</span></strong>
+              <p>医学专业 Skill</p>
+            </div>
+            <div class="stat">
+              <strong>190<span>+</span></strong>
+              <p>科研工作流</p>
+            </div>
+          </section>
+          <div class="conversion">
+            <div class="conversion-copy">
+              <h2>开启你的科研之旅</h2>
+              <p>长按识别二维码，登录 / 注册</p>
+              <a
+                class="cta"
+                href="https://example.test/r/prm-demo-light"
+                target="_blank"
+                rel="noopener noreferrer"
+                >立即体验数愈科研<svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 10h12m-5-5 5 5-5 5" /></svg></a
+              ><a
+                class="site"
+                href="https://example.test/r/prm-demo-light"
+                target="_blank"
+                rel="noopener noreferrer"
+                >example.test</a
+              >
+            </div>
+            <a
+              class="qr"
+              href="https://example.test/r/prm-demo-light"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开数愈科研官网"
+              ><img
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAAByElEQVR4nO1Z2YrDQAwbmf3/X9biaxKWNvSlscN6eiWDoELYiu0B1wdLPgGtQeUaVK5B5RrUN1A/+gW/VisD9aMbPO12ZS81ei0zfahSKpcKxtNuX/ZSpNfCoQ65EILlblv2UoyipyGJzNEevNrFVywsmnlpWj6BvVTpxS1XGP1hYDW8pLVeiDuLrvjwlJJd2cvtKPzJPFhUqWR8AHupQcGKCH3Dvd59f+LrCsWoIaxiBTU3XchHsL81H6HR5HKl6Wtaxk9j9lKDosVShhNBanidHpCt2RegcKhlT0dze7iM3/nHp6LgbRD3MzF6oN0KFfGS3vMJuF1FFeFPyfD6mU+8rL9wGLw7l5as0Xe3ZS9FKCAqh52QfjN+/wZFfYVmZmRWhO3aojn72/2LKk22QLsVOnrIruylBkW7tJBym9fQmn77on+k9T8+zFGrDwfzq+bs6+YTyCOPrMVMwcbs5XYUojg9VxJZvkaX1Ji91J4PYRf7sZnW35W91J4P0R3LhYuqdfLxPQpRVsTsXg/WZp5zgaIG1i7C7GLq1YvzoeUJ6VMdHYOlmXVlL7XnQwjhoss+Zjpd2Uv5+dCz2MugYg0q16By/QfULyYer2WMhjzIAAAAAElFTkSuQmCC"
+                alt="数愈科研原推广二维码"
+                draggable="false"
+            /></a>
+          </div>
+          <p class="foot">建议在电脑端使用，获得完整科研体验</p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
