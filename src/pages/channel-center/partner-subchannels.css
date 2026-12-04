@@ -1,0 +1,47 @@
+.pc-contribution-page { display: grid; gap: 22px; min-width: 0; }
+.pc-revenue-card.pc-contribution-summary {
+  padding-inline: clamp(13px, 4vw, 20px);
+}
+.pc-contribution-summary dl { margin: 0; }
+.pc-contribution-summary .pc-revenue-primary { --pc-metric-gap: 0px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pc-contribution-summary :is(.pc-revenue-primary, .pc-revenue-secondary) { grid-template-rows: repeat(3, auto); row-gap: 6px; }
+.pc-contribution-summary .pc-metric { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.pc-contribution-summary .pc-metric + .pc-metric { padding-inline-start: clamp(7px, 2.5vw, 12px); }
+.pc-revenue-card.pc-contribution-summary dt { font-size: clamp(11px, 3vw, 13px); line-height: 18px; }
+.pc-contribution-summary .pc-revenue-primary dd { font-size: clamp(20px, 6vw, 26px); line-height: 30px; }
+.pc-revenue-card.pc-contribution-summary small { font-size: 11px; line-height: 16px; }
+.pc-revenue-card.pc-contribution-summary :is(dd, small) { margin-top: 0; }
+@media (max-width: 420px) {
+  .pc-revenue-card.pc-contribution-summary dt:has(svg) { display: grid; justify-items: start; gap: 4px; }
+}
+
+.pc-channel-promotions { display: grid; gap: 12px; min-width: 0; }
+.pc-channel-promotions h2 { font-size: 17px; font-weight: 600; line-height: 24px; }
+.pc-channel-card { position: relative; gap: 11px; }
+.pc-channel-card-head { display: flex; align-items: center; gap: 9px; }
+.pc-channel-card-head h3 { min-width: 0; font-size: 14px; font-weight: 600; }
+.pc-channel-id { margin-inline-start: auto; flex: none; color: var(--pc-muted); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.pc-member-icon.pc-channel-avatar { width: 34px; height: 34px; background: #f0ebfa; color: #68469c; }
+.pc-channel-card-summary { border: 1px solid #eef0f4; border-radius: 7px; background: #f6f7f9; }
+.pc-channel-card-summary .pc-record-values { margin: 0; padding: 9px 6px; background: transparent; }
+.pc-channel-card-summary .pc-record-values + .pc-record-values { border-top: 1px solid #e9ecf2; }
+.pc-channel-card-summary .pc-record-values .pc-metric:last-child dd { color: #ed600f; }
+.pc-channel-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 30px; color: #687186; }
+.pc-channel-card-foot > span { display: inline-flex; align-items: center; gap: 5px; color: var(--pc-muted); font-size: 11px; line-height: 16px; }
+.pc-channel-card-foot time { font-variant-numeric: tabular-nums; }
+.partner-center .pc-channel-card-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .pc-channel-card:hover { border-color: #cdbce9; }
+  .pc-channel-card:hover .pc-channel-card-foot > svg { color: #5a3a93; }
+}
+
+.pc-service-header[data-has-aside="true"] { grid-template-columns: 44px minmax(0, 1fr) auto; padding-inline-end: 16px; }
+.pc-service-header[data-has-aside="true"] h1 { display: flex; align-items: center; gap: 8px; padding-block: 7px; font-size: 15px; text-align: left; }
+.pc-service-header .pc-channel-avatar { width: 32px; height: 32px; }

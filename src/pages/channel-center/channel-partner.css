@@ -1,0 +1,477 @@
+.cc-account-page,
+.cc-promotion-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  color: var(--channel-heading, #271b15);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.cc-account-card,
+.cc-promotion-intro,
+.cc-promotion-asset {
+  border: 1px solid var(--channel-card-border, #f0e8df);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cc-account-profile,
+.cc-account-session,
+.cc-promotion-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.cc-account-profile-head,
+.cc-account-session-head,
+.cc-account-wallet-head,
+.cc-account-wallet-total,
+.cc-promotion-intro-head,
+.cc-promotion-asset-head,
+.cc-promotion-asset-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-account-profile-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cc-account-identity,
+.cc-account-session-identity,
+.cc-promotion-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-account-identity {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cc-account-avatar,
+.cc-account-action-icon,
+.cc-promotion-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--channel-accent-soft, #fff1ec);
+  color: var(--channel-accent, #fa2c19);
+}
+
+.cc-account-avatar {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.cc-account-identity-text { min-width: 0; }
+
+.cc-account-name,
+.cc-promotion-title,
+.cc-promotion-list-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.cc-account-channel-id,
+.cc-account-share-value {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--channel-muted, #917f71);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-account-truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-account-copy {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748b;
+  touch-action: manipulation;
+}
+
+.cc-account-copy:not(:disabled):hover { color: #475569; }
+.cc-account-copy:disabled { opacity: 0.4; cursor: not-allowed; }
+.cc-account-copy-link { border: 1px solid #e2e8f0; }
+
+.cc-account-status,
+.cc-promotion-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.cc-account-details,
+.cc-account-metrics,
+.cc-account-commissions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.cc-account-details { padding-top: 4px; }
+.cc-account-detail { display: grid; align-content: start; gap: 4px; }
+.cc-account-detail-label { color: #64748b; font-size: 14px; line-height: 22px; }
+.cc-account-detail-value { margin: 0; color: #1e293b; font-weight: 500; }
+.cc-account-numbers { font-variant-numeric: tabular-nums; }
+
+.cc-account-date,
+.cc-account-share-value {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-account-share { grid-column: 1 / -1; }
+.cc-account-share-value .cc-account-truncate { flex: 1; }
+
+.cc-account-wallet {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff8a55 0%, #ff542f 54%, #e92f22 100%);
+  color: #fff;
+  box-shadow: 0 16px 32px rgb(229 60 34 / 20%);
+}
+
+.cc-account-wallet::before {
+  position: absolute;
+  z-index: -1;
+  top: -64px;
+  right: -48px;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 243 210 / 40%), transparent 68%);
+  content: '';
+  pointer-events: none;
+}
+
+.cc-account-wallet-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #fff4e9;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.cc-account-wallet-title svg { flex: none; color: #ffe3d5; }
+
+.cc-account-settlement,
+.cc-account-total-caption {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 15%);
+  color: rgb(255 244 233 / 90%);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cc-account-wallet-total,
+.cc-account-metric,
+.cc-account-commission {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.cc-account-total-label { display: block; color: #ffe3d5; font-size: 14px; line-height: 22px; }
+.cc-account-total-value { display: block; margin-top: 4px; font-size: 24px; font-weight: 600; line-height: 36px; }
+
+.cc-account-total-caption {
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 20%);
+}
+
+.cc-account-metric { display: grid; align-content: start; gap: 4px; }
+
+.cc-account-metric[data-balance='available'] {
+  border: 1px solid rgb(110 231 183 / 30%);
+  background: rgb(16 185 129 / 20%);
+  color: #a7f3d0;
+}
+
+.cc-account-metric[data-balance='withdrawing'] {
+  border: 1px solid rgb(252 211 77 / 30%);
+  background: rgb(251 191 36 / 20%);
+  color: #fde68a;
+}
+
+.cc-account-metric-title { color: #fff4e9; font-size: 14px; line-height: 20px; }
+.cc-account-metric-value { margin: 0; color: #fff; font-size: 20px; font-weight: 600; line-height: 28px; }
+.cc-account-metric-hint { display: block; margin-top: 4px; color: rgb(255 227 213 / 80%); font-size: 12px; font-weight: 400; line-height: 16px; }
+
+.cc-account-metric[data-balance='available'] .cc-account-metric-title,
+.cc-account-metric[data-balance='withdrawing'] .cc-account-metric-title { color: inherit; font-weight: 600; }
+
+.cc-account-metric[data-balance='available'] .cc-account-metric-hint { color: rgb(167 243 208 / 80%); }
+.cc-account-metric[data-balance='withdrawing'] .cc-account-metric-hint { color: rgb(253 230 138 / 80%); }
+.cc-account-metric[data-balance='pending'] .cc-account-metric-value { color: #fff4e9; font-size: 16px; line-height: 24px; }
+
+.cc-account-commissions { gap: 12px; }
+.cc-account-commission { border-radius: 12px; }
+.cc-account-commission dt { color: #ffe3d5; font-size: 12px; line-height: 18px; }
+.cc-account-commission dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; }
+
+.cc-account-explainer {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 20%);
+  color: #fff4e9;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cc-account-explainer p { margin: 0; }
+.cc-account-explainer p + p { color: rgb(255 227 213 / 90%); }
+.cc-account-withdraw-row { padding-top: 4px; }
+
+.cc-account-withdraw,
+.cc-account-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--channel-accent, #fa2c19);
+  font-weight: 600;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
+}
+
+.cc-account-withdraw { box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }
+.cc-account-withdraw:not(:disabled):hover { background: var(--channel-accent-soft, #fff1ec); }
+.cc-account-withdraw:disabled { background: rgb(255 255 255 / 40%); color: rgb(255 255 255 / 70%); cursor: not-allowed; }
+
+.cc-account-actions { overflow: hidden; }
+
+.cc-account-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
+}
+
+.cc-account-action + .cc-account-action { border-top: 1px solid #f1f5f9; }
+.cc-account-action:hover { background: #f8fafc; }
+.cc-account-action-icon[data-tone='green'] { background: #ecfdf5; color: #059669; }
+.cc-account-action-icon[data-tone='indigo'] { background: #eef2ff; color: #4f46e5; }
+.cc-account-action-icon[data-tone='neutral'] { background: #f1f5f9; color: #475569; }
+
+.cc-account-action-text,
+.cc-account-session-text { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+.cc-account-action-text strong,
+.cc-account-session-text strong { color: #1e293b; font-weight: 600; }
+.cc-account-action-text span { min-height: 24px; color: #64748b; font-size: 12px; line-height: 18px; }
+.cc-account-action-arrow { flex: none; color: #64748b; }
+.cc-account-session-text span { color: #64748b; font-size: 14px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.cc-account-session-status { padding-inline: 8px; }
+.cc-account-logout { border: 1px solid #fecdd3; color: #e11d48; }
+.cc-account-logout:hover { background: #fff1f2; }
+
+.cc-promotion-intro { gap: 8px; }
+.cc-promotion-title { color: #0f172a; }
+
+.cc-promotion-channel,
+.cc-promotion-intro-hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cc-promotion-channel strong {
+  color: var(--channel-accent, #fa2c19);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-promotion-count,
+.cc-promotion-code {
+  padding: 4px 8px;
+  border: 1px solid var(--channel-accent-border, #ffd5c8);
+  border-radius: 999px;
+  background: var(--channel-accent-soft, #fff1ec);
+  color: var(--channel-accent, #fa2c19);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.cc-promotion-intro-hint { padding-top: 4px; border-top: 1px solid #f1f5f9; }
+.cc-promotion-intro-hint strong { color: #1e293b; font-variant-numeric: tabular-nums; }
+.cc-promotion-list { display: flex; flex-direction: column; gap: 16px; }
+
+.cc-promotion-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.cc-promotion-list-hint { color: var(--channel-muted, #917f71); font-size: 12px; line-height: 16px; }
+
+.cc-promotion-empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px solid rgb(226 232 240 / 80%);
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+}
+
+.cc-promotion-asset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: left;
+  touch-action: manipulation;
+  transition: border-color 150ms ease;
+}
+
+.cc-promotion-asset:hover { border-color: var(--channel-accent-border, #ffd5c8); }
+.cc-promotion-asset[data-available='false'] { background: rgb(248 250 252 / 70%); opacity: 0.8; }
+.cc-promotion-asset-head { flex-wrap: nowrap; }
+
+.cc-promotion-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.cc-promotion-code { border-radius: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.cc-promotion-asset[data-available='false'] .cc-promotion-status { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+
+.cc-promotion-category {
+  padding: 4px 8px;
+  border: 1px solid rgb(254 205 211 / 60%);
+  border-radius: 4px;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.cc-promotion-chevron { flex: none; color: #64748b; }
+.cc-promotion-asset-title { color: #0f172a; font-weight: 600; }
+
+.cc-promotion-validity,
+.cc-promotion-asset-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cc-promotion-validity svg,
+.cc-promotion-asset-action svg { flex: none; }
+
+.cc-promotion-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #64748b;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cc-promotion-asset-foot { padding-top: 12px; border-top: 1px solid #f1f5f9; }
+.cc-promotion-material-status { color: #64748b; font-size: 14px; line-height: 20px; }
+.cc-promotion-material-status strong { color: #1e293b; font-variant-numeric: tabular-nums; }
+.cc-promotion-asset-action { gap: 4px; color: var(--channel-accent, #fa2c19); font-size: 16px; font-weight: 600; line-height: 24px; }
+
+.cc-account-copy:focus-visible,
+.cc-account-withdraw:focus-visible,
+.cc-account-action:focus-visible,
+.cc-account-logout:focus-visible,
+.cc-promotion-asset:focus-visible {
+  outline: 2px solid var(--channel-accent, #fa2c19);
+  outline-offset: 2px;
+}
+
+.cc-account-action:focus-visible { outline-offset: -3px; }
+.cc-account-withdraw:focus-visible { outline-color: #fff; }
+
+@media (min-width: 360px) {
+  .cc-account-details,
+  .cc-account-metrics,
+  .cc-account-commissions[data-has-downline='true'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-account-withdraw,
+  .cc-account-action,
+  .cc-account-logout,
+  .cc-promotion-asset { transition: none; }
+}

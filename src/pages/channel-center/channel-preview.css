@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.kg-logo {
+  display: inline-block;
+  flex: none;
+  aspect-ratio: 1783 / 332;
+  background: no-repeat 50.39% 52.04% / 121.82% auto;
+}

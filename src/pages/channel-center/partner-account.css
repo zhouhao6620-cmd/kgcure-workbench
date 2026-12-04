@@ -1,0 +1,152 @@
+.pc-account { display: grid; gap: 22px; }
+.pc-account-profile { display: flex; align-items: center; gap: clamp(9px, 3.4vw, 14px); padding-block: max(10px, env(safe-area-inset-top)) 2px; }
+.pc-account-avatar {
+  display: grid;
+  flex: none;
+  width: clamp(54px, 15vw, 64px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #dee5f5;
+  border-radius: 50%;
+  color: #4b61b2;
+}
+.pc-account-identity { display: grid; min-width: 0; gap: 6px; }
+.pc-account-identity h1 { font-size: 21px; font-weight: 600; line-height: 1.32; }
+.pc-account-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(7px, 2.6vw, 12px);
+  color: var(--pc-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pc-account-contact > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.pc-account-contact svg { color: #73809a; }
+
+.pc-account-wallet {
+  padding: 20px clamp(13px, 4.4vw, 21px) 18px;
+  border: 1px solid #e5cc96;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, #fdf3df 0%, rgb(253 243 223 / 80%) 28%, transparent 86%),
+    repeating-radial-gradient(ellipse at 108% -49%, transparent 0 11px, rgb(255 255 255 / 35%) 12px, transparent 13px 19px),
+    linear-gradient(131deg, #f8e8c7 0%, #efd39b 66%, #eac582 100%);
+  color: #38280f;
+  box-shadow: 0 5px 16px rgb(130 91 35 / 7%);
+}
+.pc-account-wallet h2 { display: flex; align-items: center; gap: 6px; color: #694a23; font-size: 14px; font-weight: 500; }
+.pc-account-balance { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.pc-account-balance > strong {
+  font-size: clamp(27px, 9vw, 38px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pc-account-balance > strong .pc-money { white-space: normal; }
+.partner-center .pc-account-payout {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  min-height: 42px;
+  padding: 0 12px 0 15px;
+  border: 1px solid rgb(86 55 17 / 24%);
+  border-radius: 999px;
+  background: #60421e;
+  color: #fff7e4;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.partner-center .pc-account-payout:disabled { background: #796344; color: #ffeed0; opacity: .75; }
+.pc-account-wallet-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid rgb(98 62 23 / 17%);
+}
+.pc-account-wallet-metrics > div + div { padding-inline-start: 10px; border-inline-start: 1px solid rgb(98 62 23 / 16%); }
+.pc-account-wallet-metrics dt { display: flex; align-items: center; gap: 4px; color: #694a23; font-size: 12px; line-height: 18px; }
+.pc-account-wallet-metrics dt svg { opacity: .85; }
+.pc-account-wallet-metrics dd { margin: 4px 0 0; font-size: clamp(14px, 4.4vw, 18px); font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pc-account-wallet-metrics dd .pc-money { white-space: normal; }
+
+.pc-account-actions { display: grid; padding-inline: 3px; }
+.partner-center .pc-account-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 4px;
+  border-radius: 0;
+  color: var(--pc-ink);
+  font-size: 14px;
+  text-align: left;
+}
+.pc-account-actions .pc-account-action + .pc-account-action { border-top: 1px solid #edf0f3; }
+.pc-account-action-icon { display: grid; flex: none; width: 24px; height: 24px; place-items: center; }
+.pc-account-action-icon[data-tone="green"] { color: #28754e; }
+.pc-account-action-icon[data-tone="blue"] { color: #3859c1; }
+.pc-account-action-icon[data-tone="purple"] { color: #6c48a6; }
+.pc-account-action-icon[data-tone="gold"] { color: #87601f; }
+.pc-account-action-icon[data-tone="red"] { color: #a34c56; }
+.pc-account-action-count { margin-inline-start: auto; color: var(--pc-muted); font-size: 12px; }
+.pc-account-action-arrow { margin-inline-start: auto; color: #707887; }
+.pc-account-action-count + .pc-account-action-arrow { margin-inline-start: 0; }
+
+.pc-service-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding: env(safe-area-inset-top) 8px 0;
+  border-bottom: 1px solid #edf0f3;
+  background: #fff;
+}
+.pc-service-header h1 { padding-block: 12px; font-size: 17px; font-weight: 600; line-height: 24px; text-align: center; }
+.partner-center .pc-service-back { display: grid; place-items: center; border-radius: 8px; }
+.pc-service-page .cc-record-list { gap: 10px; max-height: none; overflow: visible; }
+.pc-service-page .cc-record-card { padding: 14px; border-radius: 10px; background: #fff; }
+
+.cc-withdraw-form.pc-withdraw-form { gap: 22px; padding-top: 6px; }
+.pc-withdraw-form .cc-withdraw-field { gap: 7px; }
+.pc-withdraw-form .cc-withdraw-field label { color: var(--pc-ink); font-size: 14px; }
+.pc-withdraw-form .cc-withdraw-field input { background: #fff; font-size: 14px; }
+.pc-withdraw-form .cc-withdraw-label label { font-size: 16px; font-weight: 600; }
+.pc-withdraw-form .cc-withdraw-label span { color: var(--pc-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pc-withdraw-form .cc-withdraw-amount input {
+  min-height: 72px;
+  padding: 12px 91px 12px 37px;
+  background: #f8f9fb;
+  color: var(--pc-ink);
+  font-size: clamp(24px, 8vw, 31px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pc-withdraw-form .cc-withdraw-amount > span { left: 14px; color: var(--pc-muted); font-size: 15px; font-weight: 400; }
+.partner-center .pc-withdraw-form .cc-withdraw-amount button { color: #79551d; font-size: 13px; font-weight: 500; }
+.pc-withdraw-form .cc-withdraw-note { padding-top: 12px; border-top: 1px solid #edf0f3; color: var(--pc-muted); font-size: 12px; line-height: 1.65; }
+.pc-withdraw-form .cc-dialog-actions { gap: 10px; padding-top: 14px; }
+.partner-center .pc-withdraw-form .cc-dialog-actions button { min-height: 48px; border-radius: 7px; font-size: 14px; }
+.partner-center .pc-withdraw-form .cc-dialog-actions .cc-primary { background: #90672e; color: #fff; }
+.partner-center .pc-withdraw-form .cc-dialog-actions .cc-primary:hover { background: #7b5625; }
+
+.pc-service-page .pc-withdraw-record { gap: 11px; }
+.pc-withdraw-record-amount { color: var(--pc-ink); font-size: 26px; font-weight: 600; line-height: 1.22; font-variant-numeric: tabular-nums; }
+.pc-withdraw-record-amount .pc-money-symbol { margin-inline-end: .25em; color: var(--pc-muted); font-weight: 400; }
+.pc-withdraw-record-details { display: grid; gap: 5px; margin: 0; padding-top: 10px; border-top: 1px solid #edf0f3; color: var(--pc-muted); font-size: 12px; line-height: 18px; }
+.pc-withdraw-record-details > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; align-items: start; }
+.pc-withdraw-record-details dt { display: flex; align-items: center; gap: 5px; }
+.pc-withdraw-record-details dt svg { color: #768091; }
+.pc-withdraw-record-details dd { margin: 0; font-variant-numeric: tabular-nums; }
+.pc-withdraw-record-details > [data-error="true"],
+.pc-withdraw-record-details > [data-error="true"] svg { color: var(--pc-withdraw-error); }

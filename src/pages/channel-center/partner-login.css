@@ -1,0 +1,257 @@
+.partner-center:is(.pc-login, .pc-legal) {
+  --pc-blue: var(--ds-primary, #3964fe);
+  --pc-ink: var(--ds-ink, #0f1115);
+  --pc-muted: var(--ds-secondary, #626873);
+  --pc-border: var(--ds-line, #e2e5eb);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: #fff;
+  color: var(--pc-ink);
+}
+
+.partner-center :is(.pc-login-logo, .pc-legal-logo) {
+  display: block;
+  aspect-ratio: 1783 / 332;
+  background: no-repeat 50.39% 52.04% / 121.82% auto;
+}
+
+.partner-center :is(.pc-login-submit, .pc-legal-back) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pc-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.partner-center :is(.pc-login-submit, .pc-legal-back):hover { filter: brightness(.94); }
+
+.partner-center:is(.pc-login, .pc-legal) :is(button, input, .pc-legal-article):focus-visible {
+  outline: 2px solid var(--pc-blue);
+  outline-offset: 2px;
+}
+
+.partner-center.pc-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(48px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.partner-center .pc-login-body { width: min(100%, 400px); }
+.partner-center .pc-login-header { text-align: center; }
+.partner-center .pc-login-logo { width: 183px; max-width: 100%; margin: 0 auto; }
+
+.partner-center .pc-login-tagline {
+  margin: 10px 0 0;
+  color: var(--pc-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.partner-center .pc-login-header h1 {
+  margin: 32px 0 0;
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.partner-center .pc-login-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.partner-center .pc-login-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.partner-center .pc-login-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--pc-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pc-muted);
+}
+
+.partner-center .pc-login-control:focus-within { border-color: var(--pc-blue); }
+.partner-center .pc-login-control:has(input[aria-invalid="true"]) { border-color: #b42318; }
+
+.partner-center .pc-login-prefix {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  border-right: 1px solid var(--pc-border);
+}
+
+.partner-center .pc-login-control svg { flex: none; }
+
+.partner-center .pc-login-control input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pc-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.partner-center.pc-login .pc-login-control input:focus-visible { outline: 0; }
+.partner-center .pc-login-control input::placeholder { color: var(--pc-muted); }
+
+.partner-center :where(.pc-login-clear, .pc-login-request, .pc-login-consent button) {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--pc-blue);
+  font: inherit;
+  cursor: pointer;
+}
+
+.partner-center .pc-login-clear {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -8px;
+  color: var(--pc-muted);
+}
+
+.partner-center .pc-login-request {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 2px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.partner-center .pc-login-request:disabled { color: var(--pc-muted); cursor: default; }
+
+.partner-center .pc-login-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--pc-muted);
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.partner-center .pc-login-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0;
+  accent-color: var(--pc-blue);
+}
+
+.partner-center .pc-login-consent :is(input, label) { cursor: pointer; }
+.partner-center .pc-login-consent button { min-height: 24px; }
+.partner-center .pc-login-consent button:hover { text-decoration: underline; }
+
+.partner-center .pc-login-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.partner-center .pc-login-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 36px;
+  color: var(--pc-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.partner-center .pc-login-footer svg {
+  flex: none;
+  margin-top: 2px;
+  color: #059669;
+}
+
+.partner-center .pc-login-footer span { min-width: 0; overflow-wrap: anywhere; }
+
+.partner-center.pc-legal {
+  --pc-legal-gutter: max(24px, calc((100% - 720px) / 2));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.partner-center .pc-legal-header {
+  padding: max(20px, env(safe-area-inset-top)) var(--pc-legal-gutter) 18px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.partner-center .pc-legal-logo { height: 24px; }
+
+.partner-center .pc-legal-article {
+  min-width: 0;
+  padding: 24px var(--pc-legal-gutter) 32px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.partner-center.pc-legal .pc-legal-article:focus-visible { outline-offset: -3px; }
+
+.partner-center .pc-legal-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.partner-center .pc-legal-metadata {
+  margin: 0;
+  color: var(--pc-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.partner-center .pc-legal-metadata + :not(.pc-legal-metadata) { margin-top: 24px; }
+.partner-center .pc-legal-heading { margin: 24px 0 8px; font-size: 18px; }
+.partner-center .pc-legal-subheading { margin: 16px 0 8px; font-size: 16px; }
+.partner-center :is(.pc-legal-paragraph, .pc-legal-item) { margin: 0 0 10px; }
+
+.partner-center .pc-legal-footer {
+  padding: 12px 24px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--pc-border);
+  background: #fff;
+}
+
+.partner-center .pc-legal-back { max-width: 400px; margin-inline: auto; }
