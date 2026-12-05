@@ -14,7 +14,7 @@ import { capabilityById } from '../content/catalog.js';
 import { downloadConversation } from '../content/conversation-transcript.js';
 import { capabilityDemos } from '../content/capability-demos.js';
 import { configurationExamples, configurationExampleWork } from '../content/conversation-configuration-examples.js';
-import { conversationSceneId, conversationScenes, demoConfiguration, demoWork, followUps, freeCheckpoints, freeSteps, intentOptions, recommendedAgents, recommendedSkills } from '../content/conversation-demo-scenes.js';
+import { conversationDemoCapability, conversationSceneId, conversationScenes, demoConfiguration, demoWork, followUps, freeCheckpoints, freeSteps, intentOptions, recommendedAgents, recommendedSkills } from '../content/conversation-demo-scenes.js';
 import { evidenceCaseUrl, evidenceThinking, freeOverview, freeThinking } from '../content/conversation-evidence-replay.js';
 import './conversation-demos.css';
 
@@ -34,9 +34,8 @@ function initialTurn(scene, launch) {
     return createTurn('config', { text, item, contextual: true, attachments: launch.attachments,
       config: { values, attachments: launch.attachments, language: '中文', mode: '深度' } });
   }
-  const source = capabilityById(scene.ability);
   const example = configurationExamples[scene.ability];
-  const item = example ? { ...source, name: example.name } : source;
+  const item = conversationDemoCapability(scene);
   const config = example ? { values: example.defaults, attachments: [] }
     : item ? demoConfiguration(item, undefined, true) : undefined;
   return createTurn(item ? 'config' : 'intent', {
@@ -268,21 +267,22 @@ function Confirmation({ selected, onChoose }) {
   </section>;
 }
 
-function Recommendations({ onUse }) {
-  return <>
-    <section className="sp-recommendation-group">
-      <RecommendationHeading kind="skill">推荐科研Skill，更好完成任务</RecommendationHeading>
-      <div className="sp-recommendation-grid sp-three-skills">
-        {recommendedSkills.map(item => <SkillCard key={item.id} item={item} context="chat" onCall={onUse}/>)}
+function Recommendations({ onOpenDemo }) {
+  return conversationScenes.filter(scene => scene.ability).map(scene => {
+    const isSkill = scene.id === 'skill';
+    const Card = isSkill ? SkillCard : AgentCard;
+    const cards = isSkill ? recommendedSkills : recommendedAgents;
+    const preview = { name: conversationDemoCapability(scene).name, onOpen: () => onOpenDemo(scene) };
+    return <section key={scene.id} className="sp-recommendation-group">
+      <RecommendationHeading kind={scene.id}>
+        {isSkill ? '推荐科研Skill，更好完成任务' : '科研目标&背景材料准备充分的，推荐使用科研Agent'}
+      </RecommendationHeading>
+      <p className="demo-recommendation-note">点击卡片可查看「{preview.name}」演示。</p>
+      <div className={isSkill ? 'sp-recommendation-grid sp-three-skills' : 'sp-two-agents'}>
+        {cards.map(item => <Card key={item.id} item={item} context="chat" preview={preview}/>)}
       </div>
-    </section>
-    <section className="sp-recommendation-group">
-      <RecommendationHeading kind="agent">科研目标&amp;背景材料准备充分的，推荐使用科研Agent</RecommendationHeading>
-      <div className="sp-two-agents">
-        {recommendedAgents.map(item => <AgentCard key={item.id} item={item} context="chat" onCall={onUse}/>)}
-      </div>
-    </section>
-  </>;
+    </section>;
+  });
 }
 
 function KeyPoints({ points }) {
@@ -369,7 +369,7 @@ export function ConversationDemoHeader({ title, backLabel, onBack, onOpenNav, on
   </header>;
 }
 
-function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onShare, onBranch, onSnapshot, delivery }) {
+function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onOpenDemo, onShare, onBranch, onSnapshot, delivery }) {
   const [turns, setTurns] = useState(() => [initialTurn(scene, launch)]);
   const [draft, setDraft] = useState('');
   const [attachments, setAttachments] = useState([]);
@@ -440,13 +440,6 @@ function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onShar
     setAttachments([]);
   }
 
-  function useCapability(item, direction) {
-    if (busy) return;
-    setTurns(previous => [...previous, createTurn('config', {
-      text: '结合当前对话中的研究方向继续。', item, config: demoConfiguration(item, direction),
-    })]);
-  }
-
   function confirm(turn, config) {
     if (busy) return;
     const example = turn.example && configurationExamples[turn.item.id];
@@ -507,7 +500,7 @@ function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onShar
       <DemoRun steps={freeSteps} delay={1100} checkpoints={freeCheckpoints} kind="free" onComplete={() => finish(turn.id)}/>
       {turn.completed && <Revealed onReveal={reveal}>
         {completedReply(<><p>{option.result}</p><KeyPoints points={option.points}/></>)}
-        <Recommendations onUse={capability => useCapability(capability, option.title)}/>
+        <Recommendations onOpenDemo={target => { if (!busy) onOpenDemo(target); }}/>
         {followUp('free')}
       </Revealed>}
     </>;
@@ -594,7 +587,7 @@ export function DemoReply({ children, files, getTranscript, onBranch }) {
   </>;
 }
 
-export function ConversationDemos({ activeScene, launch, getDelivery, getTitle, onBack, onOpenNav, onShare, onBranch, onSnapshot }) {
+export function ConversationDemos({ activeScene, launch, getDelivery, getTitle, onBack, onOpenNav, onOpenDemo, onShare, onBranch, onSnapshot }) {
   const sceneId = activeScene?.id;
   const contextual = Boolean(sceneId && launch?.sceneId === sceneId && capabilityById(launch.ability)?.kind === sceneId);
   const [visited, setVisited] = useState([]);
@@ -605,7 +598,7 @@ export function ConversationDemos({ activeScene, launch, getDelivery, getTitle, 
   function renderScene(scene, sessionId, visible, entry) {
     return <div className="conversation-demos demo-scene" hidden={!visible} key={sessionId}>
       <ScenarioChat scene={scene} title={getTitle(scene)} launch={entry} visible={visible} delivery={getDelivery(scene)}
-        onBack={onBack} onOpenNav={onOpenNav} onShare={onShare} onBranch={onBranch} onSnapshot={onSnapshot}/>
+        onBack={onBack} onOpenNav={onOpenNav} onOpenDemo={onOpenDemo} onShare={onShare} onBranch={onBranch} onSnapshot={onSnapshot}/>
     </div>;
   }
 

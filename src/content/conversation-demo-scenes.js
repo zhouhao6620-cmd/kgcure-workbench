@@ -46,6 +46,12 @@ export const freeCheckpoints = [
   { after: 2, title: '已整理可行路径', summary: '已将选定方向收敛为一条可推进的研究路径，并匹配了可以辅助完成的科研能力。', next: '查看下面的方案正文，再按手头材料决定是否使用推荐能力。' },
 ];
 
+export function conversationDemoCapability(scene) {
+  const item = capabilityById(scene.ability);
+  const example = configurationExamples[scene.ability];
+  return item && example ? { ...item, name: example.name } : item;
+}
+
 export const recommendedSkills = ['1042', 'f8ffecb1f0ce468da132f99fe5ba15e7', '1143'].map(capabilityById);
 export const recommendedAgents = ['1046', '35a3e188211447888f499c11d0b90345'].map(capabilityById);
 

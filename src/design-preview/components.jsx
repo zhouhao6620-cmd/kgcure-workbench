@@ -93,16 +93,17 @@ function EvaluationCardFooter({ item, id, compact }) {
   </span>;
 }
 
-export function SkillCard({ item, context = "store", onDetail, onCall, unavailable = false, onUnavailable }) {
+export function SkillCard({ item, context = "store", onDetail, onCall, preview, unavailable = false, onUnavailable }) {
  const certificationId = useId();
  const isChat=context==='chat';
  const isChatOrSpec=isChat||context==='spec';
- const showExclusive=item.exclusive||(item.previewExclusive&&(isChatOrSpec||(context==='channel'&&item.demo)));
+ const showExclusive=!preview&&(item.exclusive||(item.previewExclusive&&(isChatOrSpec||(context==='channel'&&item.demo))));
  const showTypeBadge=!isChatOrSpec&&context!=='channel'&&!showExclusive;
- const actionLabel=isChat&&item.online?'使用 '+item.name:'查看 '+item.name+'详情';
+ const actionLabel=preview?item.name+'，查看'+preview.name+'演示':isChat&&item.online?'使用 '+item.name:'查看 '+item.name+'详情';
+ const onActivate=preview?.onOpen??(isChat&&item.online?onCall:onDetail);
  return <article className="sp-skill-card sp-capability-v2 sp-gray-capability ds-card-interaction" data-capability-id={item.id}><button type="button" className="sp-card-hit"
   data-unavailable={unavailable || undefined} disabled={unavailable && !onUnavailable} aria-describedby={certificationId}
-  onClick={unavailable ? onUnavailable : () => isChat&&item.online?onCall(item):onDetail(item)}
+  onClick={unavailable ? onUnavailable : () => onActivate(item)}
   aria-label={unavailable?item.name+'，暂无接入':actionLabel+(showExclusive?'，专享':'')}>
  <span className="sp-gray-top"><AbilityIcon item={item} size={24} vivid/><span className="sp-gray-heading"><strong title={item.name}>{item.name}</strong><StarRating score={item.score}/></span>{showExclusive&&<ExclusiveBadge/>}</span>
  <span className="sp-card-description" title={item.description}>{item.description}</span>
@@ -116,7 +117,7 @@ const agentAbilityIcons = {
  table: Table2, target: Target, workflow: Workflow,
 };
 
-export function AgentCard({ item, context = "store", onDetail, onCall, unavailable = false, onUnavailable }) {
+export function AgentCard({ item, context = "store", onDetail, onCall, preview, unavailable = false, onUnavailable }) {
  const isChat=context==='chat';
  const cardId = useId();
  const abilitiesId = cardId + '-abilities';
@@ -126,11 +127,13 @@ export function AgentCard({ item, context = "store", onDetail, onCall, unavailab
  const preparationCount = item.preparationCount ?? (item.fields?.length || null);
  const estimatedMinutes = item.estimatedMinutes;
  const descriptionIds = coreAbilities.length ? `${abilitiesId} ${summaryId}` : summaryId;
- const actionLabel = isChat ? '启动 '+item.name : '查看 '+item.name+'详情';
+ const showExclusive = !preview && item.exclusive;
+ const actionLabel = preview ? item.name+'，查看'+preview.name+'演示' : isChat ? '启动 '+item.name : '查看 '+item.name+'详情';
+ const onActivate = preview?.onOpen ?? (isChat ? onCall : onDetail);
  return <article className="sp-agent-card sp-capability-v2 sp-gray-capability ds-card-interaction" data-capability-id={item.id}><button type="button" className="sp-card-hit"
   data-unavailable={unavailable || undefined} disabled={unavailable && !onUnavailable}
-  onClick={unavailable ? onUnavailable : () => isChat?onCall(item):onDetail(item)}
-  aria-label={unavailable?item.name+'，暂无接入':actionLabel + (item.exclusive ? '，专享' : '')}
+  onClick={unavailable ? onUnavailable : () => onActivate(item)}
+  aria-label={unavailable?item.name+'，暂无接入':actionLabel + (showExclusive ? '，专享' : '')}
   aria-describedby={descriptionIds}>
  <span className="sp-gray-top">
   <span className="sp-agent-card-icon" aria-hidden="true"><AgentGlyph size={24}/></span>
@@ -141,7 +144,7 @@ export function AgentCard({ item, context = "store", onDetail, onCall, unavailab
     {abilityCount > 0 && <span className="sp-agent-ability-count">{abilityCount}大能力</span>}
    </small>
   </span>
-  {item.exclusive && <ExclusiveBadge/>}
+  {showExclusive && <ExclusiveBadge/>}
  </span>
  <span className="sp-card-description" title={item.description}>{item.description}</span>
  {coreAbilities.length > 0 && <span className="sp-agent-abilities" id={abilitiesId}>
