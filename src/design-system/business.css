@@ -37,6 +37,7 @@
 .business-workspace .chat-col { width:752px; max-width:calc(100% - 48px); }
 .business-workspace .chat-scroll { scrollbar-gutter:stable both-edges; }
 .business-workspace .bubble { background:var(--ds-message); border-radius:18px; font-size:16px; line-height:28px; }
+.business-workspace .msg.is-user > .bubble { font-size:15px; }
 .business-workspace .msg.is-assistant { font-size:16px; line-height:28px; }
 .business-workspace .chat-composer-wrap { padding:6px 24px 14px; }
 .business-workspace .chat-composer-wrap .sp-compose-block { margin-inline:auto; }
@@ -79,6 +80,18 @@
 .business-workspace .view-head-main { min-width:0; flex:1; }
 @media(max-width:699px){.business-workspace .view-head{flex-wrap:wrap}.business-workspace .view-head-main{flex-basis:100%;max-width:100%}.business-workspace .view-sub{max-width:100%}}
 .ds-space-nav-actions{display:flex;align-items:center;gap:2px}.ds-space-all{border:0;background:none;color:#8a93a1;font-size:12px;font-weight:400;padding:4px 5px}.ds-space-all:hover{color:#3964fe}
+.business-workspace .sp-history-row:focus-within .sp-history-more { opacity:1; }
+.ds-history-actions { max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); }
+.ds-history-actions button:focus-visible { outline-offset:-2px; }
+.ds-history-export-arrow { margin-left:auto; color:var(--sp-secondary); }
+.ds-history-export-menu { position:absolute; left:calc(100% + 4px); }
+.ds-history-actions.is-inline-export { overflow-y:auto; }
+.ds-history-actions.is-inline-export .ds-history-export-arrow { transform:rotate(90deg); }
+.ds-history-actions.is-inline-export [aria-expanded="true"] .ds-history-export-arrow { transform:rotate(-90deg); }
+.ds-history-actions.is-inline-export .ds-history-export-menu {
+ position:static; width:100%; padding:0; border:0; background:transparent; box-shadow:none;
+}
+.ds-history-actions.is-inline-export .ds-history-export-menu > button { padding-inline-start:22px; }
 .ds-file-filters{gap:10px;flex-wrap:wrap}.ds-file-filters .sp-search-field{width:280px}.ds-file-filters select{background:#fff;border:1px solid #e2e5eb;height:36px;padding:5px 9px;font-size:12px;color:#738094;max-width:100%}.ds-file-filters input{background:transparent;border:0!important;outline:none}.file-trow .col-ops{display:flex;align-items:center;gap:10px;white-space:nowrap}.ds-space-list-actions{display:flex;gap:8px;flex-wrap:wrap}
 
 /* First-level introductions share typography and safe top breathing room. */

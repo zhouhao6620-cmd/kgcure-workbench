@@ -1,13 +1,14 @@
 import { capabilityById } from './catalog.js';
-import { evidenceQuery, evidenceTopic, evidenceWork } from './conversation-evidence-replay.js';
+import { evidenceQuery, evidenceWork } from './conversation-evidence-replay.js';
 import { capabilityDemoTitle, capabilityDemos, defaultCaseDemoId } from './capability-demos.js';
+import { configurationExamples } from './conversation-configuration-examples.js';
 
 const topic = '神经发育障碍儿童家庭健康管理';
 
 export const conversationScenes = [
   { id: 'free', title: '自由对话演示', prompt: `我想做一篇关于${topic}的论文，有哪些方向值得考虑？` },
-  { id: 'skill', title: 'Skill 过程演示', ability: '1042', prompt: `请检索「${evidenceTopic}」的代表性研究，梳理已有证据、方法学争议和可继续研究的空白。` },
-  { id: 'agent', title: 'Agent 过程演示', ability: '1046', prompt: `请围绕「${evidenceTopic}」制定系统综述方案，明确检索、筛选和证据综合方法。` },
+  { id: 'skill', title: 'Skill 过程演示', ability: '1043', prompt: configurationExamples['1043'].prompt },
+  { id: 'agent', title: 'Agent 过程演示', ability: '1142', prompt: configurationExamples['1142'].prompt },
 ];
 
 export const conversationDemosPath = '/workspace/conversation-demos';
@@ -59,8 +60,12 @@ export const followUps = {
     ['初筛文献时，应该保留哪些字段？', '建议记录题名、来源、年份、摘要、唯一标识以及初筛判断。逐项保留排除理由，方便复核和去重。'],
     ['怎样判断检索范围需要扩大还是缩小？', '先用几篇已知相关的文献做命中检查。漏掉代表性文章时补词，出现大量无关结果时先调整范围词和检索字段，再考虑限制时间。'],
   ],
+  closeReading: [
+    ['精读时先看论文的哪些部分？', '先核对研究问题和方法，再顺着主要结局查看正文、图表与附录。把作者的解释和原文报告的结果分开记录。'],
+    ['怎样核对作者的结论？', '把结论逐句对应到正文或结果表，检查研究人群、随访时长和结局定义，标记缺少原文定位的内容。'],
+  ],
   capability: [
-    ['还可以补充哪些材料？', '先查看输入配置中的「材料要求与适用范围」。补充材料时，可以标明来源、版本和希望优先处理的部分。'],
+    ['还可以补充哪些材料？', '先查看输入配置里的上传要求。补充材料时，可以标明来源、版本和希望优先处理的部分。'],
     ['怎样逐项核对交付内容？', '先对照已确认的输入和执行步骤，再在真实资料中逐项核实。可以把还需要检查的内容写成一份清单。'],
   ],
 };

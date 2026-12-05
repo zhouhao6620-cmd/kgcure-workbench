@@ -1,0 +1,12 @@
+.sp-design-app .ds-reply-actions { align-items: center; flex-wrap: wrap; gap: 4px; margin: 12px 0 0 -5px; }
+.sp-design-app .ds-reply-actions .sp-icon-button { width: 32px; height: 32px; color: #828b98; }
+.sp-design-app .ds-reply-actions .sp-icon-button > svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.ds-reply-actions .sp-deepseek-action::after { top: auto; bottom: calc(100% + 6px); background: rgb(0 0 0 / 78%); }
+.ds-reply-actions .sp-deepseek-action:first-child::after { left: 0; transform: none; }
+.ds-reply-actions .sp-deepseek-action[aria-expanded="true"]::after { display: none; }
+.sp-design-app .ds-reply-export-menu {
+  inset: auto;
+  margin: 0;
+  max-width: calc(100vw - 16px);
+}
+.sp-design-app .ds-reply-export-menu > button { font-size: 14px; line-height: 22px; }

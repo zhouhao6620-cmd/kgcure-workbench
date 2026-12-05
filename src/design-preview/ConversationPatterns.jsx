@@ -2,12 +2,12 @@ import { sitePath } from "../site-path.js";
 import { ConversationPrompt, FollowUpQuestions } from '../design-system/ConversationPrompt.jsx';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Archive, Download, FolderInput, ImagePlus, ChevronRight, PenLine, ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, FileText, Folder, Layers, LibraryBig, Loader2, LoaderCircle, Pause, Play, Square, Pencil, Search, Sparkles, Upload, UserRound, Workflow, X } from 'lucide-react';
-import { SkillGlyph, StatusTag, AgentBadge, Button, CaseCategory, SpaceDirectoryOptions } from './components.jsx';
+import { AgentGlyph, SkillGlyph, StatusTag, AgentBadge, Button, CaseCategory, SpaceDirectoryOptions, cx } from './components.jsx';
 
-export function FilePanelToggle({ open, onToggle, controls, label = '文件面板' }) {
-  return <button type="button" className="sp-file-toggle" aria-label={`${open ? '关闭' : '打开'}${label}`}
+export function FilePanelToggle({ open, onToggle, controls, label = '文件面板', text = '文件', className }) {
+  return <button type="button" className={cx('sp-file-toggle', className)} aria-label={`${open ? '关闭' : '打开'}${label}`}
     aria-expanded={open} aria-controls={open ? controls : undefined} onClick={onToggle}>
-    <LibraryBig size={18} strokeWidth={1.7} aria-hidden="true"/><span>文件</span>
+    <LibraryBig size={18} strokeWidth={1.7} aria-hidden="true"/><span>{text}</span>
   </button>;
 }
 
@@ -17,6 +17,15 @@ export function ThinkingSummary({children,expanded,onToggle,label="已思考",du
 }
 export function conversationCapabilityName(item) {
  return item.name.replace(/\s+(?:Skill|Agent)$/i, '');
+}
+
+export function ConversationCapabilityLabel({ item, name = item?.name }) {
+ if (!item) return null;
+ const isAgent = item.kind === 'agent';
+ const Glyph = isAgent ? AgentGlyph : SkillGlyph;
+ return <span className="sp-message-capability" data-kind={item.kind}>
+  <Glyph size={14} viewBox={isAgent ? '0 2.5 24 17' : '1.5 2.5 21 19'} aria-hidden="true"/><span>{name}</span>
+ </span>;
 }
 export function AgentIdentity({ item, description }) {
  return <div className="sp-agent-identity">
@@ -198,7 +207,7 @@ export function RecordContributor({ name, avatar, description = name }) {
   </span>;
 }
 
-export function DeliveryCard({ file, delivery, onDownload }) {
+export function DeliveryCard({ file, delivery, onDownload, onOpen }) {
  const word = file.type === 'DOCX', markdown = !file.type || file.type === 'MD';
  const menuId = useId();
  const menu = useRef(null);
@@ -232,11 +241,12 @@ export function DeliveryCard({ file, delivery, onDownload }) {
   });
  }
 
+ const Main = onOpen ? 'button' : 'div';
  return <article className="sp-source-delivery-card">
-  <div className="sp-delivery-main">
+  <Main className="sp-delivery-main" {...(onOpen && { type:'button', onClick:onOpen, 'aria-label':'打开文件 ' + file.name })}>
    <DeliveryFileIcon type={file.type} name={file.name}/>
    <span className="sp-delivery-info"><strong title={file.name}>{file.name}</strong><small>{file.description || (word ? '研究任务实施方案' : markdown ? '研究过程与任务说明' : '会话交付文件')} · {word ? 'Word' : markdown ? 'Markdown' : file.type}</small></span>
-  </div>
+  </Main>
   <div className="sp-delivery-actions">
    <button type="button" ref={trigger} aria-label={'保存 ' + file.name} title="保存到空间" popoverTarget={menuId} onClick={positionMenu}><FolderInput size={18} aria-hidden="true"/></button>
    <button type="button" aria-label={'下载 ' + file.name} title="下载" onClick={onDownload}><Download size={18} aria-hidden="true"/></button>

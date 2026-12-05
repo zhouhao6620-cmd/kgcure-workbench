@@ -49,7 +49,7 @@ function StepList({ items }) {
   );
 }
 
-export function ChatFrame({ title, header, children, side, sideOpen, onToggleSide, model, onModelChange, placeholder, onToast, composer, scrollRef, onScroll, onShare, onExit }) {
+export function ChatFrame({ title, header, children, side, sideOpen, onToggleSide, filePanel, model, onModelChange, placeholder, onToast, composer, scrollRef, onScroll, onShare, onExit }) {
   const isReplay = Boolean(composer);
   const [localMessages,setLocalMessages]=useState(()=>{
     if (isReplay) return [];
@@ -74,15 +74,15 @@ export function ChatFrame({ title, header, children, side, sideOpen, onToggleSid
         </div>
         {composer ?? <ChatComposer placeholder={placeholder} model={model} onModelChange={onModelChange} onToast={onToast} onSend={text=>setLocalMessages(v=>[...v,text])} />}
       </div>
-      {sideOpen ? (
-        <aside className="chat-side">
+      {filePanel ?? (sideOpen ? (
+        <aside className="chat-side" id={side?.id}>
           <div className="chat-side-head">
             <h2>{side?.title || "文件"}</h2>
             <button type="button" className="icon-button" aria-label="关闭" onClick={onToggleSide}><X size={16} /></button>
           </div>
           {side?.content}
         </aside>
-      ) : null}
+      ) : null)}
     </div>
   );
 }

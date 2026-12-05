@@ -1,0 +1,150 @@
+.ds-conversation-file-content {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  padding: clamp(12px, 4%, 28px);
+  overflow: auto;
+  background: #f3f4f6;
+  color: var(--ds-ink, #17191e);
+}
+
+.ds-conversation-file-paper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(16px, 5%, 44px);
+  border: 1px solid #e4e7ec;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.ds-conversation-file-paper > * {
+  margin: 0 0 12px;
+}
+
+.ds-conversation-file-paper > :last-child {
+  margin-bottom: 0;
+}
+
+.ds-conversation-file-paper :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ds-conversation-file-paper > h1 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.ds-conversation-file-paper > h2 {
+  font-size: 16px;
+}
+
+.ds-conversation-file-paper > :is(h3, h4, h5, h6) {
+  font-size: 14px;
+}
+
+.ds-conversation-file-paper > :not(:first-child):is(h2, h3, h4, h5, h6) {
+  margin-top: 20px;
+}
+
+.ds-conversation-file-paper[data-format="markdown"] {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.ds-conversation-file-paper[data-format="markdown"] > * { margin-bottom: 14px; }
+.ds-conversation-file-paper[data-format="markdown"] > :last-child { margin-bottom: 0; }
+.ds-conversation-file-paper[data-format="markdown"] > h1 { font-size: 28px; font-weight: 700; }
+.ds-conversation-file-paper[data-format="markdown"] > h2 { font-size: 22px; }
+.ds-conversation-file-paper[data-format="markdown"] > h3 { font-size: 18px; }
+.ds-conversation-file-paper[data-format="markdown"] > :is(h4, h5, h6) { font-size: 16px; }
+.ds-conversation-file-paper[data-format="markdown"] > :not(:first-child):is(h2, h3, h4, h5, h6) { margin-top: 24px; }
+.ds-conversation-file-paper[data-format="markdown"] table { font-size: 14px; }
+
+.ds-conversation-file-paper :is(p, blockquote, li, td, th) {
+  white-space: pre-wrap;
+}
+
+.ds-conversation-file-paper :is(ol, ul) {
+  padding-inline-start: 1.5em;
+  list-style-position: outside;
+}
+
+.ds-conversation-file-paper ol {
+  list-style-type: decimal;
+}
+
+.ds-conversation-file-paper ul {
+  list-style-type: disc;
+}
+
+.ds-conversation-file-paper li + li {
+  margin-top: 4px;
+}
+
+.ds-conversation-file-paper blockquote {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid #dce0e7;
+  color: var(--ds-secondary, #626873);
+}
+
+.ds-conversation-file-paper a {
+  color: var(--ds-primary, #3964fe);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ds-conversation-file-paper code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+.ds-conversation-file-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ds-conversation-file-paper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ds-conversation-file-paper table.ds-conversation-file-csv {
+  width: max-content;
+  min-width: 100%;
+}
+
+.ds-conversation-file-paper :is(th, td) {
+  padding: 8px 10px;
+  border: 1px solid #e4e7ec;
+  text-align: start;
+  vertical-align: top;
+}
+
+.ds-conversation-file-paper th {
+  background: #f5f6f8;
+  font-weight: 600;
+}
+
+.ds-conversation-file-csv :is(th, td) > span {
+  display: block;
+  max-width: 28ch;
+}
+
+.ds-conversation-file-content:focus-visible,
+.ds-conversation-file-table-scroll:focus-visible {
+  outline: 2px solid var(--ds-primary, #3964fe);
+  outline-offset: -2px;
+}
+
+.ds-conversation-file-empty {
+  color: var(--ds-secondary, #626873);
+}

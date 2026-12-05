@@ -1,0 +1,249 @@
+.ds-real-config { container-type: inline-size; }
+
+.ds-real-config .ds-config-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.ds-real-config .ds-config-heading > p { margin: 0; }
+
+.ds-config-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
+  margin-bottom: 28px;
+  min-width: 0;
+}
+
+.ds-config-fields > :not(.ds-field-select) { grid-column: 1 / -1; }
+
+.sp-design-app .ds-real-config .ds-config-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.sp-design-app .ds-real-config .ds-config-field > textarea {
+  height: 112px;
+  min-height: 112px;
+  resize: vertical;
+}
+
+.ds-config-label {
+  color: var(--ds-ink, #17191e);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.ds-real-config label.ds-config-label {
+  display: block;
+  margin: 0;
+  color: var(--ds-ink, #17191e);
+  font-size: 14px;
+}
+
+.ds-config-caption-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.ds-config-caption-row > .ds-config-hint { max-width: 100%; }
+
+.ds-config-optional, .ds-config-hint {
+  color: var(--ds-secondary, #737d8b);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.ds-real-config .ds-config-required {
+  margin-inline-start: 6px;
+  color: var(--ds-notification, #bf3542);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sp-design-app .ds-real-config .ds-config-materials .sp-config-upload {
+  margin: 2px 0 0;
+  min-width: 0;
+}
+
+.ds-config-upload-anchor { position: relative; min-width: 0; }
+.ds-config-upload-anchor > button:enabled { cursor: pointer; }
+.sp-design-app .ds-real-config .ds-config-upload-anchor .sp-config-upload > svg:last-child { width: 14px; height: 14px; }
+.ds-config-upload-anchor .ds-config-source-menu {
+  left: 50%;
+  width: min(170px, 100%);
+  translate: -50% 0;
+}
+.ds-config-upload-anchor .ds-config-source-menu.is-below { top: calc(100% + 6px); bottom: auto; }
+.ds-config-upload-anchor .ds-config-source-menu.is-above { top: auto; bottom: calc(100% + 6px); }
+
+.ds-config-materials .ds-materials { margin: 0; }
+.ds-config-attachment-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.ds-config-attachment-list[data-multiple="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-config-attachment-list .sp-attachment { width: 100%; min-width: 0; }
+.ds-config-attachment-list .sp-attachment > span { flex: 1; min-width: 0; }
+
+.ds-config-choices {
+  border: 0;
+  padding: 0;
+}
+
+.ds-config-choices > legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.ds-config-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-design-app .ds-real-config label.ds-config-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+
+.sp-design-app .ds-real-config .ds-config-option > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sp-design-app .ds-real-config .ds-config-option > input:disabled { cursor: default; }
+
+.ds-config-option-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 136px;
+  min-height: 42px;
+  height: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--ds-line, #e2e5eb);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ds-ink, #17191e);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.ds-config-option-mark, .ds-config-option-icon { flex: none; display: grid; place-items: center; }
+.ds-config-option-icon { width: 17px; height: 20px; color: #627285; }
+.ds-config-option-mark { width: 16px; height: 16px; margin-inline-start: auto; border: 1px solid #b6bfcc; border-radius: 4px; }
+.ds-config-option-mark svg { visibility: hidden; }
+
+.ds-config-option:hover > input:enabled:not(:checked) + .ds-config-option-body { border-color: #9aa4b2; }
+.ds-config-option > input:focus-visible + .ds-config-option-body { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+.ds-config-option > input:checked + .ds-config-option-body {
+  border-color: #434951;
+  background: #f6f7f8;
+}
+
+.ds-config-option > input:checked + .ds-config-option-body .ds-config-option-icon { color: var(--ds-ink, #17191e); }
+.ds-config-option > input:checked + .ds-config-option-body .ds-config-option-mark {
+  border-color: var(--ds-ink, #17191e);
+  background: var(--ds-ink, #17191e);
+  color: #fff;
+}
+.ds-config-option > input:checked + .ds-config-option-body .ds-config-option-mark svg { visibility: visible; }
+
+.ds-config-option > input:disabled + .ds-config-option-body { background: #fafbfc; color: #586474; }
+.ds-config-option > input:disabled:checked + .ds-config-option-body { border-color: #cdd5df; background: #f3f5f7; }
+.ds-config-option > input:disabled + .ds-config-option-body .ds-config-option-icon { color: #697383; }
+.ds-config-option > input:disabled:checked + .ds-config-option-body .ds-config-option-mark { border-color: #697383; background: #697383; }
+
+@container (max-width: 480px) {
+  .ds-config-fields { grid-template-columns: minmax(0, 1fr); }
+  .ds-config-options { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ds-config-option-body { min-width: 0; }
+}
+
+.sp-design-app .ds-real-config .sp-parameter-foot {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px 18px;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ds-real-config .sp-parameter-foot > .sp-button {
+  align-self: center;
+  margin-inline-start: 0;
+  max-width: 100%;
+}
+
+.ds-real-config .ds-config-error {
+  margin: 0;
+  color: var(--sp-danger, #bf3542);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ds-real-config .ds-config-input-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  min-width: 0;
+  color: var(--ds-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ds-config-input-status > svg { flex: none; margin-top: 3px; }
+.sp-design-app .ds-real-config .ds-config-input-status > span { color: inherit; font-size: inherit; }
+.sp-design-app .ds-real-config .ds-config-input-status[data-missing="true"] { color: var(--ds-notification, #bf3542); }
+
+.sp-design-app .ds-real-config .ds-config-field.sp-field > textarea[aria-invalid="true"],
+.sp-design-app .ds-real-config .ds-config-materials[data-invalid="true"] .sp-config-upload,
+.sp-design-app .ds-real-config .ds-config-choices[aria-invalid="true"] .ds-config-option-body {
+  border-color: var(--ds-notification, #bf3542);
+}
+
+.sp-design-app .ds-real-config:not([data-state="open"]) .sp-config-upload {
+  background: #fafbfc;
+  border-color: #dfe4ea;
+  color: #697383;
+  cursor: default;
+}
+
+.ds-real-config:not([data-state="open"]) .sp-config-upload { cursor: default; }
+
+.sp-design-app .ds-real-config :is(.ds-config-field > textarea, .ds-field-select-trigger):disabled {
+  background: #fafbfc;
+  color: #626873;
+  cursor: default;
+}
+
+.sp-design-app .ds-real-config:not([data-state="open"]) .ds-config-submit:disabled {
+  border-color: #dfe4ea;
+  background: #e1e5ea;
+  color: #586474;
+  box-shadow: none;
+  opacity: 1;
+}

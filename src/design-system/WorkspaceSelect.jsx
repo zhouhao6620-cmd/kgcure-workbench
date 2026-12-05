@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
-export function WorkspaceSelect({ label, value, options, onChange, disabled, showLabel, placeholder, clearable, icon: Icon }) {
+export function WorkspaceSelect({ label, labelContent, value, options, onChange, disabled, showLabel, placeholder, clearable, icon: Icon }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
   const menu = useRef(null);
@@ -34,7 +34,7 @@ export function WorkspaceSelect({ label, value, options, onChange, disabled, sho
     buttons[(buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length]?.focus();
   }
   return <div className="ds-field-select" onKeyDown={onKeyDown} onBlur={event=>{if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);}}>
-    {showLabel && <span className="ds-field-select-label">{label}</span>}
+    {showLabel && <span className="ds-field-select-label">{labelContent ?? label}</span>}
     <button type="button" className="ds-field-select-trigger" ref={trigger} disabled={disabled}
       aria-label={label} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined}
       data-placeholder={!value && Boolean(placeholder) ? '' : undefined}

@@ -431,8 +431,6 @@
 .sp-v5-skill-meta { display:flex !important; align-items:center; gap:4px; }
 .sp-agent-identity strong { font-size:18px; line-height:28px; }
 .sp-design-app .sp-button { font-size:14px; line-height:22px; }
-.sp-message-capability { color:var(--sp-blue); }
-.sp-message-capability svg { color:var(--sp-blue); }
 .sp-design-app .sp-filter { font-size:14px !important; }
 .sp-design-app .sp-config-v5 header > .sp-tag { font-size:14px; height:28px; }
 /* Configuration hierarchy: explicit exception for compact status labels. */
@@ -498,7 +496,6 @@
  .sp-compact-track > ol:has(>li:nth-child(4):last-child) li:nth-child(2n)::after { display:none; }
  .sp-source-delivery-card { padding:12px; gap:8px; }
 }
-.sp-message-capability { font-size:14px; line-height:22px; }
 .sp-agent-identity > :is(img,.sp-conversation-skill-icon), .sp-config-robot { width:48px; height:52px; object-fit:contain; }
 .sp-task-summary { border-bottom:0; }
 .sp-source-delivery-card { height:var(--ds-delivery-card-height); min-height:var(--ds-delivery-card-height); padding:12px; overflow:hidden; }

@@ -34,15 +34,7 @@
 .capability-demo-actions .sp-button[data-kind="agent"]:hover { background: #282c33; border-color: #282c33; }
 .capability-demo-actions svg { flex: none; }
 
-.capability-demo-file-preview { flex: 1; min-height: 0; }
-.capability-demo-file-preview > .sp-source-delivery-card { flex: none; }
-.capability-demo-file-preview > .sp-file-preview { margin: 0; }
-.chat-side:has(> .capability-demo-file-preview) .chat-side-head { flex: none; }
 .chat-head-left .ds-secondary-back > span { display: inline; white-space: nowrap; }
-
-@media (max-width: 1023px) {
-  .chat-side:has(> .capability-demo-file-preview) { left: auto; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .capability-demo-replay .sp-spin { animation: none; }
@@ -52,18 +44,6 @@
   .capability-demo-actions .sp-button { padding-inline: 7px; }
 }
 
-.capability-demo-identity {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--sp-blue);
-  font-size: 14px;
-  line-height: 22px;
-  margin-bottom: 5px;
-}
-
-.capability-demo-identity svg { flex: none; }
-.capability-demo-identity[data-kind="agent"] { color: var(--ds-ink); }
 .capability-demo-transcript .msg.is-user .bubble { max-width: var(--ds-chat-user-bubble-max); overflow-wrap: anywhere; }
 
 .capability-demo-configuration {
@@ -77,6 +57,8 @@
 }
 
 .capability-demo-configuration header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.capability-demo-materials-heading { display: grid; gap: 4px; }
+.capability-demo-materials-heading > span { color: var(--ds-secondary); font-size: 12px; }
 .capability-demo-configuration dl { display: grid; gap: 8px; margin: 12px 0 0; }
 .capability-demo-configuration dl > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
 .capability-demo-configuration dt { font-weight: 600; }
@@ -95,8 +77,9 @@
 
 .capability-demo-steps summary { display: flex; align-items: center; gap: 8px; min-height: 30px; list-style: none; cursor: pointer; }
 .capability-demo-steps summary::-webkit-details-marker { display: none; }
+.capability-demo-step-label { color: var(--ds-ink); font-weight: 400; }
 .capability-demo-steps small { margin-inline-start: auto; color: var(--ds-secondary); white-space: nowrap; }
-.capability-demo-steps summary[aria-current="step"] small { color: var(--ds-primary); }
+.capability-demo-steps summary[aria-current="step"] :is(.capability-demo-step-label, small) { color: var(--ds-primary); }
 .capability-demo-steps summary > svg:last-child { flex: none; }
 .capability-demo-steps details:not([open]) summary > svg:last-child { transform: rotate(-90deg); }
 .capability-demo-steps details p { margin: 0 0 0 22px; color: #596579; }
