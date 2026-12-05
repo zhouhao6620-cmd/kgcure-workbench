@@ -866,7 +866,7 @@ export function App() {
   function renderStandard() {
     if (path === CAPABILITY_SEARCH_PATH) return <CapabilitySearch onNavigate={navigate} onToast={showToast}/>;
     if (isHome) return <BusinessHome key={router.search} onStart={data => data.ability ? runCapability(data.ability, data) : startTask(data)}
-      onChooseAbility={runCapability} onNavigate={navigate} onToast={showToast} onRequireCapability={requireCapabilityAccess}
+      onNavigate={navigate} onToast={showToast} onRequireCapability={requireCapabilityAccess}
       onDemo={openTaskCaseDemo}/>;
     if (path === "/workspace/skills" || path === "/workspace/agents") return <CapabilityStore onRecommend={task=>startTask({text:'我希望'+task.name+'，请先帮我推荐合适的科研能力。',origin:{category:task.category}})} key={path} kind={path.endsWith('skills')?'skill':'agent'} onNavigate={navigate} onToast={showToast}/>;
     if (path === '/workspace/contribute') {

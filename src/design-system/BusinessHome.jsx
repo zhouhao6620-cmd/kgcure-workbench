@@ -66,7 +66,7 @@ function HomeShortcuts({ onNavigate }) {
   </div>;
 }
 
-export function BusinessHome({ onNavigate, onToast, onStart, onRequireCapability, onDemo, onChooseAbility }) {
+export function BusinessHome({ onNavigate, onToast, onStart, onRequireCapability, onDemo }) {
   const [landingPayload] = useState(() => {
     try { return JSON.parse(sessionStorage.getItem('kgcure-landing-payload') || 'null'); } catch { return null; }
   });
@@ -82,8 +82,7 @@ export function BusinessHome({ onNavigate, onToast, onStart, onRequireCapability
   return <HomeSurface title={<>从一个问题，到真正的<span className="sp-title-accent">科研成果</span></>} description={HOME_COPY.home.description}
     composer={<BoundComposer key={selectedAbility?.id || 'home'} initialModel={landingPayload?.model || 'pro'} initialAttachments={landingPayload?.attachments || []}
       initialAbility={selectedAbility} initialSpace={router.get('space') || null} initialFolder={router.get('folder') || null}
-      value={value} onChange={setValue} onSubmit={onStart} onToast={onToast} onNavigate={onNavigate} onRequireCapability={onRequireCapability}
-      onChooseAbility={onChooseAbility}/>}
+      value={value} onChange={setValue} onSubmit={onStart} onToast={onToast} onNavigate={onNavigate} onRequireCapability={onRequireCapability}/>}
     shortcuts={<HomeShortcuts onNavigate={onNavigate}/>}
     footer={<TaskCaseGallery onOpenCase={onDemo}/>}/>;
 }

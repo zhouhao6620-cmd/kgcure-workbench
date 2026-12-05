@@ -162,8 +162,10 @@
 .sp-tool-select:hover { background: #f3f4f6; }
 .sp-tool-select, .sp-attach-select, .sp-model-select, .sp-capability-view-all { font-weight: 400; }
 .sp-tool-select.is-selected { color: var(--ds-primary); background: transparent; }
-.sp-tool-select.is-selected > svg { color: var(--ds-primary); }
+.sp-tool-select.is-selected > svg { flex-shrink: 0; }
 .sp-tool-select.is-selected:hover { background: transparent; }
+.sp-tool-select .sp-capability-remove { width: 24px; height: 24px; border-radius: 5px; color: inherit; }
+.sp-tool-select .sp-capability-remove:hover { background: transparent; color: var(--sp-danger); }
 .sp-tool-select.is-muted { color: #a8b0bd; cursor: not-allowed; }
 .sp-tool-select.is-muted > svg:first-child,
 .sp-tool-select.is-muted > svg:last-child { color: #b6bdc8; }
@@ -708,7 +710,6 @@
 .sp-capability-picker .sp-capability-option > span:nth-child(2) { min-width: 0; width: 100%; text-align: left; }
 .sp-capability-picker .sp-capability-option strong { display: block; flex:1; min-width:0; font-size: 14px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .sp-capability-picker .sp-capability-option small { display: block; width: 100%; max-width: calc(100% - 24px); font-size: 12px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-capability-picker .sp-capability-option .sp-picker-selected { flex:none; color:var(--ds-primary); }
 .sp-sidebar .sp-nav-link, .sp-sidebar .sp-history-link { font-weight: 400; }
 .sp-sidebar .sp-nav-link.is-active, .sp-sidebar .sp-history-row.is-active .sp-history-link { font-weight: 500; }
 .sp-nav-heading { min-height: 30px; font-size: 14px !important; line-height: 20px; font-weight: 400; }
