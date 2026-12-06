@@ -277,7 +277,6 @@ function Recommendations({ onOpenDemo }) {
       <RecommendationHeading kind={scene.id}>
         {isSkill ? '推荐科研Skill，更好完成任务' : '科研目标&背景材料准备充分的，推荐使用科研Agent'}
       </RecommendationHeading>
-      <p className="demo-recommendation-note">点击卡片可查看「{preview.name}」演示。</p>
       <div className={isSkill ? 'sp-recommendation-grid sp-three-skills' : 'sp-two-agents'}>
         {cards.map(item => <Card key={item.id} item={item} context="chat" preview={preview}/>)}
       </div>
@@ -557,7 +556,7 @@ function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onOpen
             attachments={attachments} onAttach={selected => setAttachments(current => addComposerAttachments(current, selected))}
             onRemove={id => setAttachments(current => current.filter(file => file.id !== id))}
             onSend={send} sendDisabled={busy} placeholder={busy ? '任务进行中，你可以先编辑后续问题…' : '继续提问，或补充您的要求'}/>
-          <p className="sp-preview-disclaimer">演示对话 · 使用示例数据</p>
+          <p className="sp-preview-disclaimer">内容由AI生成，仅供参考。</p>
         </div>
       </div>
       {fileOpen && <ConversationFilesPanel id={panelId} files={files} delivery={delivery} onClose={() => setFileOpen(false)}/>}

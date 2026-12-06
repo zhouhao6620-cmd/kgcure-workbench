@@ -118,12 +118,6 @@
   stroke-width: 1.85;
 }
 .demo-chat .sp-recommendation-group .sp-recommendation-grid { margin-bottom: 0; }
-.demo-chat .sp-recommendation-group > .demo-recommendation-note {
-  margin: 0 0 12px;
-  color: var(--ds-secondary);
-  font-size: 12px;
-  line-height: 20px;
-}
 .demo-chat .sp-source-deliveries { margin-block: 16px 0; }
 
 .demo-execution-head { display: flex; align-items: center; gap: 8px; min-height: 30px; flex-wrap: wrap; }
