@@ -225,6 +225,13 @@
   border-color: var(--ds-notification, #bf3542);
 }
 
+.sp-design-app .ds-real-config[data-state="open"] .ds-config-upload-anchor > .sp-config-upload:enabled:is(:hover, :focus, [aria-expanded="true"]),
+.sp-design-app .ds-real-config[data-state="open"] .ds-config-field.sp-field > textarea:enabled:is(:hover, :focus) {
+  border-color: var(--ds-primary, #3964fe);
+  outline: none;
+  box-shadow: none;
+}
+
 .sp-design-app .ds-real-config:not([data-state="open"]) .sp-config-upload {
   background: #fafbfc;
   border-color: #dfe4ea;
