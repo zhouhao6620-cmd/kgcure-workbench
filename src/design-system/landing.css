@@ -57,7 +57,7 @@
 .portal-title-lead{display:block;color:var(--portal-ink);font-size:clamp(33px,3.3vw,45px);line-height:1.28;font-weight:580;letter-spacing:-.045em}
 .portal-message p{margin-top:17px;color:#575652;font-size:16px;line-height:1.9}
 .portal-actions{display:grid;grid-template-columns:1.07fr 1fr;gap:12px;max-width:404px;margin-top:25px}
-.portal-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 6px;border:1px solid;border-radius:999px;font-size:16px;font-weight:500;white-space:nowrap}
+.portal-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 6px;border:1px solid;border-radius:var(--ds-radius-control,6px);font-size:16px;font-weight:500;white-space:nowrap}
 .portal-actions button svg{flex:none}
 .portal-actions .org-login{background:white;border-color:var(--portal-blue);color:var(--portal-blue)}
 .portal-actions .person-login{color:white;background:#181b22;border-color:#181b22}

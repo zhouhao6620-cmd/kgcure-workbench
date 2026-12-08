@@ -291,7 +291,8 @@
   cursor: pointer;
 }
 .demo-todo > summary::-webkit-details-marker { display: none; }
-.demo-todo > summary > small { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.demo-todo > summary > small { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.demo-todo > summary > small > .sp-task-step-marker { color: inherit; }
 .demo-todo:not([open]) > summary { min-height: 36px; }
 .demo-todo:not([open]) > summary > svg:last-child { transform: rotate(180deg); }
 .demo-todo > ul {

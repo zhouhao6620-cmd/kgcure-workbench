@@ -110,12 +110,15 @@ function DemoTaskSteps({ steps, stage }) {
   </ol>;
 }
 
-function TodoPanel({ steps, stage }) {
+function TodoPanel({ steps, stage, done }) {
   return <details className="demo-todo" aria-label="输入框上方的待办事项">
     <summary>
       <ListTodo size={16} strokeWidth={1.7} aria-hidden="true"/>
       <span>待办事项</span>
-      <small>已完成 {stage}/{steps.length}</small>
+      <small>
+        {!done && <TaskStepMarker status="loading"/>}
+        已完成 {stage}/{steps.length}
+      </small>
       <ChevronDown size={16} strokeWidth={1.7} aria-hidden="true"/>
     </summary>
     <ul tabIndex={0}>{steps.map(({ label }, index) => {
