@@ -1,7 +1,8 @@
 import { sitePath } from "../site-path.js";
+import { ResearchActivity, ResearchStageProgress, ResearchTaskSteps, capabilityThinkingDuration, visibleActivityEntries } from '../design-system/ResearchActivity.jsx';
 import { ConversationPrompt, FollowUpQuestions } from '../design-system/ConversationPrompt.jsx';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Archive, Download, FolderInput, ImagePlus, ChevronRight, PenLine, ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, FileText, Folder, Layers, LibraryBig, Loader2, LoaderCircle, Pause, Play, Square, Pencil, Search, Sparkles, Upload, UserRound, Workflow, X } from 'lucide-react';
+import { Archive, Download, FolderInput, ImagePlus, ChevronRight, PenLine, ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, FileText, Folder, Layers, LibraryBig, LoaderCircle, Pause, Play, Square, Pencil, Search, Sparkles, Upload, UserRound, Workflow, X } from 'lucide-react';
 import { AgentGlyph, SkillGlyph, StatusTag, AgentBadge, Button, CaseCategory, SpaceDirectoryOptions, cx } from './components.jsx';
 
 export function FilePanelToggle({ open, onToggle, controls, label = '文件面板', text = '文件', className }) {
@@ -65,13 +66,6 @@ export function TaskTrack({ steps, stage, waiting }) {
  return <ol style={{'--track-count':steps.length}}>{steps.map((step,i)=><li key={step} className={i<stage?'is-done':i===stage&&!waiting?'is-current':''} aria-current={i===stage&&!waiting?'step':undefined}><span><img src={sitePath('/design-preview/reference-icons/med-task-'+(steps.length===6?i:steps.length===4?[0,1,3,5][i]:i%6)+'.svg')} alt=""/></span><strong>{step}</strong></li>)}</ol>;
 }
 
-export function TaskChain({ icon: Icon, children, actions }) {
- return <section className="sp-thought-chain" aria-label="任务链">
-  <h4>{Icon&&<Icon size={16} strokeWidth={1.7} aria-hidden="true"/>}任务链{actions}</h4>
-  {children}
- </section>;
-}
-
 export const taskStepLabels = { pending: '待执行', loading: '进行中', success: '已完成' };
 
 export function TaskStepMarker({ status, paused }) {
@@ -93,16 +87,6 @@ export function TaskChainNode({ label, status, nodeStatus, paused, expanded, onT
  </div>;
 }
 
-export function TaskActivitySummary({ label, elapsed, running, expanded, onToggle, children, ariaLabel='思考摘要' }) {
- return <section className="sp-think" aria-label={ariaLabel}>
-  <button type="button" aria-expanded={expanded} onClick={onToggle}>
-   {running?<Loader2 className="sp-spin" size={16} aria-hidden="true"/>:<Sparkles size={16} strokeWidth={1.7} aria-hidden="true"/>}
-   <strong>{label}</strong><span className="sp-think-time">{elapsed}</span><ChevronDown size={14} aria-hidden="true"/>
-  </button>
-  {expanded&&<div><p>{children}</p></div>}
- </section>;
-}
-
 export function TaskStepDetails({ summary, tool, result }) {
  return <>
   <p>{summary}</p>
@@ -115,24 +99,60 @@ export function TaskJourney({ steps, waiting = false, completed = false, autoRun
  const [stage,setStage]=useState(completed ? steps.length : runtime?.stage || 0);
  const [elapsed,setElapsed]=useState(runtime?.elapsed || 0);
  const [paused,setPaused]=useState(runtime?.paused || false); const [aborted,setAborted]=useState(runtime?.aborted || false);
- const [thinkOpen,setThinkOpen]=useState(!waiting && !completed);
- const [expanded,setExpanded]=useState(completed || waiting ? [] : [0]);
+ const [expanded,setExpanded]=useState([]);
  const complete=stage===steps.length;
+ const preparing = autoRun && !complete && stage === 0 && elapsed * 1000 < capabilityThinkingDuration;
  const runtimeCallback=useRef(onRuntimeChange);runtimeCallback.current=onRuntimeChange;
  useEffect(()=>{runtimeCallback.current?.({stage,elapsed,paused,aborted});},[stage,elapsed,paused,aborted]);
  useEffect(()=>{if(waiting||paused||aborted||complete||!autoRun)return;let previous=performance.now();const id=setInterval(()=>{const now=performance.now();const delta=(now-previous)/1000;previous=now;setElapsed(value=>value+delta);},250);return()=>clearInterval(id);},[waiting,paused,aborted,complete,autoRun]);
  const completeSent=useRef(false); const callback=useRef(onComplete);callback.current=onComplete;
- useEffect(()=>{if(waiting || paused || aborted || !autoRun)return;if(stage>=steps.length){if(!completeSent.current){completeSent.current=true;callback.current?.();}return;}const timer=setTimeout(()=>{setStage(n=>n+1);setExpanded(stage+1<steps.length?[stage+1]:[]);if(stage+1===steps.length)setThinkOpen(false);},1800);return()=>clearTimeout(timer);},[stage,waiting,paused,aborted,autoRun,steps.length]);
+ useEffect(()=>{if(waiting || paused || aborted || !autoRun || preparing)return;if(stage>=steps.length){if(!completeSent.current){completeSent.current=true;callback.current?.();}return;}const timer=setTimeout(()=>{setStage(n=>n+1);},1800);return()=>clearTimeout(timer);},[stage,waiting,paused,aborted,autoRun,preparing,steps.length]);
  const summaries=steps.length===6?['核对研究场景、人群与主要结局，整理任务输入。','准备检索范围与筛选条件，建立文献清单结构。','围绕已确认的问题，整理可进一步研究的选题方向。','检查研究条件、数据可获得性与实施要求。','组织研究方法、资料提取和分析计划。','汇总已确认配置，生成任务说明与交付文件。']:['核对研究问题、研究范围与主要结局，整理任务输入。','组织检索与筛选条件，建立待核对的文献清单结构。','规划数据提取字段和分析要求，保留来源核验入口。','汇总已确认配置，生成本地任务说明与交付文件。'];
  const chainTitles=steps.length===6?['确认研究场景','准备文献调研','整理选题方向','核对可行性条件','规划研究方案','组织报告交付']:['整理研究输入','准备证据检索方案','规划数据提取与分析','组织任务交付'];
  const tools=steps.length===6?['研究问题整理','文献智能检索','科研选题整理','研究条件核对','研究方案规划','学术写作整理']:['研究问题整理','文献智能检索','通用统计分析','学术论文润色'];
- const status = waiting ? '等待输入配置' : aborted ? '任务演示已停止' : paused ? '任务演示已暂停' : complete ? '任务摘要已完成' : '正在整理任务：'+steps[stage];
- const toggle=i=>setExpanded(keys=>keys.includes(i)?keys.filter(k=>k!==i):[...keys,i]);
- return <section className="sp-journey sp-source-journey sp-compact-track" aria-label="任务轨道"><TaskTrack steps={steps} stage={stage} waiting={waiting}/>
- {!waiting && <><div className="sp-task-runtime"><span>本地任务演示</span>{!waiting&&!complete&&<div>{autoRun ? <>{!aborted&&<><button type="button" onClick={()=>{setPaused(!paused);setAborted(false);}}>{paused?<Play size={12}/>:<Pause size={12}/>} {paused?'继续':'暂停'}</button><button type="button" onClick={()=>{setAborted(true);setThinkOpen(false);}}><Square size={12}/>停止</button></>}{aborted&&<button type="button" onClick={()=>{setAborted(false);setPaused(false);setThinkOpen(true);}}>重试</button>}</> : <button type="button" onClick={()=>{setStage(n=>n+1);setExpanded(stage+1<steps.length?[stage+1]:[]);}}>演示下一阶段</button>}</div>}{complete&&<button type="button" onClick={()=>setExpanded(steps.map((_,i)=>i))}>回看任务链</button>}</div>
- <TaskActivitySummary label={status} elapsed={`${Math.floor(elapsed)} 秒`} running={autoRun&&!complete&&!paused&&!aborted} expanded={thinkOpen} onToggle={()=>setThinkOpen(!thinkOpen)}>{waiting?'请先确认下方输入配置，再组织后续任务。':complete?'已将研究配置整理为任务说明。下方文件为本地生成的演示产物。':(steps.length===4||steps.length===6)?summaries[Math.min(stage,summaries.length-1)]:'核对当前输入，整理可复核的任务说明。'}</TaskActivitySummary>
- <TaskChain>{steps.map((step,i)=>{const nodeStatus=i<stage?'success':i===stage&&!waiting?(aborted?'abort':'loading'):'pending';return <TaskChainNode key={step} label={(steps.length===4||steps.length===6)?chainTitles[i]:step} status={nodeStatus==='success'?'演示完成':nodeStatus==='abort'?'已停止':nodeStatus==='loading'?(paused?'已暂停':'演示处理中'):'待开始'} nodeStatus={nodeStatus} paused={paused} expanded={expanded.includes(i)} onToggle={()=>toggle(i)}><TaskStepDetails summary={steps.length===4||steps.length===6?summaries[i]:'核对「'+step+'」的输入条件与正式交付要求。'} tool={tools[i] || step} result={nodeStatus==='success'?'已整理本阶段任务摘要':nodeStatus==='pending'?'等待前序任务完成':nodeStatus==='abort'?'已停止，可重试继续':paused?'已暂停，继续后整理当前阶段':'正在整理当前阶段的输入与交付要求'}/></TaskChainNode>;})}</TaskChain></>}
+ const running = autoRun && !complete && !paused && !aborted;
+ const showTodo = stage > 0 || (autoRun && !preparing);
+ const detailFor = (step, index) => steps.length === 4 || steps.length === 6
+  ? summaries[index] : '核对「' + step + '」的输入条件与正式交付要求。';
+ const visibleSteps = preparing ? visibleActivityEntries(steps, elapsed * 1000, capabilityThinkingDuration)
+  : showTodo ? steps : steps.slice(0, 1);
+ const entries = visibleSteps.map((step, index) => ({
+  id: index, kind: index < stage ? 'check' : 'note', title: step, detail: detailFor(step, index),
+ }));
+ if (paused || aborted) entries.push({ id: 'interruption', kind: 'note', detail: aborted ? '任务演示已停止，可以重试。' : '任务演示已暂停，可以继续。' });
+ const toggle = index => setExpanded(keys => keys.includes(index) ? keys.filter(key => key !== index) : [...keys, index]);
+
+ if (waiting) return <section className="sp-journey sp-source-journey sp-compact-track" aria-label="任务轨道">
+  <TaskTrack steps={steps} stage={stage} waiting/>
  </section>;
+
+ return <>
+ <ResearchActivity entries={entries} elapsed={Math.floor(elapsed)} running={running && preparing} completed={complete} expanded={!showTodo}>
+  {showTodo && <ResearchTaskSteps labels={steps} stage={stage} paused={paused} stopped={aborted}/>}
+  {stage > 0 && <ResearchStageProgress count={stage}>
+   <div className="sp-thought-chain research-completed-stages">
+    {complete && <button type="button" className="research-stage-replay" onClick={() => setExpanded(steps.map((_, index) => index))}>回看任务链</button>}
+    {steps.slice(0, stage).map((step, index) => <TaskChainNode key={`${index}-${step}`}
+     label={(steps.length === 4 || steps.length === 6) ? chainTitles[index] : step}
+     status="演示完成" nodeStatus="success" expanded={expanded.includes(index)} onToggle={() => toggle(index)}>
+     <TaskStepDetails summary={detailFor(step, index)} tool={tools[index] || step} result="已整理本阶段任务摘要"/>
+    </TaskChainNode>)}
+   </div>
+  </ResearchStageProgress>}
+ </ResearchActivity>
+  <div className="sp-task-runtime">
+   <span>本地任务演示</span>
+   {!complete && <div>
+    {autoRun ? aborted
+     ? <button type="button" onClick={() => { setAborted(false); setPaused(false); }}>重试</button>
+     : <>
+      <button type="button" onClick={() => setPaused(!paused)}>{paused ? <Play size={12}/> : <Pause size={12}/>} {paused ? '继续' : '暂停'}</button>
+      <button type="button" onClick={() => setAborted(true)}><Square size={12}/>停止</button>
+     </>
+    : <button type="button" onClick={() => setStage(value => value + 1)}>演示下一阶段</button>}
+   </div>}
+  </div>
+ </>;
 }
 
 const CASES = [

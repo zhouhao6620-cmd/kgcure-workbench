@@ -4,33 +4,41 @@ import { capabilityDemoTitle, capabilityDemos, defaultCaseDemoId } from './capab
 import { configurationExamples } from './conversation-configuration-examples.js';
 
 const topic = '神经发育障碍儿童家庭健康管理';
+const directionPrompt = `我想做一篇关于${topic}的论文，有哪些方向值得考虑？`;
+
+export const publicConversationScene = {
+  id: 'agent', title: '对话态全流程演示', ability: '1142', prompt: directionPrompt,
+};
 
 export const conversationScenes = [
-  { id: 'free', title: '自由对话演示', prompt: `我想做一篇关于${topic}的论文，有哪些方向值得考虑？` },
+  { id: 'free', title: '自由对话演示', prompt: directionPrompt },
   { id: 'skill', title: 'Skill 过程演示', ability: '1043', prompt: configurationExamples['1043'].prompt },
-  { id: 'agent', title: 'Agent 过程演示', ability: '1142', prompt: configurationExamples['1142'].prompt },
+  publicConversationScene,
 ];
 
 export const conversationDemosPath = '/workspace/conversation-demos';
 export const conversationSceneId = scene => `${scene.id}-conversation-demo`;
 export const conversationDemoHistory = [
-  ...conversationScenes.map(scene => ({ id: conversationSceneId(scene), title: scene.title, readOnly: true })),
+  { id: conversationSceneId(publicConversationScene), title: publicConversationScene.title, readOnly: true },
   { id: defaultCaseDemoId, title: capabilityDemoTitle, readOnly: true },
 ];
 
 export const intentOptions = [
   {
     title: '综述／范围综述', description: '梳理家庭支持模式和证据，适合从现有文献起步',
+    reviewQuestion: '神经发育障碍儿童的家庭健康管理有哪些支持模式？现有研究报告了哪些儿童及照护者结局？',
     result: '可以把问题收敛为「神经发育障碍儿童的家庭健康管理有哪些支持模式，现有研究如何评价这些模式？」',
     points: ['先按疾病、人群年龄与家庭支持形式设定范围。', '用一张表提取干预内容、参与者、结局和随访时点，再决定是否聚焦某一类干预。'],
   },
   {
     title: '横断面现况调查', description: '用问卷了解照护负担、服务利用和未满足需求',
+    reviewQuestion: '已有横断面研究如何测量和报告神经发育障碍儿童家庭的照护负担、服务利用及未满足需求？',
     result: '可以从「照护者有哪些未满足的家庭健康管理需求」切入，先明确问卷对象与招募渠道。',
     points: ['区分照护负担、服务可及性和服务需求三个观察维度。', '先验证可用的招募方式及量表，再拟定调查范围。'],
   },
   {
     title: '干预研究或研究方案', description: '设计照护者培训或家庭支持方案，明确实施与评估条件',
+    reviewQuestion: '针对神经发育障碍儿童家庭的照护者培训和家庭支持干预有哪些形式？研究如何评价实施可行性和主要结局？',
     result: '可以先把题目收敛到「照护者培训的可行性」，围绕一个年龄段、一种支持方式和一个主要结局组织方案。',
     points: ['先查现有干预的频次、时长和常用结局。', '同时盘点招募、随访与伦理审查条件，形成可行性研究框架。'],
   },

@@ -57,7 +57,7 @@ import { DesignPreview } from "./design-preview/DesignPreview.jsx";
 import { ReviewDocument } from './design-system/ReviewDocument.jsx';
 import { EVALUATION_PATH } from './content/review-capabilities.js';
 import { capabilityDemoPath, capabilityDemoPrefix, capabilityDemos, defaultCaseDemoId, researchConversationDemos } from './content/capability-demos.js';
-import { conversationDemoHistory, conversationDemosPath, conversationSceneId, conversationScenes } from './content/conversation-demo-scenes.js';
+import { conversationDemoHistory, conversationDemosPath, conversationSceneId, conversationScenes, publicConversationScene } from './content/conversation-demo-scenes.js';
 import { downloadConversation } from './content/conversation-transcript.js';
 import { ResearchConversation, ResearchConversationDemo, makeSession } from './design-system/ResearchConversation.jsx';
 import { ResearchSpaces, ResearchSpaceSettings, applyResearchSpaceSettings, initialResearchSpaces, rememberOriginalSpaceDeletion, researchSpaceFiles, spaceMembers } from './design-system/ResearchSpaces.jsx';
@@ -516,7 +516,7 @@ const LEGACY_DETAIL_PATH = /^\/workspace\/workflows\/template\/([^/]+)$/;
 export function App() {
   const router = useRouter();
   const legacyDemoRoute = router.path === conversationDemosPath;
-  const legacyScene = conversationScenes.find(scene => scene.id === router.get('scene')) ?? conversationScenes[0];
+  const legacyScene = conversationScenes.find(scene => scene.id === router.get('scene')) ?? publicConversationScene;
   const legacyDemoId = router.get('scene') === 'case' ? defaultCaseDemoId : conversationSceneId(legacyScene);
   const path = legacyDemoRoute ? '/workspace/chats/' + legacyDemoId : router.path;
   const activeConversationScene = conversationScenes.find(scene => path === '/workspace/chats/' + conversationSceneId(scene));

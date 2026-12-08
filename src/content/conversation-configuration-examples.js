@@ -118,36 +118,77 @@ function systematicReviewWork(values) {
   const startingStep = start === recordsStart
     ? {
         label: '准备已有题录',
+        kind: 'folder',
         summary: '列出题名、摘要、年份和唯一标识等字段，供整理题录与去重时核对。',
+        check: '把来源和版本写入题录表，便于回查同一研究的重复记录。',
       }
     : {
         label: '规划文献检索',
+        kind: 'search',
         summary: '列出数据库、关键词、检索式和检索日期等需记录的信息。',
+        check: '将人群和研究主题分组，预留需按各数据库调整的同义词和字段。',
       };
   const steps = [
-    { label: '界定综述范围', summary: `围绕「${question}」明确人群、干预、比较条件和纳入范围。` },
+    {
+      label: '界定综述范围',
+      summary: `围绕「${question}」明确人群、干预、比较条件和纳入范围。`,
+      check: '把核心结局和可接受的研究设计列为筛选时需要核对的条件。',
+    },
     startingStep,
     {
       label: '规划筛选与提取',
+      kind: 'folder',
       summary: '列出初筛、复筛和排除理由的记录项，并按综述问题中的结局设置数据提取字段。',
+      check: '为每条提取记录预留出处和页码，保留需要复核的数据项。',
     },
     {
       label: '规划证据综合',
+      kind: 'check',
       summary: synthesis === narrativeSynthesis
         ? '列出偏倚风险核对项，并按人群、干预和结局分组，以文字归纳研究结果的一致性和差异。'
         : '列出偏倚风险核对项，并按人群、对照和结局定义的可比性规划综合方式。',
+      check: '先检查结局定义、测量时点和研究设计是否可比，再选择呈现方式。',
     },
-    { label: '整理所选交付', summary: '按勾选的项目整理示例文件，保留待补的数据和出处。' },
-  ];
+    {
+      label: '整理所选交付',
+      kind: 'file',
+      summary: '按勾选的项目整理示例文件，保留待补的数据和出处。',
+      check: '核对交付名称和记录字段，让使用者能沿着筛选、提取和综合的顺序填写。',
+    },
+  ].map(({ label, kind, summary, check }) => ({
+    label,
+    summary,
+    events: kind
+      ? [[kind, label, summary], ['note', '记录核对项', check]]
+      : [['note', label, [summary, check]]],
+  }));
   return {
     steps,
     delay: 2100,
     checkpoints: [
       {
+        after: 1,
+        title: '综述范围已界定',
+        summary: '已根据确认的问题整理目标人群、纳入范围和主要结局。',
+        next: '按照选定起点准备检索记录或题录字段。',
+      },
+      {
         after: 2,
-        title: '起点与范围已确认',
-        summary: `本轮演示按「${start}」组织后续步骤。`,
+        title: '文献检索与题录准备已规划',
+        summary: `本轮演示按「${start}」整理了检索和题录记录项。`,
         next: '对照纳入标准，准备题录筛选与结局提取。',
+      },
+      {
+        after: 3,
+        title: '筛选与提取规则已整理',
+        summary: '已列出初筛、复筛、排除理由和结局提取所需的字段。',
+        next: '检查纳入研究的风险偏倚和结局口径。',
+      },
+      {
+        after: 4,
+        title: '证据综合方案已整理',
+        summary: `已依据「${synthesis}」整理证据分组和可比性核对要求。`,
+        next: '将处理规则和待核对项写入所选交付。',
       },
       {
         after: steps.length,
