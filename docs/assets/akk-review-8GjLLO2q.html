@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AKK 文献综述 · 排版预览</title><style>body { margin: 0; }
+#akk-review { color-scheme: light dark; color: light-dark(#0f1115, #fafafa); background: light-dark(#fff, #1f1f1d); }
+#akk-review, #akk-review button { font-family: "Source Han Sans CN", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+#akk-review * { box-sizing: border-box; }
+#akk-review { --line: light-dark(#e2e5eb, #ffffff1a); --muted: light-dark(#626873, #a1a1a1); --surface: light-dark(#f9fafb, #262624); }
+#akk-review .review-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 14px clamp(16px, 4vw, 40px); border-block-end: 1px solid var(--line); }
+#akk-review .filename { font-size: 14px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+#akk-review .spacing-switch { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; line-height: 22px; }
+#akk-review .spacing-switch label { display: inline-flex; gap: 6px; align-items: center; }
+#akk-review input { margin: 0; accent-color: currentColor; }
+#akk-review .report { --title-after: 20px; --chapter-before: 28px; --section-before: 20px; --subsection-before: 12px; width: min(100%, 1072px); margin: 0 auto; padding: 32px clamp(16px, 4vw, 24px) 48px; font-size: 16px; line-height: 28px; font-weight: 400; overflow-wrap: anywhere; }
+#akk-review:has(input[value="roomy"]:checked) .report { --title-after: 24px; --chapter-before: 32px; --section-before: 24px; --subsection-before: 16px; }
+#akk-review .report > * { margin: 0; }
+#akk-review .report > * + * { margin-block-start: 12px; }
+#akk-review .report :is(h1, h2, h3, h4) { letter-spacing: normal; }
+#akk-review .report h1 { font-size: 32px; line-height: 40px; font-weight: 600; }
+#akk-review .report h2 { font-size: 24px; line-height: 32px; font-weight: 500; margin-block-start: var(--chapter-before); }
+#akk-review .report h3 { font-size: 18px; line-height: 26px; font-weight: 500; margin-block-start: var(--section-before); }
+#akk-review .report h4 { font-size: 16px; line-height: 24px; font-weight: 500; margin-block-start: var(--subsection-before); }
+#akk-review .report h1 + * { margin-block-start: var(--title-after); }
+#akk-review .report h1 + h2 { margin-block-start: 12px; }
+#akk-review .report h2 + h3 { margin-block-start: 12px; }
+#akk-review .report :is(h3, h4) + :not(hr) { margin-block-start: 8px; }
+#akk-review .report :is(h1, h2, h3, h4):first-child { margin-block-start: 0; }
+#akk-review .report strong { font-weight: 500; }
+#akk-review .report :is(p, li, blockquote) { font-size: 16px; line-height: 28px; }
+#akk-review .report .report-meta { font-size: 16px; line-height: 28px; color: var(--muted); }
+#akk-review .report .paper-reference { font-size: 14px; line-height: 22px; color: var(--muted); }
+#akk-review .report :is(ol, ul) { padding-inline-start: 24px; }
+#akk-review .report li + li { margin-block-start: 4px; }
+#akk-review .report blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 14px; color: var(--muted); font-style: italic; }
+#akk-review .report blockquote p { margin: 0; }
+#akk-review .report hr { border: 0; border-top: 1px solid var(--line); margin-block-start: 20px; }
+#akk-review .report hr + * { margin-block-start: 16px; }
+#akk-review .report > :is(.table-block, .missing-figure) { margin-block-start: 20px; }
+#akk-review .report > :is(h2, h3, h4) + .table-block { margin-block-start: 8px; }
+#akk-review .report .figure-caption { margin-block-start: 8px; }
+#akk-review .report :is(table, .missing-figure, .figure-caption, .block-tools) { font-size: 14px; line-height: 22px; }
+#akk-review .report .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }
+#akk-review .report table { width: 100%; border-collapse: collapse; }
+#akk-review .report table:has(thead th:nth-child(4)) { min-width: 560px; }
+#akk-review .report :is(th, td) { text-align: left; vertical-align: top; padding: 8px 12px; border-block-end: 1px solid var(--line); }
+#akk-review .report th { background: var(--surface); font-weight: 500; }
+#akk-review .report td { font-weight: 400; }
+#akk-review .report tbody tr:last-child td { border-block-end: 0; }
+#akk-review .report .missing-figure { border-inline-start: 3px solid var(--line); padding: 8px 12px; }
+#akk-review .report .missing-figure figcaption { font-weight: 500; }
+#akk-review .report .missing-figure span { color: var(--muted); }
+#akk-review .report :is(.report-note, .missing-figure span) { font-size: 12px; line-height: 18px; font-weight: 400; color: var(--muted); }
+#akk-review .report .block-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; margin-block-end: 6px; }
+#akk-review .report button { padding: 2px 4px; font-size: inherit; line-height: inherit; border: 0; background: transparent; color: var(--muted); text-decoration: underline; cursor: pointer; }
+#akk-review .report pre { margin: 0; border: 1px solid var(--line); border-radius: 5px; padding: 12px; overflow-x: auto; background: var(--surface); font-size: 12px; line-height: 18px; color: var(--muted); }
+#akk-review .report pre code { font: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+#akk-review .report :not(pre) > code { background: var(--surface); border-radius: 3px; padding: 1px 3px; }
+</style></head>
+<body><div id="akk-review" lang="zh-CN">
+  <div class="review-bar">
+    <span class="filename">AKK_减脂减肥_循证文献综述.md</span>
+    <div class="spacing-switch" role="group" aria-label="垂直间距">
+      <label><input name="akk-spacing" type="radio" value="compact" checked>收紧间距</label>
+      <label><input name="akk-spacing" type="radio" value="roomy">上一版间距</label>
+    </div>
+  </div>
+  <article class="report"><h1>AKK（<em>Akkermansia muciniphila</em>）对减脂/减肥的重要性</h1>
+<h2>循证文献综述、共识与争议评估及结构化书目</h2>
+<p class="report-meta"><strong>检索截止日期：</strong> 2026 年 11 月 14 日<br>
+<strong>证据类型：</strong> 人体随机对照试验、人体观察性研究、动物与机制研究、系统综述/Meta 分析<br>
+<strong>报告性质：</strong> 主题文献综述（非正式系统评价，未进行双人独立筛选与 GRADE 分级）</p>
+<hr>
+<blockquote>
+<p><strong>一句话结论：</strong> AKK 与肥胖、体脂及代谢紊乱的负相关是当前证据中最稳定、最一致的部分；但将其作为减脂/减肥干预手段的人体证据仍属<strong>中等偏弱</strong>——四项以体重/代谢为终点的人体 RCT 中，体重与脂肪量结果多为总体阴性或边缘显著，阳性信号集中于<strong>基线 AKK 丰度低</strong>的亚组，目前最直接的减重证据来自<strong>减少减重后的体重反弹</strong>，尚不足以将 AKK 视为可替代生活方式干预或减重药物的独立手段。</p>
+</blockquote>
+<hr>
+<h2>摘要</h2>
+<p><strong><em>Akkermansia muciniphila</em>（简称 AKK）</strong> 是一种定植于人类肠道黏液层的革兰阴性厌氧菌，2004 年由 Derrien 等首次分离鉴定[17]，在健康成人肠道菌群中约占 3%–5%[19]。自 2013 年 Everard 等在 <em>PNAS</em> 报道其可逆转高脂饮食诱导的小鼠肥胖以来[7]，AKK 迅速成为“下一代益生菌”研究的热点。*</p>
+<p>本报告基于 PubMed 与 OpenAlex 的检索结果，纳入 20 项核心研究（含 5 项人体随机对照试验、2 项人体观察性/二次分析、6 项动物与机制研究、1 项动物 Meta 分析、1 项系统综述、2 项肥胖宏基因组 Meta 分析及 3 项背景/综述性文献），并补充引用 2 项相关研究，回答三个问题：</p>
+<ol>
+<li><strong>AKK 与减脂/减肥之间是否存在真实关联？</strong> —— 关联证据一致且可重复，但以观察性为主。</li>
+<li><strong>补充 AKK 能否导致体重或脂肪量下降？</strong> —— 动物证据强；人体证据总体为小效应、异质、依赖基线，减重维持证据优于主动减重证据。</li>
+<li><strong>其重要性应如何定位？</strong> —— 作为<strong>生物标志物</strong>和<strong>机制靶点</strong>重要性较高；作为<strong>减脂干预</strong>重要性中等且尚未确立；作为<strong>体重维持策略</strong>最具转化前景。</li>
+</ol>
+<p><strong>核心判断（按证据强度分层）：</strong></p>
+<section class="table-block" data-file="1.md" aria-label="表格 1"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 1">复制表格</button><button type="button" data-download="table" aria-label="下载表格 1">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 1内容"><table><thead><tr><th scope="col">结论</th><th scope="col">证据强度</th><th scope="col">说明</th></tr></thead><tbody><tr><td>肥胖、T2D、代谢综合征人群的 AKK 丰度降低</td><td><strong>较高（观察性，一致）</strong></td><td>多项独立队列与宏基因组 Meta 分析重复验证</td></tr><tr><td>AKK 补充可改善动物模型的脂肪量、胰岛素抵抗与血脂</td><td><strong>高（临床前）</strong></td><td>多项独立实验室、多种制剂一致</td></tr><tr><td>AKK 补充可改善人体胰岛素敏感性、血脂与炎症标志物</td><td><strong>中等</strong></td><td>小样本 RCT，部分为次要终点</td></tr><tr><td>AKK 补充可显著降低人体体重或脂肪量</td><td><strong>低–中等</strong></td><td>总体多为阴性或边缘显著；亚组阳性</td></tr><tr><td>AKK 补充可减少减重后的体重反弹</td><td><strong>中等</strong></td><td>目前唯一以体重维持为主要终点的 RCT</td></tr><tr><td>AKK 可替代生活方式干预或减重药物</td><td><strong>不成立</strong></td><td>无证据支持</td></tr></tbody></table></div></section>
+<hr>
+<h2>1. 检索策略与证据分级</h2>
+<h3>1.1 结构化检索问题</h3>
+<section class="table-block" data-file="2.md" aria-label="表格 2"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 2">复制表格</button><button type="button" data-download="table" aria-label="下载表格 2">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 2内容"><table><thead><tr><th scope="col">要素</th><th scope="col">内容</th></tr></thead><tbody><tr><td><strong>人群（P）</strong></td><td>超重/肥胖成人；2 型糖尿病；代谢综合征；健康成人</td></tr><tr><td><strong>暴露/干预（I/E）</strong></td><td><em>Akkermansia muciniphila</em> 丰度（观察性）；活菌、巴氏杀菌菌体、Amuc_1100、P9 蛋白、细胞外囊泡等制剂（干预性）</td></tr><tr><td><strong>对照（C）</strong></td><td>安慰剂、常规饮食指导、减重干预对照</td></tr><tr><td><strong>结局（O）</strong></td><td>体重、体重反弹、脂肪量、体脂分布、腰围/臀围、BMI；胰岛素敏感性、HbA1c、血脂、GLP-1、炎症标志物</td></tr><tr><td><strong>研究类型（S）</strong></td><td>人体 RCT、前瞻性队列、动物实验、机制研究、系统综述/Meta 分析</td></tr></tbody></table></div></section>
+<h3>1.2 数据库与检索式</h3>
+<p><strong>数据库：</strong> PubMed（NCBI E-utilities）、OpenAlex；以 Crossref/Semantic Scholar 元数据交叉核对 DOI 与引用信息。</p>
+<p><strong>PubMed 主检索式（人体与减重相关）：</strong></p>
+<section class="code-block" data-file="1.txt" aria-label="检索式 1"><div class="block-tools"><button type="button" data-copy="text" aria-label="复制检索式 1">复制检索式</button><button type="button" data-download="text" aria-label="下载检索式 1">下载 TXT</button></div><pre><code><span><span>("Akkermansia"[Title/Abstract] OR "Akkermansia muciniphila"[Title/Abstract])</span></span>
+<span><span>AND (obesity[Title/Abstract] OR obese[Title/Abstract] OR overweight[Title/Abstract]</span></span>
+<span><span>     OR "body weight"[Title/Abstract] OR "weight loss"[Title/Abstract]</span></span>
+<span><span>     OR "weight gain"[Title/Abstract] OR "fat mass"[Title/Abstract]</span></span>
+<span><span>     OR "body fat"[Title/Abstract] OR "body composition"[Title/Abstract]</span></span>
+<span><span>     OR "fat reduction"[Title/Abstract] OR "adiposity"[Title/Abstract]</span></span>
+<span><span>     OR "lipid"[Title/Abstract])</span></span>
+<span><span>AND (humans[MeSH Terms] OR "randomized controlled trial"[Publication Type]</span></span>
+<span><span>     OR "clinical trial"[Publication Type])</span></span>
+<span><span></span></span></code></pre></section>
+<p><strong>辅助检索式：</strong></p>
+<section class="code-block" data-file="2.txt" aria-label="检索式 2"><div class="block-tools"><button type="button" data-copy="text" aria-label="复制检索式 2">复制检索式</button><button type="button" data-download="text" aria-label="下载检索式 2">下载 TXT</button></div><pre><code><span><span># 干预性研究</span></span>
+<span><span>("Akkermansia"[Title/Abstract])</span></span>
+<span><span>AND ("randomized controlled trial"[Publication Type]</span></span>
+<span><span>     OR "controlled clinical trial"[Publication Type]</span></span>
+<span><span>     OR "clinical trial"[Publication Type]</span></span>
+<span><span>     OR "randomized"[Title/Abstract] OR "placebo"[Title/Abstract])</span></span>
+<span><span></span></span>
+<span><span># 体重/肥胖限定</span></span>
+<span><span>("Akkermansia muciniphila"[Title/Abstract])</span></span>
+<span><span>AND (obesity[Title/Abstract] OR overweight[Title/Abstract]</span></span>
+<span><span>     OR "body weight"[Title/Abstract] OR "weight loss"[Title/Abstract]</span></span>
+<span><span>     OR "fat mass"[Title/Abstract] OR "body fat"[Title/Abstract]</span></span>
+<span><span>     OR "body composition"[Title/Abstract] OR adiposity[Title/Abstract])</span></span>
+<span><span></span></span></code></pre></section>
+<p><strong>OpenAlex 检索：</strong> <code>title_and_abstract.search:akkermansia muciniphila</code>，按 <code>cited_by_count:desc</code> 排序，用于识别高被引文献与引文计量。</p>
+<h3>1.3 纳入与排除标准</h3>
+<p><strong>纳入：</strong> ①以 AKK 为暴露或干预；②报告体重、体脂、体成分或相关代谢结局；③人体 RCT、人体观察性研究、动物/机制研究、系统综述或 Meta 分析；④同行评议期刊论文；⑤英文或中文全文/摘要可及。</p>
+<p><strong>排除：</strong> ①仅讨论其他疾病且与体重/体脂无关；②会议摘要、社论、评论、非同行评议预印本；③无法提取原始数据的叙述性文章；④重复发表。</p>
+<h3>1.4 证据分级标准（本报告自定义）</h3>
+<section class="table-block" data-file="3.md" aria-label="表格 3"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 3">复制表格</button><button type="button" data-download="table" aria-label="下载表格 3">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 3内容"><table><thead><tr><th scope="col">等级</th><th scope="col">定义</th></tr></thead><tbody><tr><td><strong>A（高）</strong></td><td>至少 2 项设计良好、结果一致的人体 RCT，或高质量系统评价/Meta 分析</td></tr><tr><td><strong>B（中）</strong></td><td>1 项高质量 RCT，或多项小样本 RCT 结果基本一致</td></tr><tr><td><strong>C（低）</strong></td><td>观察性研究、小样本探索性 RCT、二次分析、叙述性系统综述</td></tr><tr><td><strong>D（临床前）</strong></td><td>动物、体外或机制研究；仅提供机制线索，不能直接外推人体</td></tr><tr><td><strong>专家综述</strong></td><td>不单独作为疗效证据，仅用于背景与框架</td></tr></tbody></table></div></section>
+<h3>1.5 检索与筛选流程</h3>
+<section class="table-block" data-file="4.md" aria-label="表格 4"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 4">复制表格</button><button type="button" data-download="table" aria-label="下载表格 4">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 4内容"><table><thead><tr><th scope="col">步骤</th><th scope="col">数量</th></tr></thead><tbody><tr><td>PubMed 人体/减重相关记录</td><td>616</td></tr><tr><td>PubMed 干预性研究记录</td><td>291</td></tr><tr><td>PubMed 体重/肥胖限定记录</td><td>655</td></tr><tr><td>去重后抓取摘要的独立 PMID</td><td><strong>477</strong></td></tr><tr><td>标题含 “Akkermansia”</td><td>141</td></tr><tr><td>标注为临床试验类型</td><td>107</td></tr><tr><td>经题目/摘要初筛进入全文评估</td><td>约 40</td></tr><tr><td>最终纳入本报告的核心研究</td><td><strong>20（另补充 2 项背景研究）</strong></td></tr></tbody></table></div></section>
+<blockquote>
+<p><strong>方法学说明：</strong> 本报告为快速主题综述，由单一分析者完成筛选与信息提取，未进行双人独立筛选、未制作 PRISMA 流程图、未进行正式偏倚风险评分与 GRADE 分级。因此，结论应视为<strong>证据地图与方向性判断</strong>，而非系统评价级别的效应量估计。</p>
+</blockquote>
+<hr>
+<h2>2. 证据全景</h2>
+<h3>2.1 研究时间轴</h3>
+<figure class="missing-figure"><figcaption>图1 AKK 与减重/减脂研究的关键里程碑（2004–2026）</figcaption><span>原页图片未加载</span></figure>
+<p class="figure-caption"><strong>图 1</strong> 展示了从 2004 年菌种鉴定到 2026 年减重维持 RCT 的关键节点。可以看出一条清晰的研究演进路径：<strong>菌种发现（2004）→ 动物表型与因果证据（2013–2015）→ 人体关联证据（2016）→ 分子机制与制剂优化（2017–2021）→ 人体 RCT 与精准化分层（2019–2026）</strong>。</p>
+<h3>2.2 高被引文献分布</h3>
+<figure class="missing-figure"><figcaption>图2 核心文献引用次数（OpenAlex，截至 2026-11-14）</figcaption><span>原页图片未加载</span></figure>
+<p class="figure-caption"><strong>图 2</strong> 显示，Everard 2013（<em>PNAS</em>，约 4,689 次）、Depommier 2019（<em>Nature Medicine</em>，约 2,511 次）与 Plovier 2017（<em>Nature Medicine</em>，约 2,319 次）构成了该领域引用网络的核心。值得注意的是，<strong>被引最高的是动物机制研究，而非人体疗效研究</strong>——这本身反映了该领域“机制证据强、人体证据相对薄弱”的结构性特征。</p>
+<h3>2.3 核心证据总览</h3>
+<section class="table-block" data-file="5.md" aria-label="表格 5"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 5">复制表格</button><button type="button" data-download="table" aria-label="下载表格 5">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 5内容"><table><thead><tr><th scope="col">研究</th><th scope="col">设计</th><th scope="col">人群/样本</th><th scope="col">主要减重/减脂结果</th><th scope="col">证据等级</th></tr></thead><tbody><tr><td>Depommier 2019</td><td>RCT</td><td>超重/肥胖，N=32 完成</td><td>体重 −2.27 kg（P=0.091）；脂肪量 −1.37 kg（P=0.092）——均未显著</td><td>B</td></tr><tr><td>Zhang 2025</td><td>RCT</td><td>超重/肥胖 T2D，N=58</td><td>总体无差异；低基线亚组体重、脂肪量显著下降</td><td>B</td></tr><tr><td>Mount 2026</td><td>RCT（维持期）</td><td>超重/肥胖，N=90</td><td>体重反弹 1.2 vs 3.2 kg（P=0.012）</td><td>B</td></tr><tr><td>Suenaert 2026</td><td>RCT</td><td>代谢综合征，N=142</td><td>总体无差异；低基线亚组躯干脂肪下降（P&lt;0.05）</td><td>B</td></tr><tr><td>Dao 2016</td><td>前瞻性干预队列</td><td>超重/肥胖，N=49</td><td>基线丰度与腰臀比、脂肪细胞直径负相关</td><td>C</td></tr><tr><td>Everard 2013</td><td>动物</td><td>高脂饮食小鼠</td><td>逆转脂肪量增加、胰岛素抵抗</td><td>D</td></tr><tr><td>Plovier 2017</td><td>动物</td><td>肥胖/糖尿病小鼠</td><td>巴氏杀菌菌体减少脂肪量、改善血脂</td><td>D</td></tr><tr><td>Liu 2024</td><td>动物 Meta 分析</td><td>15 项动物研究</td><td>体重增长 ↓10.4%</td><td>D</td></tr></tbody></table></div></section>
+<blockquote>
+<p>完整 20 项研究的结构化信息（研究对象、样本量、干预、结局、证据等级、DOI、PMID、被引次数）见随附文件 <strong><code>AKK_文献证据表.csv</code></strong>。</p>
+</blockquote>
+<hr>
+<h2>3. 人体研究证据</h2>
+<h3>3.1 四项人体随机对照试验</h3>
+<p>四项 RCT 构成了目前 AKK 人体减重/减脂证据的主体。其设计、人群与结局方向差异明显，需逐项解读，不宜简单合并。</p>
+<figure class="missing-figure"><figcaption>图3 四项人体随机对照试验的结局方向</figcaption><span>原页图片未加载</span></figure>
+<p class="figure-caption"><strong>图 3</strong> 以“显著获益 / 部分或亚组获益 / 未报告”三档呈现结局方向。可以看到：<strong>没有任何一项 RCT 在总体人群中同时显著改善体重与脂肪量</strong>；阳性信号主要集中在代谢指标与低基线亚组。</p>
+<h4>3.1.1 Depommier 2019：首个超重/肥胖人体 RCT</h4>
+<section class="table-block" data-file="6.md" aria-label="表格 6"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 6">复制表格</button><button type="button" data-download="table" aria-label="下载表格 6">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 6内容"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>设计</td><td>随机、双盲、安慰剂对照、单中心探索性试验（NCT02637115）</td></tr><tr><td>人群</td><td>超重/肥胖胰岛素抵抗成人；40 例入组，32 例完成</td></tr><tr><td>干预</td><td>活菌或巴氏杀菌 AKK 10¹⁰ 细胞/日，持续 3 个月</td></tr><tr><td>主要终点</td><td>安全性、耐受性及代谢参数（胰岛素抵抗、血脂、内脏脂肪、体重）</td></tr><tr><td>体重/脂肪</td><td>体重 −2.27±0.92 kg（<strong>P=0.091</strong>）；脂肪量 −1.37±0.82 kg（<strong>P=0.092</strong>，较基线）；臀围 −2.63±1.14 cm（<strong>P=0.091</strong>）</td></tr><tr><td>代谢</td><td>胰岛素敏感性 <strong>+28.62%</strong>（P=0.002）；胰岛素血症 <strong>−34.08%</strong>（P=0.006）；总胆固醇 <strong>−8.68%</strong>（P=0.02）</td></tr><tr><td>安全性</td><td>活菌与巴氏杀菌菌体均安全、耐受良好</td></tr></tbody></table></div></section>
+<p><strong>解读：</strong></p>
+<ul>
+<li><strong>已知事实：</strong> 巴氏杀菌 AKK 在该小样本中显著改善胰岛素敏感性、胰岛素血症与总胆固醇；体重与脂肪量的下降幅度在数值上存在，但<strong>未达到统计学显著</strong>（P≈0.09）。</li>
+<li><strong>判断：</strong> 该研究不足以支持“AKK 可减重”的结论；其真正稳健的信号是<strong>代谢改善</strong>，而非体重下降。将 −2.27 kg 作为减重证据引用，属于对统计学结果的过度解读。</li>
+<li><strong>方法学推断：</strong> 样本量（完成 32 例）对体重这类变异度较大的终点把握度不足；体重更可能是次要/探索性终点，未做多重比较校正。</li>
+</ul>
+<h4>3.1.2 Zhang 2025（<em>Cell Metabolism</em>）：疗效取决于基线丰度</h4>
+<section class="table-block" data-file="7.md" aria-label="表格 7"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 7">复制表格</button><button type="button" data-download="table" aria-label="下载表格 7">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 7内容"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>设计</td><td>12 周随机、双盲、安慰剂对照试验（NCT04797442）</td></tr><tr><td>人群</td><td>超重/肥胖 2 型糖尿病成人，N=58</td></tr><tr><td>干预</td><td>AKK-WST01 或安慰剂 + 常规生活方式指导</td></tr><tr><td>总体结果</td><td>两组体重与 HbA1c 均下降，<strong>组间无显著差异</strong></td></tr><tr><td>低基线亚组</td><td>定植效率高；体重、脂肪量、HbA1c <strong>显著下降</strong></td></tr><tr><td>高基线亚组</td><td>定植差；<strong>无显著临床改善</strong></td></tr><tr><td>机制验证</td><td>无菌小鼠接受低/高 AKK 粪菌移植后重现相应表型</td></tr></tbody></table></div></section>
+<p><strong>解读：</strong></p>
+<ul>
+<li><strong>已知事实：</strong> 在未分层的情况下，AKK 补充并未优于安慰剂；但在基线 AKK 丰度低的受试者中观察到体重、脂肪量与 HbA1c 的显著改善。</li>
+<li><strong>判断：</strong> 该研究把“人群选择”推到了核心位置——AKK 可能不是对所有人都有效的“广谱益生菌”，而是<strong>针对低基线人群的精准补充</strong>。</li>
+<li><strong>需进一步验证的假设：</strong> 基线 AKK 丰度能否作为可临床推广的伴随诊断/分层生物标志物？其切点、检测方法（qPCR vs 宏基因组）与稳定性尚未标准化。</li>
+</ul>
+<h4>3.1.3 Mount 2026（<em>Nature Medicine</em>）：减重维持的关键证据</h4>
+<section class="table-block" data-file="8.md" aria-label="表格 8"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 8">复制表格</button><button type="button" data-download="table" aria-label="下载表格 8">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 8内容"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>设计</td><td>随机对照试验，减重维持设计（NCT05417360）</td></tr><tr><td>人群</td><td>超重/肥胖成人，N=90；先经 8 周低能量饮食减重 ≥8%</td></tr><tr><td>干预</td><td>24 周自由饮食维持期，每日巴氏杀菌 AKK MucT 或安慰剂</td></tr><tr><td>主要终点</td><td>维持期体重变化</td></tr><tr><td>结果</td><td>体重反弹：MucT <strong>1.2±0.7 kg</strong> vs 安慰剂 <strong>3.2±0.4 kg</strong>（<strong>P=0.012</strong>）</td></tr><tr><td>次要结果</td><td>自基线至维持期末的净减重多 <strong>3.1±0.7 kg</strong>（<strong>P=0.009</strong>）</td></tr><tr><td>安全性</td><td>无治疗相关严重不良事件</td></tr></tbody></table></div></section>
+<p><strong>解读：</strong></p>
+<ul>
+<li><strong>已知事实：</strong> 在本报告纳入的文献中，这是<strong>唯一以体重为主要终点、且达到统计学显著</strong>的 AKK 人体 RCT。其效应是“减少反弹”，而非在自由饮食条件下主动减重。</li>
+<li><strong>判断：</strong> 该结果将 AKK 的最有前景定位从“减肥药替代”修正为<strong>体重维持辅助策略</strong>——这恰好是减重领域最困难、复发率最高的环节。</li>
+<li><strong>方法学推断：</strong> 24 周随访仍偏短；缺乏“去除活性成分的修饰菌株”对照，无法完全排除非特异性效应；研究由产业界参与，需独立重复验证。</li>
+</ul>
+<h4>3.1.4 Suenaert 2026（<em>Gut Microbes</em>）：主要终点阴性与亚组信号</h4>
+<section class="table-block" data-file="9.md" aria-label="表格 9"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 9">复制表格</button><button type="button" data-download="table" aria-label="下载表格 9">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 9内容"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>设计</td><td>随机、双盲、安慰剂对照、多中心（爱尔兰、德国）试验（NCT05114018）</td></tr><tr><td>人群</td><td>代谢综合征成人（伴或不伴糖尿病前期），N=142</td></tr><tr><td>干预</td><td>巴氏杀菌 AKK MucT 300 亿细胞/日 × 4 个月</td></tr><tr><td>主要终点</td><td>全身胰岛素敏感性（Matsuda 指数）——<strong>总体无差异</strong></td></tr><tr><td>亚组</td><td>糖尿病前期者 HOMA 肝胰岛素敏感性 +12%（P=0.05）；≥63 岁者 P=0.05；GLP-1 曲线下增量升高（P&lt;0.01）</td></tr><tr><td>低基线亚组</td><td>胰岛素敏感性改善、GLP-1 升高（P&lt;0.05）；体重下降 <strong>P=0.06</strong>；躯干脂肪下降 <strong>P&lt;0.05</strong></td></tr></tbody></table></div></section>
+<p><strong>解读：</strong></p>
+<ul>
+<li><strong>已知事实：</strong> 主要终点为阴性；唯一边缘显著的体重信号出现在低基线亚组的 P=0.06，不能视为确证性减重效应。</li>
+<li><strong>判断：</strong> 该试验与 Zhang 2025 相互印证：<strong>总体人群无效、低基线亚组可能获益</strong>。这提高了“基线分层”这一假设的可信度，但也提示既往未分层的 RCT 可能低估了效应。</li>
+<li><strong>方法学推断：</strong> 亚组分析未做多重比较校正，且样本量不足以支持亚组结论；应视为<strong>假设生成</strong>而非确证。</li>
+</ul>
+<h3>3.2 人体观察性与二次分析证据</h3>
+<h4>3.2.1 Dao 2016（<em>Gut</em>）：减重干预中的丰度-代谢关联</h4>
+<ul>
+<li><strong>设计：</strong> 49 例超重/肥胖成人（41 名女性），6 周热量限制 + 6 周体重稳定期。</li>
+<li><strong>关键结果：</strong> 基线 AKK 丰度与空腹血糖、腰臀比、皮下脂肪细胞直径呈<strong>负相关</strong>；基线 AKK 高且菌群基因丰富度高者，代谢状态最健康；基线 AKK 高者在热量限制后<strong>胰岛素敏感性改善更明显</strong>。</li>
+<li><strong>重要细节：</strong> 热量限制后 AKK 丰度<strong>下降</strong>，但仍与代谢改善相关。</li>
+<li><strong>解读：</strong> 该研究说明 AKK 与代谢健康的关系并非简单的“越多越好”，且<strong>减重本身会改变 AKK 丰度</strong>，存在明显的反向因果与混杂可能。它提供的是关联证据，不能证明补充 AKK 可减重。</li>
+</ul>
+<h4>3.2.2 Frugé 2020：体成分与菌群多样性的关联</h4>
+<ul>
+<li>32 例超重/肥胖早期乳腺癌女性，接受术前减重干预（能量限制 + 有氧运动）。</li>
+<li>粪便 AKK 相对丰度与体成分及菌群多样性相关（高丰度 vs 低丰度分组）。</li>
+<li><strong>解读：</strong> 样本小、人群特殊、为 RCT 二次分析，只能作为<strong>假设生成</strong>证据；不能外推至一般减重人群。</li>
+</ul>
+<h4>3.2.3 肥胖宏基因组 Meta 分析：关联的“大样本背景”</h4>
+<ul>
+<li><strong>Hu 2024（<em>BMC Microbiology</em>）：</strong> 1,351 份粪便宏基因组；肥胖者肠道细菌组与病毒组丰富度、多样性下降；包括 AKK 在内的 38 种细菌显著改变。</li>
+<li><strong>Chanda 2024（<em>Gut Microbes</em>）：</strong> 17 个国家、3,329 份样本；识别出可重复的肥胖相关菌群改变与功能偏移。</li>
+<li><strong>解读：</strong> 两项大样本分析支持“AKK 在肥胖人群中总体减少”这一关联的<strong>可重复性</strong>，但仍属横断面/病例对照性质的关联证据，无法回答因果方向。</li>
+</ul>
+<hr>
+<h3>3.3 一项“非减重”人体 RCT 的启示：HB05P 与肌肉功能</h3>
+<p><strong>Kang 2024（<em>Nutrients</em>）</strong> 是一项 12 周、双盲、安慰剂对照试验（N=100，≥60 岁），评估巴氏杀菌 AKK HB05（HB05P，1.0×10¹⁰ 细胞/日）对肌肉力量与功能的影响：</p>
+<ul>
+<li>左腿伸肌峰值扭矩（p=0.0103）与峰值扭矩/体重（p=0.0052）显著改善；</li>
+<li>卵泡抑素（follistatin）水平显著升高（p=0.0063）；</li>
+<li>未报告明显安全性问题。</li>
+</ul>
+<p><strong>解读：</strong> 该试验<strong>不以减重为终点</strong>，不能作为 AKK 减脂的证据；但它提示 AKK/后生元可能影响<strong>体成分的质量</strong>（肌肉功能），而不仅是脂肪量。这对未来试验的启示是：<strong>“体重”与“体成分”不是同一个终点</strong>，单纯以体重评价 AKK 可能既错过肌肉获益，也掩盖脂肪分布的变化。</p>
+<hr>
+<h2>4. 临床前与机制证据</h2>
+<p>人体证据的“弱”，并不意味着生物学信号“假”。恰恰相反，AKK 是目前机制链条最完整的候选益生菌之一：从肠屏障、免疫、代谢物到神经内分泌与脂肪产热，已形成多条可相互印证的通路。</p>
+<h3>4.1 动物模型中的减脂表型</h3>
+<p><strong>Everard 2013（<em>PNAS</em>，约 4,689 次引用）</strong> 是该领域的奠基性研究：</p>
+<ul>
+<li>肥胖与 2 型糖尿病小鼠中 AKK 丰度下降；</li>
+<li>益生元喂养可恢复正常丰度，并与代谢谱改善相关；</li>
+<li>AKK 灌胃<strong>逆转高脂饮食诱导的脂肪量增加、代谢内毒素血症、脂肪组织炎症与胰岛素抵抗</strong>；</li>
+<li>增加肠道内源性大麻素类物质，改善肠屏障与肠肽分泌；</li>
+<li><strong>热灭活菌体无效</strong>，提示当时认为需要活菌。</li>
+</ul>
+<p><strong>Plovier 2017（<em>Nature Medicine</em>）</strong> 进一步解决了“活菌难以产业化”的问题：</p>
+<ul>
+<li>使用符合人体给药要求的合成培养基培养；</li>
+<li><strong>巴氏杀菌反而增强了减少脂肪量、改善胰岛素抵抗与血脂异常的能力</strong>；</li>
+<li>效应与尿液代谢组改变、肠道能量吸收调节相关；</li>
+<li>分离出外膜蛋白 <strong>Amuc_1100</strong>，其与 <strong>TLR2</strong> 结合、耐巴氏杀菌温度、可改善肠屏障并部分复现菌体效应；</li>
+<li>活菌与巴氏杀菌菌体在人体中均安全。</li>
+</ul>
+<p>这一发现具有双重意义：既提供了可规模化生产的<strong>后生元/灭活菌</strong>路径，也埋下了“活菌是否必要”的争议（见第 6 节）。</p>
+<h3>4.2 分子机制：从“相关”到“可解释”</h3>
+<section class="table-block" data-file="10.md" aria-label="表格 10"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 10">复制表格</button><button type="button" data-download="table" aria-label="下载表格 10">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 10内容"><table><thead><tr><th scope="col">机制轴</th><th scope="col">关键分子/通路</th><th scope="col">主要证据</th><th scope="col">对减脂/减重的可能贡献</th><th scope="col">证据强度</th></tr></thead><tbody><tr><td><strong>肠屏障—代谢内毒素</strong></td><td>Amuc_1100–TLR2；紧密连接蛋白；血浆 LPS ↓</td><td>Everard 2013；Plovier 2017；Chelakkot 2018</td><td>降低低度炎症，改善脂肪组织功能</td><td>较强（动物）</td></tr><tr><td><strong>GLP-1—棕色脂肪产热</strong></td><td>P9–ICAM-2–IL-6–GLP-1；BAT UCP1 ↑</td><td>Yoon 2021</td><td>增加能量消耗、抑制食欲（推断）</td><td>较强（动物/体外）</td></tr><tr><td><strong>脂肪组织免疫</strong></td><td>巨噬细胞浸润 ↓；炎症因子 ↓</td><td>Everard 2013；Schneeberger 2015</td><td>改善脂肪组织胰岛素敏感性</td><td>中等（动物）</td></tr><tr><td><strong>肠道能量吸收</strong></td><td>尿液代谢组；肠上皮能量转运</td><td>Plovier 2017</td><td>可能减少能量摄取</td><td>中等（动物）</td></tr><tr><td><strong>细胞外囊泡</strong></td><td>AmEV；occludin ↑；肠通透性 ↓</td><td>Chelakkot 2018</td><td>屏障保护，间接减脂</td><td>中等（动物/细胞）</td></tr><tr><td><strong>微生物代谢物</strong></td><td>丙酸、乙酸；胆汁酸–FXR/TGR5</td><td>多项背景研究</td><td>影响能量与食欲</td><td>较弱/推断</td></tr><tr><td><strong>免疫调节</strong></td><td>IL-6（P9 通路）；其他免疫细胞</td><td>Yoon 2021；背景研究</td><td>机制复杂，方向依赖情境</td><td>弱–中</td></tr></tbody></table></div></section>
+<p><strong>Yoon 2021（<em>Nature Microbiology</em>）</strong> 是机制研究的关键突破：AKK 分泌的 <strong>84 kDa 蛋白 P9</strong> 可单独诱导 GLP-1 分泌与棕色脂肪产热，并通过 <strong>ICAM-2</strong> 受体发挥作用；IL-6 缺陷会削弱该效应。这为“AKK→GLP-1→能量消耗”提供了直接的分子桥梁，也解释了为何 AKK 的效应可能与 GLP-1 受体激动剂存在部分通路重叠。</p>
+<p><strong>Chelakkot 2018（<em>Experimental &amp; Molecular Medicine</em>）</strong> 则证明 AKK 来源的<strong>细胞外囊泡（AmEV）<strong>可增强紧密连接、降低肠通透性，并在高脂饮食糖尿病小鼠中</strong>减少体重增长、改善糖耐量</strong>。这意味着“无菌体”的囊泡/后生元制剂也可能部分复现效应。</p>
+<h3>4.3 动物 Meta 分析与系统综述</h3>
+<ul>
+<li><strong>Liu 2024（<em>Nutrients</em>）动物 Meta 分析（15 项研究）：</strong> AKK 补充使<strong>体重增长降低 10.4%</strong>、空腹血糖降低 21.2%、糖耐量改善 22.1%、血胰岛素升高 26.9%；但<strong>异质性显著</strong>，提示菌株、剂量、疗程、动物模型与饲料背景均影响效应。</li>
+<li><strong>Roshanravan 2023（<em>Archives of Physiology and Biochemistry</em>）系统综述（15 项人体+动物研究）：</strong> 支持 AKK 作为肥胖及代谢并发症的潜在干预手段，但作者明确指出<strong>仍需未来临床试验验证</strong>。</li>
+</ul>
+<h3>4.4 一个容易被忽略的反向证据</h3>
+<p><strong>Chevalier 2015（<em>Cell</em>）</strong> 的冷暴露实验提供了重要的“反向信号”：</p>
+<ul>
+<li>冷适应菌群移植可促进白色脂肪棕色化、增加能量消耗与脂肪丢失；</li>
+<li>在冷暴露过程中，<strong>AKK 是下调最明显的菌种之一</strong>；</li>
+<li>将 AKK 与冷菌群<strong>共同移植，反而削弱了</strong>冷诱导的脂肪棕色化与体重下降效应。</li>
+</ul>
+<p><strong>解读：</strong> 这提示 AKK 的效应具有<strong>情境依赖性</strong>，并非在所有生理状态下都“越多的 AKK 越好”。在能量动员/产热需求高的情境下，AKK 可能扮演“限制过度能量消耗”的角色。这一发现对“AKK 普遍促进减脂”的简单叙事构成了必要的修正。</p>
+<h3>4.5 药物混杂：二甲双胍</h3>
+<p><strong>Shin 2014（<em>Gut</em>）</strong> 显示，二甲双胍可增加 <em>Akkermansia</em> spp. 丰度并改善高脂饮食小鼠的糖代谢。这带来一个重要的解释学问题：在 2 型糖尿病人群中观察到的“AKK 高 = 代谢好”，可能部分反映的是<strong>二甲双胍暴露</strong>而非 AKK 本身的因果效应。观察性研究若未充分校正降糖药物，容易高估关联。</p>
+<hr>
+<h2>5. 主要主题与共识</h2>
+<h3>5.1 主题一：丰度—肥胖负相关是最稳固的发现</h3>
+<p>多项独立队列、病例对照研究与宏基因组 Meta 分析一致显示：肥胖、2 型糖尿病、代谢综合征人群的粪便 AKK 丰度低于健康对照。这一关联在不同地理区域、不同测序平台与不同人群中均可重复，是本领域<strong>证据一致性最高</strong>的部分。</p>
+<p>但必须强调：<strong>关联不等于因果</strong>。减重本身会改变 AKK 丰度（Dao 2016 中热量限制后丰度下降），二甲双胍等药物也会提高 AKK 丰度（Shin 2014）。因此，“AKK 低”既可能是肥胖的原因，也可能是肥胖的结果，或两者共同的第三因素所致。</p>
+<h3>5.2 主题二：代谢改善证据强于减重证据</h3>
+<p>若将结局分为“体重/脂肪量”与“代谢指标”两类，证据强度明显不对称：</p>
+<ul>
+<li><strong>代谢指标：</strong> 胰岛素敏感性、胰岛素血症、总胆固醇、肝脏炎症标志物在多项 RCT 中显示改善；GLP-1 分泌在 Suenaert 2026 的探索性分析中显著升高。</li>
+<li><strong>体重/脂肪量：</strong> 总体多为阴性或边缘显著；仅在低基线亚组或减重维持设计中出现显著效应。</li>
+</ul>
+<p><strong>判断：</strong> AKK 更像一个<strong>代谢调节因子</strong>，而非强效的<strong>能量平衡干预</strong>。将其宣传为“减肥菌”在证据上是不对称的。</p>
+<h3>5.3 主题三：减重效应呈“小效应、高异质、基线依赖”</h3>
+<p>四项以体重/代谢为终点的人体 RCT 的共同特征是：</p>
+<ol>
+<li><strong>效应量小：</strong> 体重差异多在 1–3 kg 量级，脂肪量差异多在 1–2 kg 量级；</li>
+<li><strong>异质性高：</strong> 菌株（MucT、AKK-WST01、HB05）、制剂（活菌/巴氏杀菌/后生元）、剂量（10¹⁰ vs 3×10¹⁰ 细胞/日）、疗程（3–6 个月）、人群（超重/肥胖、T2D、MetS）均不同；</li>
+<li><strong>基线依赖：</strong> Zhang 2025 与 Suenaert 2026 均显示，低基线 AKK 者的应答更明显。</li>
+</ol>
+<p>这三者共同决定了：<strong>不能用单一效应量概括 AKK 的减重作用</strong>，也不能将小样本亚组结果直接转化为临床推荐。</p>
+<h3>5.4 主题四：机制多元且相互交织</h3>
+<p>AKK 的减脂相关机制并非单一路径，而是至少五条通路的叠加：</p>
+<ol>
+<li><strong>肠屏障—代谢内毒素轴：</strong> 减少 LPS 易位与低度炎症；</li>
+<li><strong>Amuc_1100–TLR2 轴：</strong> 改善屏障与免疫；</li>
+<li><strong>P9–ICAM-2–GLP-1–BAT 轴：</strong> 增加产热与能量消耗；</li>
+<li><strong>细胞外囊泡轴：</strong> 调节紧密连接；</li>
+<li><strong>微生物代谢物轴：</strong> 丙酸、乙酸、胆汁酸等。</li>
+</ol>
+<p>这种“多通路、低幅度”的特征，既解释了为何动物效应显著而人体效应温和，也提示<strong>单一分子拟态（如仅用 Amuc_1100 或 P9）可能只能复现部分效应</strong>。Cani 与 de Vos 早在 2017 年即将其列为“下一代有益微生物”的代表[22]，但当时的人体证据远少于今天；这一概念的市场化速度，明显快于其人体疗效证据的积累。</p>
+<h3>5.5 主题五：制剂形态决定效应</h3>
+<section class="table-block" data-file="11.md" aria-label="表格 11"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 11">复制表格</button><button type="button" data-download="table" aria-label="下载表格 11">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 11内容"><table><thead><tr><th scope="col">制剂形态</th><th scope="col">代表产品/研究</th><th scope="col">优势</th><th scope="col">局限</th></tr></thead><tbody><tr><td>活菌</td><td>Depommier 2019（活菌臂）</td><td>生物学完整性</td><td>氧敏感、货架期短、批次一致性难</td></tr><tr><td>巴氏杀菌菌体</td><td>MucT（Mount 2026；Suenaert 2026）</td><td>稳定性好、可规模化、安全性好</td><td>失去活菌代谢活性，依赖保留的蛋白/结构成分</td></tr><tr><td>未明确的菌体/后生元制剂</td><td>AKK-WST01（Zhang 2025；摘要未明确活菌比例）</td><td>临床信号存在</td><td>制剂信息报告不足，难以跨研究比较</td></tr><tr><td>后生元/蛋白</td><td>Amuc_1100（Plovier 2017）；P9（Yoon 2021）</td><td>机制明确、质量可控</td><td>仅复现部分效应，需明确剂量与递送</td></tr><tr><td>细胞外囊泡</td><td>AmEV（Chelakkot 2018）</td><td>屏障保护、无活菌风险</td><td>生产工艺与标准化难度高</td></tr></tbody></table></div></section>
+<p><strong>判断：</strong> “AKK”不是一个单一产品概念。不同制剂的效应不能互相外推；未来的临床试验必须明确报告<strong>菌株、制剂、剂量、活菌比例与培养条件</strong>。</p>
+<h3>5.6 主题六：安全性与监管框架已初步建立</h3>
+<ul>
+<li><strong>短期安全性：</strong> Depommier 2019、Mount 2026、Suenaert 2026 均未报告治疗相关严重不良事件；轻度胃肠道不适是益生菌/后生元试验中常见的不良事件，但本报告所引摘要未逐项列出其发生率。</li>
+<li><strong>监管：</strong> 欧洲食品安全局（EFSA）于 2021 年发布巴氏杀菌 AKK 作为新型食品的安全评估意见；欧盟委员会 2022 年通过实施条例（EU）2022/168，批准其作为新型食品用于食品补充剂，并设定使用条件与标签要求。</li>
+<li><strong>边界：</strong> 监管批准的是<strong>安全性</strong>，不是<strong>减重功效</strong>。食品补充剂的合法上市不等于其减脂疗效获得证实。</li>
+</ul>
+<h3>5.7 共识程度汇总</h3>
+<section class="table-block" data-file="12.md" aria-label="表格 12"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 12">复制表格</button><button type="button" data-download="table" aria-label="下载表格 12">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 12内容"><table><thead><tr><th scope="col">命题</th><th scope="col">共识程度</th><th scope="col">说明</th></tr></thead><tbody><tr><td>肥胖/T2D/MetS 人群 AKK 丰度降低</td><td><strong>强共识</strong></td><td>多队列、多平台重复验证</td></tr><tr><td>AKK 补充可改善动物模型的肥胖与代谢</td><td><strong>强共识</strong></td><td>多实验室、多制剂一致</td></tr><tr><td>巴氏杀菌 AKK 短期安全</td><td><strong>共识</strong></td><td>多项 RCT 与监管评估支持</td></tr><tr><td>AKK 补充可显著降低人体体重/脂肪量</td><td><strong>无共识</strong></td><td>总体阴性或边缘显著</td></tr><tr><td>疗效依赖基线 AKK 丰度</td><td><strong>新兴共识（假设级）</strong></td><td>两项 RCT 亚组一致，但未预设、未重复</td></tr><tr><td>减重维持是 AKK 最有前景的应用</td><td><strong>初步共识</strong></td><td>在本报告纳入范围内，仅 1 项以体重维持为主要终点的 RCT</td></tr><tr><td>具体分子机制</td><td><strong>部分共识</strong></td><td>多条通路，人体验证不足</td></tr></tbody></table></div></section>
+<hr>
+<h2>6. 争议与不确定性</h2>
+<h3>6.1 因果还是标志物？</h3>
+<p>这是本领域最根本的争议。支持“因果”的证据主要来自动物模型：无菌鼠定植、活菌灌胃、Amuc_1100/P9 纯化蛋白均可产生表型。支持“标志物”的证据则来自人体：补充 AKK 后体重变化有限，而减重本身会改变 AKK 丰度。</p>
+<p><strong>当前判断：</strong> AKK 更可能是<strong>代谢健康的整合性标志物</strong>，同时在特定人群（低基线、代谢紊乱）中具有一定的<strong>因果贡献</strong>。二者并不互斥，但“补充 AKK 就能减肥”的强因果叙事缺乏人体确证。</p>
+<h3>6.2 减重效应是否独立于热量限制？</h3>
+<p>Mount 2026 的设计对此做了较好的控制：所有受试者先经历 8 周低能量饮食，随后在<strong>自由饮食</strong>条件下补充 AKK，结果减少了体重反弹。<strong>【推断】</strong> 这提示 AKK 的效应可能不完全依赖于持续热量限制，但也不能排除其对食欲、食物奖赏或能量吸收的间接影响。</p>
+<p>Depommier 2019 与 Zhang 2025 未对饮食摄入做严格标准化，残留混杂难以排除。</p>
+<h3>6.3 基线依赖：精准医学还是事后亚组？</h3>
+<p>Zhang 2025 与 Suenaert 2026 均报告低基线 AKK 者获益更明显。这一发现具有很高的转化价值——它意味着 AKK 可能适合作为<strong>微生物组指导的精准补充</strong>。但两项研究的亚组分析均为<strong>探索性、未预设、未校正多重比较</strong>，且样本量小。</p>
+<p><strong>需进一步验证的假设：</strong> 基线 AKK 丰度能否作为可推广的疗效预测标志物？其检测方法、切点、稳定性与成本效益尚未确立。</p>
+<h3>6.4 菌株、制剂与剂量的异质性</h3>
+<p>不同研究使用的菌株与制剂差异巨大：</p>
+<ul>
+<li><strong>MucT</strong>（A-Mansia Biotech）：巴氏杀菌，30–34×10⁹ 细胞/日；</li>
+<li><strong>AKK-WST01</strong>：12 周，剂量未在摘要中统一；</li>
+<li><strong>HB05</strong>：来源于健康韩国女性母乳，巴氏杀菌后生元，1.0×10¹⁰ 细胞/日；</li>
+<li><strong>Amuc_1100</strong> 与 <strong>P9</strong>：纯化蛋白，剂量与递送方式各异；</li>
+<li><strong>AmEV</strong>：细胞外囊泡，尚无人体剂量数据。</li>
+</ul>
+<p><strong>判断：</strong> 这些产品在生物学上并不等价。将不同研究合并为“AKK 的效应”会掩盖真实的异质性，也是当前 Meta 分析难以得出稳定结论的主要原因。</p>
+<h3>6.5 活菌是否必要？</h3>
+<ul>
+<li><strong>Everard 2013：</strong> 热灭活菌体无效，提示需要活菌。</li>
+<li><strong>Plovier 2017：</strong> 巴氏杀菌菌体<strong>优于</strong>活菌，且 Amuc_1100 可部分复现效应。</li>
+</ul>
+<p><strong>调和解释：</strong> 两项研究的“灭活”方式不同（热灭活 vs 巴氏杀菌），对热敏感蛋白（如 Amuc_1100）的保留程度不同；此外，结局指标与动物模型也存在差异。当前更合理的表述是：<strong>AKK 的效应不完全依赖活菌，但依赖特定菌体成分与制剂的完整性</strong>。</p>
+<h3>6.6 情境依赖与反向证据</h3>
+<p>Chevalier 2015 的冷暴露实验显示，AKK 在冷适应中下调，且共移植 AKK 会削弱冷诱导的脂肪棕色化。这提示 AKK 可能在某些情境下<strong>限制过度产热/能量消耗</strong>，与“AKK 促进减脂”的线性叙事相反。</p>
+<p><strong>判断：</strong> AKK 的效应是<strong>状态依赖</strong>的。在能量过剩、低度炎症、肠屏障受损的肥胖状态，AKK 可能有益；在能量动员需求高的状态，其作用可能不同。这一复杂性尚未被人体研究充分覆盖。</p>
+<h3>6.7 潜在促炎与高浓度风险</h3>
+<p>Rojas 与 González 2026 的综述指出：AKK 的精确机制尚未完全阐明，<strong>特定条件或高浓度下可能存在促炎效应</strong>。这与“益生菌天然安全”的直觉相反，提示：</p>
+<ul>
+<li>剂量并非越高越好；</li>
+<li>免疫抑制、危重症、肠屏障严重受损人群需谨慎；</li>
+<li>长期安全性数据仍不足。</li>
+</ul>
+<h3>6.8 方法学局限</h3>
+<section class="table-block" data-file="13.md" aria-label="表格 13"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 13">复制表格</button><button type="button" data-download="table" aria-label="下载表格 13">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 13内容"><table><thead><tr><th scope="col">局限</th><th scope="col">具体表现</th><th scope="col">影响</th></tr></thead><tbody><tr><td>样本量小</td><td>RCT 完成样本 32–142 例</td><td>把握度不足，易出现假阴性/假阳性</td></tr><tr><td>随访短</td><td>3–6 个月为主</td><td>无法评估长期体重维持与安全性</td></tr><tr><td>替代终点</td><td>胰岛素敏感性、血脂、GLP-1</td><td>与硬终点（糖尿病、心血管事件）距离远</td></tr><tr><td>亚组分析</td><td>未预设、未校正</td><td>阳性结果可能是偶然</td></tr><tr><td>多重比较</td><td>多结局、多时间点</td><td>增加 I 类错误风险</td></tr><tr><td>发表偏倚</td><td>阴性研究不易发表</td><td>可能高估效应</td></tr><tr><td>产业资助</td><td>多项 RCT 由企业参与</td><td>需独立重复验证</td></tr><tr><td>人群单一</td><td>以欧美、东亚成人为主</td><td>外推至儿童、孕妇、老年人受限</td></tr></tbody></table></div></section>
+<h3>6.9 商业宣传与证据强度的错位</h3>
+<p>目前市场上已出现以 AKK 为卖点的食品补充剂与“后生元”产品。监管批准（EU 2022/168）仅涵盖<strong>安全性</strong>与<strong>使用条件</strong>，并不等同于<strong>减重功效</strong>的认可。将监管许可（如 EFSA 新型食品授权，或任何“GRAS”类认定）解读为“证实减肥有效”，属于对监管证据的误读。</p>
+<p><strong>判断：</strong> 在向公众或患者传达时，应明确区分“安全可用”“机制合理”“人体减重有效”三个层级，避免将前两者等同于第三者。</p>
+<hr>
+<h2>7. 研究空白与优先研究方向</h2>
+<p>现有证据的最大问题不是“没有信号”，而是<strong>信号存在但未被稳健地确证与量化</strong>。以下十项空白按转化优先级排序：</p>
+<section class="table-block" data-file="14.md" aria-label="表格 14"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 14">复制表格</button><button type="button" data-download="table" aria-label="下载表格 14">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 14内容"><table><thead><tr><th scope="col">优先级</th><th scope="col">研究空白</th><th scope="col">现状</th><th scope="col">建议设计</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>以体重/脂肪量为主要终点、足够把握度的 RCT</td><td>现有 RCT 完成样本 32–142 例，随访 3–6 个月</td><td>多中心、N≥300、12–24 个月、DXA/MRI 测脂肪量</td></tr><tr><td><strong>2</strong></td><td>基线 AKK 分层的前瞻性验证</td><td>仅事后亚组分析</td><td>预设低/高基线分层；标准化 qPCR 与宏基因组检测</td></tr><tr><td><strong>3</strong></td><td>制剂头对头比较</td><td>不同菌株/制剂不可比</td><td>活菌 vs 巴氏杀菌 vs Amuc_1100 vs P9 vs AmEV</td></tr><tr><td><strong>4</strong></td><td>剂量-反应关系</td><td>10¹⁰ vs 3×10¹⁰ 细胞/日，缺乏系统比较</td><td>多剂量平行 RCT</td></tr><tr><td><strong>5</strong></td><td>人体机制验证</td><td>以动物/体外为主</td><td>肠屏障（LPS、zonulin）、GLP-1、BAT PET-CT、胆汁酸、SCFA</td></tr><tr><td><strong>6</strong></td><td>与 GLP-1 受体激动剂/生活方式/减重手术的联合</td><td>几乎空白</td><td>AKK + GLP-1 RA 维持期；术后体重维持</td></tr><tr><td><strong>7</strong></td><td>硬终点</td><td>均为替代终点</td><td>体重反弹、T2D 发生、心血管事件、全因死亡</td></tr><tr><td><strong>8</strong></td><td>特殊人群安全性</td><td>数据不足</td><td>免疫抑制、IBD、孕妇、儿童、老年人</td></tr><tr><td><strong>9</strong></td><td>应答生物标志物</td><td>未标准化</td><td>菌株基因组、代谢组、免疫表型、基线丰度组合</td></tr><tr><td><strong>10</strong></td><td>报告规范</td><td>菌株/剂量/制剂报告不一致</td><td>CONSORT 益生菌扩展（2010）</td></tr></tbody></table></div></section>
+<p><strong>方法学建议（针对拟开展研究者）：</strong></p>
+<ol>
+<li><strong>不要再用“AKK vs 安慰剂”的笼统设计</strong>，而应明确菌株、制剂、剂量与活菌比例；</li>
+<li><strong>预设基线分层</strong>，将低基线人群作为关键亚组，并预留交互作用检验的把握度；</li>
+<li><strong>主要终点选择脂肪量而非体重</strong>，因为体重受水分、肌肉、糖原影响；</li>
+<li><strong>延长随访至 ≥12 个月</strong>，覆盖体重反弹的关键窗口；</li>
+<li><strong>设置活性成分去除的对照</strong>（如修饰菌株/热灭活对照），以区分特异性效应与非特异性效应；</li>
+<li><strong>独立重复</strong>，尤其是产业界资助的阳性试验。</li>
+</ol>
+<hr>
+<h2>8. 对“AKK 对减脂/减肥重要性”的分层判断</h2>
+<p>“重要性”不是一个单一维度。将不同层面的问题混为一谈，是本领域最常见的传播误区。建议按以下五个层面分别判断：</p>
+<section class="table-block" data-file="15.md" aria-label="表格 15"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 15">复制表格</button><button type="button" data-download="table" aria-label="下载表格 15">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 15内容"><table><thead><tr><th scope="col">层面</th><th scope="col">重要性</th><th scope="col">理由</th><th scope="col">证据强度</th></tr></thead><tbody><tr><td><strong>作为肥胖/代谢状态的生物标志物</strong></td><td><strong>高</strong></td><td>丰度降低在肥胖、T2D、MetS 中高度可重复</td><td>观察性证据一致</td></tr><tr><td><strong>作为机制研究与药物靶点</strong></td><td><strong>高</strong></td><td>屏障、免疫、GLP-1/BAT 多通路，分子实体明确（Amuc_1100、P9）</td><td>临床前证据强</td></tr><tr><td><strong>作为减脂/减重干预</strong></td><td><strong>中等偏弱</strong></td><td>人体总体效应小、异质、基线依赖；本报告纳入的四项 RCT 均未在总体人群中显示显著的主动减重效应（Mount 2026 的显著效应为减少体重反弹）</td><td>低–中等</td></tr><tr><td><strong>作为减重维持策略</strong></td><td><strong>中等（最有前景）</strong></td><td>Mount 2026 显示减少反弹，符合减重领域未满足需求</td><td>中等（单项 RCT）</td></tr><tr><td><strong>作为公共卫生/商业宣称</strong></td><td><strong>需高度谨慎</strong></td><td>监管批准仅涉安全性；功效宣称超出证据</td><td>证据不足</td></tr></tbody></table></div></section>
+<h3>8.1 对临床医生的建议</h3>
+<ul>
+<li>不应将 AKK 补充作为超重/肥胖的<strong>一线治疗</strong>或<strong>药物替代</strong>；</li>
+<li>若患者自行使用，应告知：短期安全性尚可，但<strong>减重疗效证据有限</strong>，且不同产品差异大；</li>
+<li>继续强调<strong>能量赤字、运动、行为干预</strong>以及必要时<strong>循证减重药物/手术</strong>的核心地位；</li>
+<li>对二甲双胍治疗者，AKK 丰度升高可能是药物效应，不应据此判断“肠道更健康”。</li>
+</ul>
+<h3>8.2 对研究者的建议</h3>
+<ul>
+<li>AKK 是<strong>值得研究</strong>的靶点，但应避免重复“小样本、短随访、总体人群”的设计；</li>
+<li>最有价值的科学问题不是“AKK 能不能减肥”，而是：
+<ol>
+<li><strong>谁</strong>（低基线？特定菌群结构？特定代谢表型？）能获益？</li>
+<li><strong>哪种制剂</strong>（活菌/巴氏杀菌/蛋白/EV）在<strong>哪个环节</strong>（摄入、屏障、GLP-1、产热）起作用？</li>
+<li>效应能否<strong>独立于热量限制</strong>并<strong>长期维持</strong>？</li>
+</ol>
+</li>
+</ul>
+<h3>8.3 对患者与公众的建议</h3>
+<ul>
+<li>AKK 不是“减肥神药”，目前的人体证据不支持其作为独立减重手段；</li>
+<li>若考虑使用，应选择<strong>成分与剂量标注清晰</strong>、有<strong>人体安全性数据</strong>的产品；</li>
+<li>不应因使用 AKK 而延迟或放弃有明确证据的减重治疗；</li>
+<li>免疫抑制、危重症、炎症性肠病活动期、孕期人群应避免自行使用。</li>
+</ul>
+<h3>8.4 一句话定位</h3>
+<blockquote>
+<p><strong>AKK 是一个“机制上很重要、关联上很一致、干预上尚未成熟”的靶点。它最重要的当前价值，是帮助我们理解肠道菌群如何调节能量平衡与代谢健康；它最有前景的临床应用，是减重后的体重维持与低基线人群的精准补充，而不是替代生活方式或减重药物。</strong></p>
+</blockquote>
+<hr>
+<h2>9. 结构化参考文献</h2>
+<blockquote>
+<p><strong>说明：</strong> 以下 24 条按正文引用顺序编号；被引次数来自 OpenAlex（截至 2026-11-14），为动态指标，仅用于反映学术影响力，不代表证据质量。证据类型标签为本报告自定义。</p>
+</blockquote>
+<p><strong>人体随机对照试验</strong></p>
+<p class="paper-reference">[1] Depommier C, Everard A, Druart C, Plovier H, Van Hul M, Vieira-Silva S, et al. Supplementation with <em>Akkermansia muciniphila</em> in overweight and obese human volunteers: a proof-of-concept exploratory study. <em>Nature Medicine.</em> 2019;25(7):1096–1103. doi:10.1038/s41591-019-0495-2. <strong>【人体 RCT｜N=32 完成｜被引 2,511】</strong></p>
+<p class="paper-reference">[2] Zhang Y, Liu R, Chen Y, Cao Z, Liu C, Bao R, et al. <em>Akkermansia muciniphila</em> supplementation in patients with overweight/obese type 2 diabetes: efficacy depends on its baseline levels in the gut. <em>Cell Metabolism.</em> 2025;37(3):592–605.e6. doi:10.1016/j.cmet.2024.12.010. <strong>【人体 RCT｜N=58｜被引 191】</strong></p>
+<p class="paper-reference">[3] Mount S, Canfora EE, Jocken JW, Umanets A, Hul G, Coenjaerds M, et al. Pasteurized <em>Akkermansia muciniphila</em> MucT for weight loss maintenance in people with overweight and obesity: a controlled randomized trial. <em>Nature Medicine.</em> 2026;32(6):2107–2116. doi:10.1038/s41591-026-04394-7. <strong>【人体 RCT｜N=90｜被引 30】</strong></p>
+<p class="paper-reference">[4] Suenaert P, Segers A, Rymenans L, Devroye H, Moll JM, Cani PD. Effect of pasteurized <em>Akkermansia muciniphila</em> MucT on insulin sensitivity, body composition, and GLP-1 production in subjects with metabolic syndrome: impact of low baseline gut <em>Akkermansia</em> levels. <em>Gut Microbes.</em> 2026;18(1):2690689. doi:10.1080/19490976.2026.2690689. <strong>【人体 RCT｜N=142｜被引 7】</strong></p>
+<p><strong>人体观察性与二次分析</strong></p>
+<p class="paper-reference">[5] Dao MC, Everard A, Aron-Wisnewsky J, Sokolovska N, Prifti E, Verger EO, et al. <em>Akkermansia muciniphila</em> and improved metabolic health during a dietary intervention in obesity: relationship with gut microbiome richness and ecology. <em>Gut.</em> 2016;65(3):426–436. doi:10.1136/gutjnl-2014-308778. <strong>【前瞻性干预队列｜N=49｜被引 2,035】</strong></p>
+<p class="paper-reference">[6] Frugé AD, Van der Pol W, Rogers LQ, Morrow CD, Tsuruta Y, Demark-Wahnefried W. Fecal <em>Akkermansia muciniphila</em> is associated with body composition and microbiota diversity in overweight and obese women with breast cancer participating in a presurgical weight loss trial. <em>Journal of the Academy of Nutrition and Dietetics.</em> 2020;120(4):650–659. doi:10.1016/j.jand.2018.08.164. <strong>【RCT 二次分析｜N=32｜被引 100】</strong></p>
+<p><strong>临床前与机制研究</strong></p>
+<p class="paper-reference">[7] Everard A, Belzer C, Geurts L, Ouwerkerk JP, Druart C, Bindels LB, et al. Cross-talk between <em>Akkermansia muciniphila</em> and intestinal epithelium controls diet-induced obesity. <em>Proceedings of the National Academy of Sciences of the USA.</em> 2013;110(22):9066–9071. doi:10.1073/pnas.1219451110. <strong>【动物/机制｜被引 4,689】</strong></p>
+<p class="paper-reference">[8] Plovier H, Everard A, Druart C, Depommier C, Van Hul M, Geurts L, et al. A purified membrane protein from <em>Akkermansia muciniphila</em> or the pasteurized bacterium improves metabolism in obese and diabetic mice. <em>Nature Medicine.</em> 2017;23(1):107–113. doi:10.1038/nm.4236. <strong>【动物/机制｜被引 2,319】</strong></p>
+<p class="paper-reference">[9] Yoon HS, Cho CH, Yun MS, Jang SJ, You HJ, Kim JH, et al. <em>Akkermansia muciniphila</em> secretes a glucagon-like peptide-1-inducing protein that improves glucose homeostasis and ameliorates metabolic disease in mice. <em>Nature Microbiology.</em> 2021;6(5):563–573. doi:10.1038/s41564-021-00880-5. <strong>【动物/机制｜被引 649】</strong></p>
+<p class="paper-reference">[10] Chelakkot C, Choi Y, Kim DK, Park HT, Ghim J, Kwon Y, et al. <em>Akkermansia muciniphila</em>-derived extracellular vesicles influence gut permeability through the regulation of tight junctions. <em>Experimental &amp; Molecular Medicine.</em> 2018;50(2):e450. doi:10.1038/emm.2017.282. <strong>【动物/细胞｜被引 892】</strong></p>
+<p class="paper-reference">[11] Schneeberger M, Everard A, Gómez-Valadés AG, Matamoros S, Ramírez S, Delzenne NM, et al. <em>Akkermansia muciniphila</em> inversely correlates with the onset of inflammation, altered adipose tissue metabolism and metabolic disorders during obesity in mice. <em>Scientific Reports.</em> 2015;5:16643. doi:10.1038/srep16643. <strong>【动物/观察｜被引 823】</strong></p>
+<p class="paper-reference">[12] Chevalier C, Stojanović O, Colin DJ, Suarez-Zamorano N, Tarallo V, Veyrat-Durebex C, et al. Gut microbiota orchestrates energy homeostasis during cold. <em>Cell.</em> 2015;163(6):1360–1374. doi:10.1016/j.cell.2015.11.004. <strong>【动物/机制｜反向证据｜被引 847】</strong></p>
+<p class="paper-reference">[13] Liu E, Ji X, Zhou K. <em>Akkermansia muciniphila</em> for the prevention of type 2 diabetes and obesity: a meta-analysis of animal studies. <em>Nutrients.</em> 2024;16(20):3440. doi:10.3390/nu16203440. <strong>【动物 Meta 分析｜15 项研究｜被引 39】</strong></p>
+<p class="paper-reference">[14] Roshanravan N, Bastani S, Tutunchi H, Kafil B, Nikpayam O, Mesri Alamdari N, et al. A comprehensive systematic review of the effectiveness of <em>Akkermansia muciniphila</em>, a member of the gut microbiome, for the management of obesity and associated metabolic disorders. <em>Archives of Physiology and Biochemistry.</em> 2023;129(3):741–751. doi:10.1080/13813455.2021.1871760. <strong>【系统综述｜15 项研究】</strong></p>
+<p><strong>肥胖宏基因组与大样本关联</strong></p>
+<p class="paper-reference">[15] Hu X, Yu C, He Y, Zhu S, Wang S, Xu Z, et al. Integrative metagenomic analysis reveals distinct gut microbial signatures related to obesity. <em>BMC Microbiology.</em> 2024;24(1):119. doi:10.1186/s12866-024-03278-5. <strong>【宏基因组 Meta 分析｜1,351 份｜被引 64】</strong></p>
+<p class="paper-reference">[16] Chanda D, De D. Meta-analysis reveals obesity associated gut microbial alteration patterns and reproducible contributors of functional shift. <em>Gut Microbes.</em> 2024;16(1):2304900. doi:10.1080/19490976.2024.2304900. <strong>【宏基因组 Meta 分析｜3,329 份｜被引 122】</strong></p>
+<p><strong>背景、综述与分类学</strong></p>
+<p class="paper-reference">[17] Derrien M, Vaughan EE, Plugge CM, de Vos WM. <em>Akkermansia muciniphila</em> gen. nov., sp. nov., a human intestinal mucin-degrading bacterium. <em>International Journal of Systematic and Evolutionary Microbiology.</em> 2004;54(Pt 5):1469–1476. doi:10.1099/ijs.0.02873-0. <strong>【分类学｜被引 2,202】</strong></p>
+<p class="paper-reference">[18] Cani PD, Depommier C, Derrien M, Everard A, de Vos WM. <em>Akkermansia muciniphila</em>: paradigm for next-generation beneficial microorganisms. <em>Nature Reviews Gastroenterology &amp; Hepatology.</em> 2022;19(10):625–637. doi:10.1038/s41575-022-00631-9. <strong>【叙述性综述｜被引 1,272】</strong></p>
+<p class="paper-reference">[19] Rojas OC, González GM. The role of <em>Akkermansia muciniphila</em> in obesity: benefit or harm? <em>Probiotics and Antimicrobial Proteins.</em> 2026 Aug 24. doi:10.1007/s12602-026-11144-1. <strong>【叙述性综述｜争议评估｜被引 0】</strong></p>
+<p class="paper-reference">[20] Kang CH, Jung ES, Jung SJ, Han YH, Chae SW, Jeong DY, et al. Pasteurized <em>Akkermansia muciniphila</em> HB05 (HB05P) improves muscle strength and function: a 12-week, randomized, double-blind, placebo-controlled clinical trial. <em>Nutrients.</em> 2024;16(23):4037. doi:10.3390/nu16234037. <strong>【人体 RCT｜N=100｜肌肉功能结局｜被引 42】</strong></p>
+<p><strong>补充引用</strong></p>
+<p class="paper-reference">[21] Shin NR, Lee JC, Lee HY, Kim MS, Whon TW, Lee MS, et al. An increase in the <em>Akkermansia</em> spp. population induced by metformin treatment improves glucose homeostasis in diet-induced obese mice. <em>Gut.</em> 2014;63(5):727–735. doi:10.1136/gutjnl-2012-303839. <strong>【动物/药物混杂｜被引 1,591】</strong></p>
+<p class="paper-reference">[22] Cani PD, de Vos WM. Next-generation beneficial microbes: the case of <em>Akkermansia muciniphila</em>. <em>Frontiers in Microbiology.</em> 2017;8:1765. doi:10.3389/fmicb.2017.01765. <strong>【叙述性综述｜被引 1,106】</strong></p>
+<p><strong>监管文件</strong></p>
+<p>[23] EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA). Safety of pasteurised <em>Akkermansia muciniphila</em> as a novel food pursuant to Regulation (EU) 2015/2283. <em>EFSA Journal.</em> 2021;19(9):6780.</p>
+<p>[24] Commission Implementing Regulation (EU) 2022/168 of 8 February 2022 authorising the placing on the market of pasteurised <em>Akkermansia muciniphila</em> as a novel food under Regulation (EU) 2015/2283 and amending Implementing Regulation (EU) 2017/2470. <em>Official Journal of the European Union.</em> 2022.</p>
+<hr>
+<h2>10. 检索局限性与声明</h2>
+<ol>
+<li><strong>非系统评价：</strong> 本报告为快速主题综述，未进行双人独立筛选、未制作 PRISMA 流程图、未使用 RoB 2/ROBINS-I 进行偏倚风险评估、未进行 GRADE 分级。因此，不应将本报告视为系统评价或临床指南。</li>
+<li><strong>数据库覆盖有限：</strong> 仅检索 PubMed 与 OpenAlex，未系统检索 Embase、Cochrane Library、Web of Science、CNKI、万方、维普；可能存在漏检，尤其是中文文献与灰色文献。</li>
+<li><strong>语言偏倚：</strong> 以英文文献为主，中文研究覆盖不足。</li>
+<li><strong>信息提取层级：</strong> 部分研究仅基于摘要提取，未逐篇核对全文；关键数值（样本量、P 值、效应量）虽已尽量核对，仍建议在引用前查阅原文。</li>
+<li><strong>引用计数：</strong> OpenAlex 被引次数为动态指标，且受数据库覆盖、发表时间与领域规模影响；2026 年新发表论文的被引次数天然偏低，不能据此判断其学术价值。</li>
+<li><strong>证据外推：</strong> 动物与机制研究的结果不能直接外推至人体；人体 RCT 的亚组结果不能直接转化为临床推荐。</li>
+<li><strong>利益冲突：</strong> 本报告未接受任何企业资助；部分被引用研究由相关企业资助或参与，已在正文中提示。</li>
+<li><strong>非医疗建议：</strong> 本报告仅用于科研与学术目的，不构成个体化诊疗、营养或减重建议。患者应在医生或注册营养师指导下制定减重方案。</li>
+</ol>
+<hr>
+<h2>附：随附文件</h2>
+<section class="table-block" data-file="16.md" aria-label="表格 16"><div class="block-tools"><button type="button" data-copy="table" aria-label="复制表格 16">复制表格</button><button type="button" data-download="table" aria-label="下载表格 16">下载 Markdown</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="表格 16内容"><table><thead><tr><th scope="col">文件</th><th scope="col">内容</th></tr></thead><tbody><tr><td><code>AKK_减脂减肥_循证文献综述.md</code></td><td>本报告全文</td></tr><tr><td><code>AKK_文献证据表.csv</code></td><td>20 项核心研究的结构化证据表（研究对象、样本量、干预、结局、证据等级、DOI、PMID、被引次数）</td></tr><tr><td><code>AKK_references.bib</code></td><td>BibTeX 格式参考文献（22 条研究文献；监管文件见正文 [23][24]）</td></tr><tr><td><code>AKK_references.ris</code></td><td>RIS 格式参考文献（22 条研究文献），可导入 EndNote/Zotero</td></tr><tr><td><code>fig1_timeline.png</code></td><td>研究里程碑时间轴</td></tr><tr><td><code>fig2_citations.png</code></td><td>核心文献引用次数</td></tr><tr><td><code>fig3_rct_heatmap.png</code></td><td>四项人体 RCT 结局方向热图</td></tr></tbody></table></div></section>
+<hr>
+<p class="report-note"><em>报告生成日期：2026 年 11 月 14 日。检索与引用计数截止同日。</em></p></article>
+</div><script>
+const review = document.getElementById('akk-review');
+
+function tableMarkdown(table) {
+  const formatCell = (cell) => cell.innerText.trim().replaceAll('|', '\\|').replaceAll('\n', '<br>');
+  const rows = Array.from(table.rows, (row) => Array.from(row.cells, formatCell));
+  rows.splice(1, 0, rows[0].map(() => '---'));
+  return rows.map((cells) => `| ${cells.join(' | ')} |`).join('\n');
+}
+
+review.addEventListener('click', async (event) => {
+  const button = event.target.closest('button[data-copy], button[data-download]');
+  if (!button) return;
+  const block = button.closest('[data-file]');
+  const mode = button.dataset.copy || button.dataset.download;
+  const text = mode === 'table' ? tableMarkdown(block.querySelector('table')) : block.querySelector('pre').textContent;
+  const fileName = `AKK-${mode === 'table' ? '表格' : '检索式'}-${block.dataset.file}`;
+  const download = () => {
+    const link = document.createElement('a');
+    link.download = fileName;
+    link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  if (button.dataset.download) {
+    download();
+    return;
+  }
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = '已复制';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(block.querySelector(mode === 'table' ? 'table' : 'pre'));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = '已选中，可手动复制';
+  }
+  setTimeout(() => { button.textContent = label; }, 1600);
+});
+</script></body>
+</html>

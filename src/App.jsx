@@ -977,13 +977,13 @@ export function App() {
     );
   }
 
-  function getChatDelivery(id) {
+  function getChatDelivery(id, demoReport = false) {
     return {
       spaces,
       previewOpen: currentFile?.id === id,
       onPreview: file => {
         setMobileOpen(false);
-        setFilePreview({ id, route: fileRoute, file });
+        setFilePreview({ id, route: fileRoute, file, demoReport });
       },
       onClosePreview: () => setFilePreview(null),
       onSave:(file, spaceId, folderId) => saveDelivery(file, spaceId, folderId, id),
@@ -1053,12 +1053,13 @@ export function App() {
   return (
     <ComposerSources.Provider value={composerSources}>
     <BusinessFrame path={path} inlineChatNavigation={Boolean(activeConversationScene || demo)} filePreviewOpen={Boolean(currentFile)} account={spaceActor} approvalCount={pendingApprovalCount} accountTier={tier} accountQuotaRemaining={hasBillingMembership ? (resetUsed ? 100 : SAMPLE_QUOTA_REMAINING) : null} collapsed={collapsed} mobileOpen={mobileOpen} onCollapsed={setCollapsed} onMobileOpen={setMobileOpen} onNavigate={navigate} onSearch={() => setSearchOpen(true)} onNotice={showToast} sessions={demoHistory} onSessionAction={sessionAction} onSpaceAction={spaceAction} spaces={accessibleSpaces}>
-      <ConversationDemos activeScene={activeConversationScene} launch={conversationLaunch} getDelivery={scene => getChatDelivery(conversationSceneId(scene))}
+      <ConversationDemos activeScene={activeConversationScene} launch={conversationLaunch} getDelivery={scene => getChatDelivery(conversationSceneId(scene), true)}
         getTitle={getDemoTitle} onBack={exitCapabilityDemo} onOpenNav={openConversationNavigation} onShare={openConversationShare}
         onOpenDemo={scene => navigate('/workspace/chats/' + conversationSceneId(scene), { state: { conversationDemoEntry: true } })}
         onBranch={branchConversation} onSnapshot={rememberDemoTranscript}/>
       {!activeConversationScene && (isChat ? renderChat() : isStore ? <SecondaryPageShell key={path} path={path} firstLevel onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell> : isFirstLevel ? <div className={cx("page-scroll",isHome&&"ds-business-home-scroll","ds-first-level")} ref={scrollRef}>{renderStandard()}</div> : <SecondaryPageShell key={path} path={path} onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell>)}
-      {currentFile && <ConversationFilePreview key={currentFile.file.id} file={currentFile.file} onClose={() => setFilePreview(null)}/>}
+      {currentFile && <ConversationFilePreview key={currentFile.file.id} file={currentFile.file} demoReport={currentFile.demoReport}
+        onNotice={showToast} onClose={() => setFilePreview(null)}/>}
       {settingsSpace&&<ResearchSpaceSettings key={settingsSpace.id} space={settingsSpace} onSave={saveSpaceSettings} onClose={()=>setSpaceSettingsId(null)} onToast={showToast} onDelete={()=>spaceAction('delete',settingsSpace)}/>}
       {searchOpen ? <HistorySearch sessions={searchableHistory} onClose={() => setSearchOpen(false)} onChoose={item=>{setSearchOpen(false);navigate("/workspace/chats/"+item.id,{state:{conversationDemoEntry:true}});}}/> : null}
       {conversationShare && <Modal title="分享对话" onClose={() => setConversationShare(null)}>

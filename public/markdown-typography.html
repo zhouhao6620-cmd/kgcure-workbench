@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown 自动排版规范 · 数愈科研</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #0f1115;
+    --muted: #626873;
+    --line: #e2e5eb;
+    --surface: #f9fafb;
+    --blue: #254fc4;
+    --blue-line: #afc3f4;
+    --blue-fill: #f2f6ff;
+    font-family: "Source Han Sans CN", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-block-start: 16px; }
+  body { margin: 0; background: #fff; color: var(--ink); }
+  :is(h1, h2, h3, p, figure, pre) { margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  .sheet { width: min(100% - 64px, 1040px); margin: auto; padding: 48px 0 64px; }
+  .masthead { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .masthead h1 { font-size: 32px; line-height: 40px; font-weight: 600; }
+  .masthead p { margin-top: 8px; }
+  .masthead nav { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 3px; }
+  .annotation { color: var(--blue); font-size: 14px; line-height: 22px; font-weight: 400; }
+  .annotation strong { font-weight: 600; }
+  .annotation code { font: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  section { margin-top: 36px; }
+  section > h2 { margin-bottom: 14px; color: var(--blue); font-size: 14px; line-height: 22px; font-weight: 600; }
+  .specimen-list { border-top: 1px solid var(--line); }
+  .specimen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 31%); gap: 10px 28px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .specimen .annotation span { display: block; }
+  .h1 { font-size: 32px; line-height: 40px; font-weight: 600; }
+  .h2 { font-size: 24px; line-height: 32px; font-weight: 500; }
+  .h3 { font-size: 18px; line-height: 26px; font-weight: 500; }
+  .h4 { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .body { font-size: 16px; line-height: 28px; font-weight: 400; }
+  .meta, .gray { color: var(--muted); }
+  .body strong { font-weight: 500; }
+  .small { font-size: 14px; line-height: 22px; font-weight: 400; }
+  .caption { margin-bottom: 8px; font-weight: 500; }
+  .tiny { font-size: 12px; line-height: 18px; font-weight: 400; }
+  table.sample { width: 100%; border-collapse: collapse; }
+  table.sample :is(th, td) { padding: 8px 12px; text-align: start; border: 1px solid var(--line); }
+  table.sample th { background: var(--surface); font-weight: 500; }
+  .query { padding: 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .spacing-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 31%); column-gap: 28px; align-items: start; padding: 16px 0; border-block: 1px solid var(--line); }
+  .spacing-example .sample-block { grid-column: 1; }
+  .gap { display: grid; grid-template-columns: subgrid; grid-template-rows: minmax(0, 1fr); grid-column: 1 / -1; height: var(--gap); align-items: center; }
+  .gap-marker { position: relative; width: 12px; height: var(--gap); border: 1px solid var(--blue-line); border-right: 0; background: var(--blue-fill); }
+  .gap .annotation { padding-left: 1px; }
+  .spacing-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 14px; }
+  .spacing-rules p { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 680px) {
+    .sheet { width: min(100% - 32px, 1040px); padding-top: 28px; }
+    .masthead, .specimen, .spacing-rules { grid-template-columns: 1fr; }
+    .specimen { padding-block: 12px; }
+    .spacing-example { grid-template-columns: minmax(0, 1fr) 110px; column-gap: 12px; }
+    .gap .annotation { line-height: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Markdown 自动排版规范</h1>
+      <p class="annotation">数愈科研对话态文件预览 · 蓝字标注用途、字号、行高、字重和间距。</p>
+    </div>
+    <nav class="annotation" aria-label="本页目录">
+      <a href="#headings">标题层级</a><a href="#spacing">垂直间距</a><a href="#details">正文与附属内容</a>
+    </nav>
+  </header>
+
+  <section id="headings" aria-labelledby="headings-title">
+    <h2 id="headings-title">标题层级</h2>
+    <div class="specimen-list">
+      <div class="specimen">
+        <p class="h1">肠道菌群与体重管理</p>
+        <p class="annotation"><span><strong>H1</strong> · <code>#</code> 文档主标题</span><span>字号 32px · 行高 40px · 字重 600</span></p>
+      </div>
+      <div class="specimen">
+        <p class="h2">一、证据概览</p>
+        <p class="annotation"><span><strong>H2</strong> · <code>##</code> 主要章节</span><span>字号 24px · 行高 32px · 字重 500</span></p>
+      </div>
+      <div class="specimen">
+        <p class="h3">1.1 研究对象与结局</p>
+        <p class="annotation"><span><strong>H3</strong> · <code>###</code> 章节内的小节</span><span>字号 18px · 行高 26px · 字重 500</span></p>
+      </div>
+      <div class="specimen">
+        <p class="h4">主要记录项</p>
+        <p class="annotation"><span><strong>H4</strong> · <code>####</code> 小节需要再分组时使用</span><span>字号 16px · 行高 24px · 字重 500</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spacing" aria-labelledby="spacing-title">
+    <h2 id="spacing-title">垂直间距</h2>
+    <figure aria-label="文档正文进入下一章节时的间距示例">
+      <div class="spacing-example">
+        <p class="sample-block body">上一节结束，下一节进入研究方法。</p>
+        <div class="gap" style="--gap: 28px"><span class="gap-marker" aria-hidden="true"></span><span class="annotation">H2 段前 28px</span></div>
+        <p class="sample-block h2">二、研究方法</p>
+        <div class="gap" style="--gap: 12px"><span class="gap-marker" aria-hidden="true"></span><span class="annotation">H2 段后 12px</span></div>
+        <p class="sample-block body">交代检索范围、纳入标准和证据提取方式。</p>
+      </div>
+      <figcaption class="annotation spacing-rules">
+        <p><strong>H1</strong> 接正文留 20px，直接接 H2 留 12px。</p>
+        <p><strong>H3</strong> 段前 20px，段后 8px。直接跟在 H2 后时留 12px。</p>
+        <p><strong>H4</strong> 段前 12px，段后 8px。直接跟在 H3 后时留 8px。</p>
+        <p><strong>正文</strong> 段间 12px，列表项之间 4px。</p>
+        <p><strong>图表</strong> 常规上方留 20px，表格紧跟标题时留 8px。图与图注间留 8px。</p>
+        <p><strong>全屏留白</strong> 纸张距正文顶部 48px，左右留白随宽度在 20–40px 间取值。</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">正文与附属内容</h2>
+    <div class="specimen-list">
+      <div class="specimen">
+        <p class="body">正文用于呈现主要论述和解释。可以通过<strong>加粗</strong>突出关键词。</p>
+        <p class="annotation"><span><strong>正文</strong> · 段落、列表和引用</span><span>字号 16px · 行高 28px · 字重 400，强调字重 500</span></p>
+      </div>
+      <div class="specimen">
+        <p class="body meta"><strong>检索截止日期</strong>　2026 年 11 月 14 日</p>
+        <p class="annotation"><span><strong>文首信息</strong> · 检索日期、证据类型、报告性质</span><span>字号 16px · 行高 28px · 灰色</span></p>
+      </div>
+      <div class="specimen">
+        <figure class="small">
+          <figcaption class="caption" id="table-example-label">表 1　证据提取示例</figcaption>
+          <table class="sample" aria-labelledby="table-example-label">
+            <thead><tr><th scope="col">字段</th><th scope="col">记录内容</th></tr></thead>
+            <tbody><tr><td>研究对象</td><td>纳入条件、样本量</td></tr></tbody>
+          </table>
+        </figure>
+        <p class="annotation"><span><strong>图表</strong> · 字号 14px · 行高 22px</span><span>图表标题和表头 500，数据与图注 400</span></p>
+      </div>
+      <div class="specimen">
+        <p class="small gray">[1] 作者. 论文题目. 期刊, 年份, 卷（期）.</p>
+        <p class="annotation"><span><strong>结构化参考文献</strong> · 论文条目</span><span>字号 14px · 行高 22px · 字重 400 · 灰色</span></p>
+      </div>
+      <div class="specimen">
+        <pre class="query tiny gray">(term[Title/Abstract])
+AND (concept[Title/Abstract])</pre>
+        <p class="annotation"><span><strong>检索式与代码块</strong> · 等宽字体</span><span>字号 12px · 行高 18px · 字重 400 · 灰色</span></p>
+      </div>
+      <div class="specimen">
+        <p class="tiny gray">报告生成日期：2026 年 11 月 14 日。</p>
+        <p class="annotation"><span><strong>辅助说明</strong> · 文末日期等补充信息</span><span>字号 12px · 行高 18px · 字重 400 · 灰色</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

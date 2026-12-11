@@ -146,6 +146,16 @@
   padding: clamp(8px, 2%, 16px);
 }
 .ds-conversation-document:not(.is-wide) .ds-conversation-file-paper { max-width: none; }
+.ds-akk-demo-paper {
+  width: 100%;
+  max-width: 1072px;
+  margin-inline: auto;
+  border: 1px solid #e4e7ec;
+}
+.ds-conversation-document.is-wide #akk-review .report {
+  padding-block-start: 48px;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
 
 @media (max-width: 767px) {
   :is(.ds-research-chat-layout, .chat-shell):has(> .ds-conversation-file-panel) > :is(.ds-research-center, .chat-main) { display: none; }
@@ -155,5 +165,5 @@
   .ds-conversation-document { position: absolute; inset: 0; z-index: 60; }
   .ds-conversation-document-header { padding-inline: 12px; gap: 6px; }
   .ds-conversation-document-actions { gap: 0; }
-  .ds-conversation-document-actions > button:first-child { display: none; }
+  .ds-conversation-document-actions .ds-conversation-view-toggle { display: none; }
 }
