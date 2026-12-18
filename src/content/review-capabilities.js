@@ -1,3 +1,5 @@
+import { humanitiesAgent } from './humanities-agent.js';
+
 export const EVALUATION_PATH = '/workspace/evaluation-standards';
 
 export const certifiedEvaluationLabel = '已通过KGcure评测认证';
@@ -12,15 +14,15 @@ export const REVIEW_CAPABILITIES = [
     id: 'sci-paper-evidence-review',
     kind: 'skill',
     previewExclusive: true,
-    name: 'SCI 论文精读与证据核验 Skill',
-    alias: 'Nature Skill',
-    author: '数愈KGcure',
-    source: { name: 'Skill Hub', url: 'https://skillhub.cn/' },
-    updated: '2026-11-18',
-    description: '拆解论文方法与结果，将结论回溯至正文、图表和补充材料。',
+    name: '李沐论文精读 Skill',
+    alias: 'mli-paper-reading',
+    author: 'PengheLiu',
+    source: { name: 'GitHub', url: 'https://github.com/PengheLiu/mli-paper-reading-skill' },
+    version: 'v1.2.0',
+    description: '基于李沐老师的论文精读思路与经典三遍阅读法打造的 AI 科研阅读助手。无论是开题前批量筛选文献、组会前深入理解论文，还是撰写综述、复现研究方法、寻找创新思路，都能根据你的研究目标调整阅读深度，帮助你读懂论文、判断研究价值、发现潜在问题，并将阅读成果沉淀为可长期保存和复用的交互式科研笔记。',
     category: '文献阅读与证据核验',
     group: '文献检索与阅读',
-    tags: ['论文精读', '证据核验', '图表联动', '组会汇报'],
+    tags: ['论文精读', '三遍阅读法', '5C文献筛选', '批判性阅读', '证据溯源', '论文复现'],
     icon: 'book',
     tone: 'blue',
     demo: true,
@@ -38,6 +40,7 @@ export const REVIEW_CAPABILITIES = [
     deliverables: '论文精读报告与证据核验清单',
     reviewCases: ['免疫治疗临床研究全文精读', '心血管试验效果指标回源核对', '临床队列论文局限性提炼', '临床研究森林图与附表联合解读'],
   },
+  humanitiesAgent,
   {
     id: 'research-topic-feasibility',
     kind: 'agent',

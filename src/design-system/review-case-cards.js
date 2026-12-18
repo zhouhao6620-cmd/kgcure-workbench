@@ -84,6 +84,11 @@ const reviewCovers = {
 };
 
 export function detailCaseCards(item) {
+  if (item.examples) {
+    return item.examples.map(({ cardTitle, category }, i) => ({
+      title: cardTitle, category, artwork: reviewCovers.skill[i].artwork,
+    }));
+  }
   if (item.reviewCases) {
     return item.reviewCases.map((title, index) => ({ title, ...reviewCovers[item.kind][index] }));
   }

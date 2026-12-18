@@ -121,9 +121,20 @@ export function demoConfiguration(item, direction, caseReplay = false) {
   return { values, attachments: [], language: '中文', mode: '深度' };
 }
 
-export function demoWork(item, caseReplay, contextual) {
+export function demoWork(item, caseReplay, contextual, request) {
   if (caseReplay) return evidenceWork[item.id];
   if (contextual) {
+    if (item.examples) {
+      const example = item.examples.find(entry => entry.request === request);
+      const steps = example === item.examples[0]
+        ? item.stages.map(([, label, summary]) => ({ label, summary }))
+        : item.steps.map((label, i) => ({ label, summary: item.abilities[i][1] }));
+      return { steps, delay: 1700, checkpoints: [], files: [],
+        result: example?.delivery ?? '已按当前研究任务梳理论证思路和需要补充的材料。',
+        points: example === item.examples[0]
+          ? item.documents.map(([,name,part,detail]) => name + ' · ' + part + '　' + detail)
+          : [example?.description ?? item.tipsIntro] };
+    }
     const sample = capabilityDemos[item.id];
     const fallback = ['核对任务输入', '梳理处理步骤', '整理交付清单'];
     const steps = sample ? sample.steps.map(([label, summary]) => ({ label, summary }))

@@ -71,10 +71,12 @@ export function BusinessHome({ onNavigate, onToast, onStart, onRequireCapability
     try { return JSON.parse(sessionStorage.getItem('kgcure-landing-payload') || 'null'); } catch { return null; }
   });
   const router = useRouter();
+  const selectedAbility = capabilityById(router.get('ability') || router.get('workflowId')) || null;
   const [value, setValue] = useState(() => {
+    const example = selectedAbility?.examples?.[Number(router.get('case')) - 1];
+    if (example) return example.request;
     try { return sessionStorage.getItem('kgcure-landing-draft') || ''; } catch { return ''; }
   });
-  const selectedAbility = capabilityById(router.get('ability') || router.get('workflowId')) || null;
   useEffect(() => {
     try { sessionStorage.removeItem('kgcure-landing-draft'); sessionStorage.removeItem('kgcure-landing-payload'); } catch {}
   }, []);

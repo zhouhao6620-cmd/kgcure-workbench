@@ -888,10 +888,16 @@ export function App() {
       }
       const unrated = isSkill && router.get('assessment') === 'unrated';
       return <ReviewDocument key={item.id + ':' + unrated} kind={item.kind} title={item.name} item={item} unrated={unrated}
-        canLaunch={canUseCapability(item, tier)} onRun={runCapability} favorite={favoriteIds.has(item.id)} onFavorite={updateFavorite}
+        canLaunch={canUseCapability(item, tier)}
+        onRun={item.examples ? () => navigate('/workspace/chats/new?ability=' + item.id) : runCapability}
+        favorite={favoriteIds.has(item.id)} onFavorite={updateFavorite}
         onTag={tag => navigate(capabilitySearchPath(item.kind, tag), { state: { capabilitySearchEntry: true } })}
         onDemo={capabilityDemos[item.id] ? ability => openCapabilityDemo(ability.id, router.search) : undefined}
         onCase={(ability, entry) => {
+          if (ability.examples) {
+            navigate('/workspace/chats/new?ability=' + ability.id + '&case=' + (ability.reviewCases.indexOf(entry) + 1));
+            return;
+          }
           if (typeof entry === 'string') {
             if (capabilityDemos[ability.id] && entry === ability.reviewCases?.[0]) openCapabilityDemo(ability.id, router.search);
             else runCapability(ability, { text: `请参考「${entry}」演示一次科研任务。` });

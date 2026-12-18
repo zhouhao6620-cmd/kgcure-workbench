@@ -15,7 +15,7 @@ const values = [
     features: [
       [Database, '全流程覆盖', '从检索、数据分析到绘图与论文撰写'],
       [SkillGlyph, '科研技能 Skill', '精读论文、提取证据，专业技能按需调用', '/workspace/skills/sci-paper-evidence-review'],
-      [AgentGlyph, '科研智能体 Agent', '串联多个研究步骤，从选题构思到方案初稿', '/workspace/agents/research-topic-feasibility'],
+      [AgentGlyph, '科研智能体 Agent', '串联多个研究步骤，从选题构思到方案初稿', '/workspace/agents/humanities-thesis'],
       [FileSearch, '智能推荐助手', '描述科研需求，匹配合适的技能与智能体'],
     ],
   },

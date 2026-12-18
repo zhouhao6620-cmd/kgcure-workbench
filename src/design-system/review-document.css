@@ -20,3 +20,14 @@
 .ds-review-tabs { display:flex; gap:clamp(12px,2vw,28px); overflow:auto; scrollbar-width:none; }
 .ds-review-tabs button { flex:none; min-height:44px; padding:0; border:0; border-bottom:2px solid transparent; background:none; color:var(--ds-secondary); font-size:14px; }
 .ds-review-tabs button[aria-current] { border-color:var(--ds-ink); color:var(--ds-ink); font-weight:600; }
+
+.ds-case-prompt .sp-modal-header h2 {font-size:17px;line-height:26px;text-wrap:pretty}
+.ds-case-prompt h3 {margin:0 0 6px;font-size:14px;line-height:22px;font-weight:600}
+.ds-case-prompt p {margin:0;color:#465162;font-size:14px;line-height:24px}
+.ds-case-prompt .ds-case-brief {margin:0 0 16px}
+.ds-case-prompt .ds-case-quote {white-space:pre-wrap;background:#f6f8fb;padding:15px 16px;border-radius:8px;color:var(--ds-ink);margin-bottom:18px}
+.ds-case-prompt-head,.ds-case-actions {display:flex;align-items:center;gap:10px}
+.ds-case-prompt-head {margin:16px 0 8px;justify-content:space-between}
+.ds-case-prompt-head h3 {margin:0}
+.ds-case-actions {justify-content:flex-end}
+.ds-case-prompt .ds-case-actions .sp-button-primary {background:var(--ds-ink);border-color:var(--ds-ink)}

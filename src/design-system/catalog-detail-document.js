@@ -1,5 +1,7 @@
 import { assessmentDimensions } from '../content/skill-assessment-examples.js';
 import { capabilityTags } from '../content/capability-search.js';
+import { humanitiesAgent } from '../content/humanities-agent.js';
+import { renderHumanities } from './review-pages/humanities.js';
 
 export function capabilityDetailDocument(html, item, canLaunch) {
   const page = new DOMParser().parseFromString(html, 'text/html');
@@ -16,6 +18,11 @@ export function capabilityDetailDocument(html, item, canLaunch) {
   const kicker = find('.hero-kicker');
   const tags = find('.hero-tags');
   const exclusive = kicker.querySelector('.detail-exclusive');
+  if (isSkill || !item.reviewCases) {
+    page.title = item.name + ' · 数愈科研';
+    find('.hero h1').textContent = item.name;
+    find('.hero-lead').textContent = item.description;
+  }
   tags.replaceChildren(...capabilityTags(item).map(tag => {
     const button = el('button', 'category-badge', tag);
     button.type = 'button';
@@ -49,10 +56,18 @@ export function capabilityDetailDocument(html, item, canLaunch) {
     const date = el('time', '', item.updated);
     date.dateTime = item.updated;
     updated.append(date);
-  } else updated.append('—');
+  } else updated.textContent = item.version || '更新于 —';
   find('.hero-byline').replaceChildren(el('span', '', item.author || '—'), source, updated);
 
   if (item.reviewCases) {
+    if (item.id === humanitiesAgent.id) renderHumanities(page, item);
+    if (isSkill) {
+      const files = find('#skill-abilities .repository');
+      files.querySelector('.arch-repo-root strong').textContent = item.alias + '/';
+      page.querySelectorAll('.peer-task .capability-link span').forEach(link => {
+        link.textContent = item.name;
+      });
+    }
     const caseLink = navigation.querySelector(`a[href="#${item.kind}-cases"]`);
     const cases = find(`#${item.kind}-cases`);
     cases.classList.replace('cases-section', 'content-section');
@@ -67,8 +82,6 @@ export function capabilityDetailDocument(html, item, canLaunch) {
   const script = find('script[data-review-controls]');
   page.querySelectorAll('script').forEach(element => { if (element !== script) element.remove(); });
 
-  find('.hero h1').textContent = item.name;
-  find('.hero-lead').textContent = item.description;
   find('.demo-link')?.remove();
   if (!canLaunch) {
     page.querySelectorAll('.task-start span').forEach(label => { label.textContent = '查看会员权益'; });

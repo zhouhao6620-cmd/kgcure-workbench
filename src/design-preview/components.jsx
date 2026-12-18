@@ -159,12 +159,12 @@ export function AgentCard({ item, context = "store", onDetail, onCall, preview, 
  <span className="sp-agent-summary" id={summaryId}>
   <span className="sp-agent-metric" title={preparationCount ? undefined : '准备项数未标注'}>
    <ListChecks size={14} strokeWidth={1.6} aria-hidden="true"/>
-   <span>准备 <b>{preparationCount ? `${preparationCount} 项` : '—'}</b></span>
+   <span>准备{item.examples ? '' : ' '}<b>{preparationCount ? `${preparationCount}${item.examples ? '' : ' '}项` : '—'}</b></span>
   </span>
-  <span className="sp-agent-metric" title={estimatedMinutes ? undefined : '预估耗时未标注'}>
+  {(!item.examples || estimatedMinutes) && <span className="sp-agent-metric" title={estimatedMinutes ? undefined : '预估耗时未标注'}>
    <Clock3 size={14} strokeWidth={1.6} aria-hidden="true"/>
    <span>耗时 <b>{estimatedMinutes ? `约 ${estimatedMinutes} 分钟` : '—'}</b></span>
-  </span>
+  </span>}
   {unavailable
    ? <span className="sp-card-unavailable">暂无接入</span>
    : <span className="sp-gray-action sp-agent-open ds-card-interaction-arrow" aria-hidden="true"><ArrowUp size={16}/></span>}

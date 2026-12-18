@@ -353,7 +353,7 @@ function ScenarioChat({ scene, title, launch, visible, onBack, onOpenNav, onOpen
     if (busy) return;
     const example = turn.example && configurationExamples[turn.item.id];
     const confirmed = configurationSummary(example?.fields ?? configurationFields(turn.item), config);
-    const work = example ? configurationExampleWork(turn.item, config) : demoWork(turn.item, turn.caseReplay, turn.contextual);
+    const work = example ? configurationExampleWork(turn.item, config) : demoWork(turn.item, turn.caseReplay, turn.contextual, turn.text);
     const next = createTurn('execute', { item: turn.item, confirmed, contextual: turn.contextual, attachments: config.attachments,
       example: turn.example, work });
     setTurns(previous => {

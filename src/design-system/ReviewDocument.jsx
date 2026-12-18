@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { Button, Modal } from '../design-preview/components.jsx';
 import { PageNavigation } from './SecondaryPageShell.jsx';
 import { TaskCaseCards } from './TaskCaseCards.jsx';
 import { detailCaseCards } from './review-case-cards.js';
@@ -68,10 +69,36 @@ function withSkillEvaluationCertification(html, certified) {
   return '<!doctype html>\n' + page.documentElement.outerHTML;
 }
 
+function CasePrompt({ example, onClose, onStart }) {
+  const [status, setStatus] = useState('复制提示词');
+  const prompt = useRef(null);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(example.request);
+      setStatus('已复制');
+    } catch {
+      window.getSelection()?.selectAllChildren(prompt.current);
+      setStatus('已选中，请手动复制');
+    }
+  }
+  return <Modal wide className="ds-case-prompt" title={example.title} onClose={onClose}
+    footer={<div className="ds-case-actions"><Button onClick={onClose}>关闭</Button>
+      <Button variant="primary" onClick={onStart}>用此案例开始</Button></div>}>
+    <p className="ds-case-brief">{example.description}</p>
+    <h3>准备材料</h3><p>{example.materials}</p>
+    <div className="ds-case-prompt-head"><h3>任务提示词</h3>
+      <Button small onClick={copy}><span aria-live="polite">{status}</span></Button>
+    </div>
+    <p className="ds-case-quote" ref={prompt}>{example.request}</p>
+    <h3>预期交付</h3><p>{example.delivery}</p>
+  </Modal>;
+}
+
 export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = false, canLaunch = true, onRun, onDemo, onCase, onTag, favorite = false, onFavorite }) {
   const certified = kind === 'skill' && !unrated && hasEvaluationCertification(item);
   const frame = useRef(null);
   const [navigation, setNavigation] = useState(null);
+  const [caseIndex, setCaseIndex] = useState(null);
   const [document, setDocument] = useState({ html: '', failed: false });
   const initialSaved = useRef(favorite).current;
 
@@ -116,7 +143,8 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
       if (action === 'tag' && capabilityTags(item).includes(value)) onTag?.(value);
       const cases = item.reviewCases || item.cases;
       if (action === 'case' && Number.isInteger(value) && cases?.[value]) {
-        onCase(item, cases[value]);
+        if (item.examples?.[value]) setCaseIndex(value);
+        else onCase(item, cases[value]);
       }
       if (action === 'save' && typeof value === 'boolean') {
         if (!onFavorite(item.id, value)) syncFavorite();
@@ -131,5 +159,9 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
   const sandbox = item?.source?.url
     ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
     : 'allow-scripts';
-  return <>{navigation?.docked && <PageNavigation><nav className="ds-review-tabs" aria-label="详情章节">{navigation.labels.map((label,index)=><button type="button" key={label} aria-current={navigation.active===index?'location':undefined} onClick={()=>frame.current.contentWindow.postMessage({type:'kgcure-review-jump',index},'*')}>{label}</button>)}</nav></PageNavigation>}<iframe ref={frame} className="ds-review-document" title={title} srcDoc={document.html} sandbox={sandbox} onLoad={syncFavorite}/></>;
+  return <>{navigation?.docked && <PageNavigation><nav className="ds-review-tabs" aria-label="详情章节">{navigation.labels.map((label,index)=><button type="button" key={label} aria-current={navigation.active===index?'location':undefined} onClick={()=>frame.current.contentWindow.postMessage({type:'kgcure-review-jump',index},'*')}>{label}</button>)}</nav></PageNavigation>}
+    <iframe ref={frame} className="ds-review-document" title={title} srcDoc={document.html} sandbox={sandbox} onLoad={syncFavorite}/>
+    {caseIndex !== null && <CasePrompt example={item.examples[caseIndex]} onClose={() => setCaseIndex(null)}
+      onStart={() => onCase(item, item.reviewCases[caseIndex])}/>}
+  </>;
 }

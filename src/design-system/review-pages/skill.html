@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>SCI 论文精读与证据核验 Skill · 数愈科研</title><style>/* KGcure · Detail V6
+<html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>数愈科研</title><style>/* KGcure · Detail V6
    Source: workbench design-system. User overrides: 1280px / 260px rail / 16px tabs / 12px minimum. */
 :root{--ds-primary:#3964fe;--ds-primary-hover:#2f55e7;--ds-ink:#0f1115;--ds-secondary:#626873;--ds-muted:#8791a0;--ds-line:#e2e5eb;--ds-card-line:#eef0f4;--ds-sidebar:#f9fafb;--ds-nav-selected:#f0f2f5;--ds-radius-card:10px;--ds-radius-control:6px;--green:#287a43;--green-soft:#f0f9ed;--amber:#98641e;--rose:#bf3542;--violet:#8051b7;--brand:var(--ds-primary);--text:var(--ds-ink);--muted:var(--ds-secondary);--border:var(--ds-line);--surface:#f7f8fa;--radius:10px;--workspace-width:1280px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px;color-scheme:light}body{margin:0;background:#fff;color:var(--ds-ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--ds-primary);outline-offset:4px}h1,h2,h3,h4,p{margin:0}button{color:inherit}svg{flex:none}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}.ic,.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.ds-icon{width:20px;height:20px;fill:none;stroke:none;vertical-align:middle}[hidden]{display:none!important}
@@ -9,10 +9,8 @@
 /* Open profile header */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:stretch;padding-bottom:30px}.hero-primary{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.hero-kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.kind-badge,.category-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:4px;font-size:14px;font-weight:500;line-height:22px}.kind-badge{background:#edf3fe;color:var(--ds-primary)}.kind-badge .ds-icon{width:20px;height:20px}.kind-badge.agent{color:#8e601c;background:#fbf4e8}.category-badge{background:#f2f4f7;color:#465161;font-weight:400}.hero h1{font-size:32px;line-height:1.4;letter-spacing:-.025em;font-weight:650;max-width:900px}.hero-lead{font-size:15px;line-height:1.85;color:#626b78;max-width:760px;margin-top:14px}.hero-byline{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#838d9a;font-size:12px;margin-top:18px}.hero-byline i{height:10px;width:1px;background:#d7dce3}.hero-actions{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:9px}.primary-btn,.secondary-btn{height:38px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:14px;border:1px solid transparent;white-space:nowrap}.primary-btn{background:var(--ds-primary);color:white}.primary-btn:hover{background:var(--ds-primary-hover)}.secondary-btn{background:#fff;border-color:#e2e5eb;color:#626873}.secondary-btn:hover{background:#f7f9fc;border-color:#d3dbe7}.secondary-btn[aria-pressed=true]{color:var(--ds-primary);background:#edf3fe;border-color:#d3dfff}.primary-btn .ic,.secondary-btn .ic{width:16px;height:16px}.hero-aside{border:1px solid var(--ds-line);border-radius:10px;padding:18px;background:#fbfcfe;display:flex;flex-direction:column;min-width:0}.hero-panel-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}.hero-panel-title .ic{width:16px;height:16px;color:#8491a2}.rating-large{display:flex;align-items:baseline;gap:7px;margin-top:16px}.rating-large strong{font-size:58px;line-height:1.1;letter-spacing:-3px;font-weight:650}.rating-large span{font-size:14px;color:#8a94a2}.rating-stars{position:relative;width:max-content;margin-top:6px;font-family:Arial,sans-serif;letter-spacing:4px;font-size:24px;line-height:32px;color:#e4e7ed}.rating-stars .stars-filled{position:absolute;inset:0 auto 0 0;width:94%;overflow:hidden;white-space:nowrap;color:#e5a23b}.rating-note{margin-top:11px;font-size:13px;color:#7b8695}.panel-link{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ds-primary);padding-top:16px;margin-top:auto}.panel-link .ic{width:15px;height:15px}.panel-link:hover{text-decoration:underline}.hero-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 8px;margin-top:19px}.hero-capability{display:flex;align-items:center;gap:8px;min-width:0}.hero-capability>.ic{width:24px;height:24px;padding:4px;box-sizing:content-box;border-radius:7px;background:#eef3ff;color:#3964fe}.hero-capability:nth-child(2)>.ic{color:#287a43;background:#eff7f1}.hero-capability:nth-child(3)>.ic{color:#a47128;background:#fff5e7}.hero-capability:nth-child(4)>.ic{color:#8051b7;background:#f4effc}.hero-capability span{font-size:13px;line-height:1.5;max-width:56px}.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid #e8ecf3;margin-top:auto;padding-top:16px}.hero-kpis strong{display:block;font-size:17px;line-height:26px;font-weight:600;color:#354150;white-space:nowrap}.hero-kpis span{display:block;font-size:12px;color:#8a94a2;white-space:nowrap}.hero-agent .hero-kpis{margin-top:21px}
 /* 16px anchor navigation and shared body */
-.anchor-nav{display:flex;gap:27px;border-bottom:1px solid var(--ds-line);position:sticky;top:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}.anchor-nav::-webkit-scrollbar{display:none}.anchor-nav a{font-size:16px;line-height:24px;white-space:nowrap;padding:17px 0 15px;color:#707987;border-bottom:2px solid transparent;flex:none}.anchor-nav a:hover{color:#1b2638}.anchor-nav a.current{color:#141b26;font-weight:600;border-bottom-color:#141b26}.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start;padding-top:34px}.detail-main{min-width:0;container-type:inline-size;container-name:detail}.content-section{scroll-margin-top:84px;margin-bottom:46px;min-width:0}.content-section:last-child{margin-bottom:0}.section-heading{margin:0 0 18px}.section-heading-top{display:flex;align-items:baseline;gap:12px}.section-heading h2,.section-no{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-.02em}.section-no{color:#a9b2bf;font-variant-numeric:tabular-nums;font-weight:500}.ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ability-card{border:1px solid #e7ebf1;border-radius:10px;padding:18px;display:flex;align-items:flex-start;gap:13px;background:#fff;min-width:0}.ability-icon{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:#edf3fe;color:#3964fe;flex:none}.ability-card:nth-child(2) .ability-icon{background:#f0f9ed;color:#287a43}.ability-card:nth-child(3) .ability-icon{background:#fff6e8;color:#a65b08}.ability-card:nth-child(4) .ability-icon{background:#f4effc;color:#8051b7}.ability-icon .ic{width:22px;height:22px}.ability-card h3{font-size:15px;line-height:24px;font-weight:600}.ability-card p{font-size:13px;line-height:21px;color:#788292;margin-top:4px}.ability-text{min-width:0}.feature-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;padding-top:17px;border-top:1px solid #edf0f4}.feature-highlight{display:flex;align-items:flex-start;gap:9px}.feature-highlight .ic{width:18px;height:18px;color:#8998ad;margin-top:1px}.feature-highlight strong{font-size:13px;font-weight:500;display:block}.feature-highlight p{font-size:12px;color:#8791a0;margin-top:3px;line-height:19px}
-.skill-capability-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:stretch}.repository{background:#151920;border:1px solid #222936;color:#ebeff5;border-radius:10px;padding:19px 17px;font-size:13px;min-width:0}.repository-heading{display:flex;align-items:center;gap:8px;color:#8e9cae;font-size:12px;letter-spacing:.035em}.repository-heading .ic{width:15px;height:15px}.repository-root{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:13px;font-weight:600;margin:18px 0 12px;display:flex;align-items:center;gap:8px}.repository-root .ic{width:16px;height:16px;color:#87aaff}.repository-tree{list-style:none;margin:0 0 0 7px;padding:0 0 0 17px;border-left:1px solid #3a4350}.repository-tree li{position:relative;padding:3px 0 8px}.repository-tree li:before{content:"";position:absolute;width:12px;height:1px;background:#3a4350;left:-17px;top:14px}.repository-tree strong{font-size:13px;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-weight:400;display:block}.repository-tree li:first-child strong{color:#99b8ff}.repository-tree span{display:block;font-size:12px;color:#8f9daf;margin-top:1px}.skill-capability-layout .ability-card{padding:17px 15px;flex-direction:column;gap:11px}.skill-capability-layout .ability-icon{width:32px;height:32px}
-/* Audience and boundaries */
-.fit-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5e9ef;border-radius:10px;overflow:hidden}.fit-audience,.fit-boundaries{padding:20px}.fit-boundaries{border-left:1px solid #e5e9ef;background:#fcfcfd}.fit-grid h3{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:17px}.fit-grid h3 .ic{width:17px;height:17px;color:#7d8da4}.audience-list{display:grid;gap:17px}.audience-item{display:flex;gap:12px;align-items:center}.audience-glyph{width:36px;height:36px;border-radius:50%;background:#f1f4f9;display:grid;place-items:center;color:#7285a4;flex:none}.audience-glyph .ic{width:19px;height:19px}.audience-item strong{display:block;font-size:14px;font-weight:500}.audience-item span{display:block;font-size:12px;color:#85909e;line-height:20px;margin-top:2px}.fit-boundaries ul{list-style:none;padding:0;margin:0;display:grid;gap:18px}.fit-boundaries li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#697382;line-height:23px}.fit-boundaries li .ic{color:#b99258;width:16px;height:16px;margin-top:3px}
+.anchor-nav{display:flex;gap:27px;border-bottom:1px solid var(--ds-line);position:sticky;top:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}.anchor-nav::-webkit-scrollbar{display:none}.anchor-nav a{font-size:16px;line-height:24px;white-space:nowrap;padding:17px 0 15px;color:#707987;border-bottom:2px solid transparent;flex:none}.anchor-nav a:hover{color:#1b2638}.anchor-nav a.current{color:#141b26;font-weight:600;border-bottom-color:#141b26}.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start;padding-top:34px}.detail-main{min-width:0;container-type:inline-size;container-name:detail}.content-section{scroll-margin-top:84px;margin-bottom:46px;min-width:0}.content-section:last-child{margin-bottom:0}.section-heading{margin:0 0 18px}.section-heading-top{display:flex;align-items:baseline;gap:12px}.section-heading h2,.section-no{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-.02em}.section-no{color:#a9b2bf;font-variant-numeric:tabular-nums;font-weight:500}.feature-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;padding-top:17px;border-top:1px solid #edf0f4}.feature-highlight{display:flex;align-items:flex-start;gap:9px}.feature-highlight .ic{width:18px;height:18px;color:#8998ad;margin-top:1px}.feature-highlight strong{font-size:13px;font-weight:500;display:block}.feature-highlight p{font-size:12px;color:#8791a0;margin-top:3px;line-height:19px}
+
 /* Materials: official document cards are appended from workbench source */
 .materials-group+.materials-group{margin-top:24px}.materials-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}.materials-heading h3{font-size:15px;font-weight:500}.materials-heading .ic{width:18px;height:18px;color:#7185a1}.materials-heading .materials-count{font-size:12px;color:#96a0af;margin-left:auto}.materials-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.materials-heading.outputs .ic{color:#45966e}
 /* restrained assessment */
@@ -25,13 +23,13 @@
 .cases-section{margin-top:44px;padding-top:30px;border-top:1px solid #e6eaf0;scroll-margin-top:84px}.cases-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.actual-case-card{display:block;text-align:left;border:1px solid #e4e9f0;border-radius:10px;overflow:hidden;min-width:0;transition:border-color .15s,box-shadow .15s;background:white;cursor:pointer}.case-preview{position:relative;height:144px;display:flex;align-items:center;justify-content:center;background:#f4f7fc;padding-top:16px}.case-preview svg{display:block;width:210px;max-width:95%;height:auto}.case-category{position:absolute;left:13px;top:12px;font-size:12px;color:#71839f}.tone-2{background:#f2f8f5}.tone-3{background:#f6f4fb}.tone-4{background:#faf7f1}.case-copy{padding:15px 14px 16px}.case-copy h3{font-size:14px;font-weight:500;line-height:23px;min-height:46px}.case-copy p{font-size:12px;color:#8f99a6;margin-top:7px}.page-footnote{margin-top:28px;padding-top:18px;border-top:1px solid #eff1f5;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#9aa3af;line-height:20px}.page-footnote p{max-width:910px}.page-footnote>span{white-space:nowrap}.mock-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);max-width:calc(100vw - 32px);padding:11px 17px;border-radius:8px;background:#192332;color:white;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;box-shadow:0 5px 25px #10223925}.mock-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* Reflow rather than shrinking text */
 .sidebar-collapsed .sp-sidebar{transform:translateX(-100%)}.sidebar-collapsed .work-area{margin-left:0}.sidebar-collapsed .open-sidebar{display:inline-grid}
-@container detail (max-width:820px){.skill-capability-layout{grid-template-columns:200px minmax(0,1fr)}.skill-capability-layout .ability-card{padding:14px 12px}.skill-capability-layout .ability-card h3{font-size:14px}.eval-shell{grid-template-columns:270px minmax(0,1fr);gap:18px;padding:18px}.sample-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container detail (max-width:740px){.skill-capability-layout{grid-template-columns:1fr}.repository{display:grid;grid-template-columns:180px 1fr;gap:0 18px}.repository-heading{grid-column:1}.repository-root{grid-column:1;margin:14px 0 0;align-self:start}.repository-tree{grid-column:2;grid-row:1 / 3;display:grid;grid-template-columns:1fr 1fr;gap:7px 15px;border:0;padding:0;margin:0}.repository-tree li{padding:0}.repository-tree li:before{display:none}.skill-capability-layout .ability-card{flex-direction:row;gap:12px;padding:17px}.penetration-grid{grid-template-columns:1fr}.eval-shell{grid-template-columns:1fr;padding:20px}.eval-graphic{align-items:center}.eval-title{align-self:center}.eval-detail{grid-template-columns:1fr 1fr;gap:20px}.feature-highlights{gap:12px}.fit-audience,.fit-boundaries{padding:17px}}
-@container detail (max-width:530px){.fit-grid{grid-template-columns:1fr}.fit-boundaries{border-left:0;border-top:1px solid #e5e9ef}.materials-files{grid-template-columns:1fr}.ability-grid{grid-template-columns:1fr}.skill-capability-layout .ability-card{align-items:center}.feature-highlights{grid-template-columns:1fr;gap:13px}.repository{display:block}.repository-tree{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:13px}.repository-root{margin-top:15px}.method-coverage,.method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.protocol-step:after{display:none}.eval-verdict{flex-direction:column;gap:6px}.eval-detail{grid-template-columns:1fr}}
+@container detail (max-width:820px){.eval-shell{grid-template-columns:270px minmax(0,1fr);gap:18px;padding:18px}.sample-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container detail (max-width:740px){.penetration-grid{grid-template-columns:1fr}.eval-shell{grid-template-columns:1fr;padding:20px}.eval-graphic{align-items:center}.eval-title{align-self:center}.eval-detail{grid-template-columns:1fr 1fr;gap:20px}.feature-highlights{gap:12px}}
+@container detail (max-width:530px){.materials-files{grid-template-columns:1fr}.feature-highlights{grid-template-columns:1fr;gap:13px}.method-coverage,.method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.protocol-step:after{display:none}.eval-verdict{flex-direction:column;gap:6px}.eval-detail{grid-template-columns:1fr}}
 @media(max-width:1280px){.detail-grid{grid-template-columns:minmax(0,1fr)}.right-rail{position:static;margin-top:4px}.peer-carousel{max-width:500px}.peer-slide{min-height:0}.peer-task p{min-height:0}.peer-heading{font-size:18px}.cases-section{margin-top:32px}.hero h1{font-size:30px}}
 @media(max-width:1023px){.sp-sidebar{transform:translateX(-100%)}.work-area{margin-left:0}.open-sidebar{display:inline-grid}.sidebar-open .sp-sidebar{transform:translateX(0)}.sidebar-open .scrim{display:block;position:fixed;inset:0;border:0;background:#16233933;z-index:45}.detail-page{padding-top:26px}.hero h1{font-size:29px}.hero-lead{font-size:14px}.anchor-nav{gap:24px}.cases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-copy h3{min-height:0}.hero-kicker{gap:6px}.kind-badge,.category-badge{font-size:13px;padding:4px 8px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.hero-aside{padding:18px;min-height:0}.hero-skill .hero-aside{display:grid;grid-template-columns:1fr 1fr;gap:0 15px;align-items:center}.hero-skill .hero-panel-title{grid-column:1 / -1}.rating-large{grid-column:1;grid-row:2 / 4;margin-top:14px}.rating-stars{grid-column:2;grid-row:2;font-size:23px;letter-spacing:3px;margin-top:14px}.rating-note{grid-column:2;grid-row:3;margin-top:0;font-size:12px}.hero-skill .panel-link{grid-column:1 / -1;padding-top:12px;margin-top:12px;border-top:1px solid #e6eaf2}.hero-capabilities{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hero-capability{flex-direction:column;align-items:flex-start;gap:7px}.hero-capability span{max-width:none;font-size:13px}.hero-kpis{padding-top:13px;margin-top:16px}.hero-kpis>div{text-align:center}.hero-actions{padding-top:21px}.detail-grid{padding-top:27px}.section-heading h2,.section-no{font-size:21px}.top-left{gap:8px}.top-left>span:not(.top-divider){display:none}.hero h1{font-size:28px}.cases-grid{gap:12px}.page-footnote{display:block}.page-footnote>span{display:block;margin-top:8px}}
-@media(max-width:480px){.work-topbar{padding:0 16px;gap:8px}.top-right{gap:8px}.preview-state{display:none}.top-left .top-divider{display:none}.detail-page{width:calc(100% - 32px);padding-top:22px}.hero h1{font-size:26px;line-height:1.45}.hero-lead{line-height:1.8}.hero-byline{gap:7px}.hero-actions{gap:7px}.primary-btn,.secondary-btn{padding:0 11px}.hero-kicker{margin-bottom:13px}.anchor-nav{gap:22px}.anchor-nav a{padding-top:14px;padding-bottom:13px;font-size:16px}.section-heading h2,.section-no{font-size:20px}.section-heading-top{gap:10px}.section-heading{margin-bottom:16px}.content-section{margin-bottom:34px}.cases-grid{grid-template-columns:1fr}.case-preview{height:145px}.case-copy{padding:14px}.case-copy h3{min-height:0}.case-copy p{margin-top:5px}.hero-aside{padding:16px}.rating-large strong{font-size:52px}.rating-stars{font-size:21px;letter-spacing:2px}.repository{padding:17px}.peer-carousel{max-width:none}.peer-slide{padding:17px}.hero-capability>.ic{width:23px;height:23px}.hero-capability span{font-size:12px}.sample-case-grid{gap:8px}.sample-case{padding:12px 10px}.eval-shell{padding:15px}.method-coverage,.method-steps{gap:9px}.pen-head{padding:13px}.pen-svg-wrap{padding:9px 8px}.pen-points{padding:14px}.cases-section{padding-top:25px}.hero-panel-title{font-size:14px}}
+@media(max-width:480px){.work-topbar{padding:0 16px;gap:8px}.top-right{gap:8px}.preview-state{display:none}.top-left .top-divider{display:none}.detail-page{width:calc(100% - 32px);padding-top:22px}.hero h1{font-size:26px;line-height:1.45}.hero-lead{line-height:1.8}.hero-byline{gap:7px}.hero-actions{gap:7px}.primary-btn,.secondary-btn{padding:0 11px}.hero-kicker{margin-bottom:13px}.anchor-nav{gap:22px}.anchor-nav a{padding-top:14px;padding-bottom:13px;font-size:16px}.section-heading h2,.section-no{font-size:20px}.section-heading-top{gap:10px}.section-heading{margin-bottom:16px}.content-section{margin-bottom:34px}.cases-grid{grid-template-columns:1fr}.case-preview{height:145px}.case-copy{padding:14px}.case-copy h3{min-height:0}.case-copy p{margin-top:5px}.hero-aside{padding:16px}.rating-large strong{font-size:52px}.rating-stars{font-size:21px;letter-spacing:2px}.peer-carousel{max-width:none}.peer-slide{padding:17px}.hero-capability>.ic{width:23px;height:23px}.hero-capability span{font-size:12px}.sample-case-grid{gap:8px}.sample-case{padding:12px 10px}.eval-shell{padding:15px}.method-coverage,.method-steps{gap:9px}.pen-head{padding:13px}.pen-svg-wrap{padding:9px 8px}.pen-points{padding:14px}.cases-section{padding-top:25px}.hero-panel-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 /* Exact delivery-card component geometry and effective styling extracted from
@@ -364,97 +362,74 @@
 .ev7-evaluation *,.ev7-evaluation *::before,.ev7-evaluation *::after{box-sizing:border-box}
 .ev7-evaluation :is(h3,h4,p,figure,ol,ul){margin:0}
 .ev7-icon{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ev7-evaluation .ev7-subheading{font-size:16px;line-height:24px;font-weight:600;letter-spacing:0;margin:0 0 14px}
-.ev7-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.ev7-case{min-width:0;padding:15px 16px 14px;border:1px solid #e9edf3;border-radius:var(--ds-radius-card,10px);background:#fafbfc}
+.ev7-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ev7-case{min-width:0;padding:12px 14px;border:1px solid #e9edf3;border-radius:var(--ds-radius-card,10px);background:#fafbfc}
 .ev7-case-blue{--ev7-case-color:#3b82f6;--ev7-badge-color:#2868d4;--ev7-case-wash:#edf4ff}
 .ev7-case-green{--ev7-case-color:#18a872;--ev7-badge-color:#117c52;--ev7-case-wash:#eaf8f2}
 .ev7-case-purple{--ev7-case-color:#a665f0;--ev7-badge-color:#8950d3;--ev7-case-wash:#f5edfd}
 .ev7-case-orange{--ev7-case-color:#ee972f;--ev7-badge-color:#ae620c;--ev7-case-wash:#fff4e6}
 .ev7-case-head{display:flex;align-items:center;gap:9px;min-width:0}
 .ev7-case-badge{display:inline-flex;align-items:center;flex:none;min-height:22px;padding:2px 7px;border-radius:4px;background:var(--ev7-badge-color);color:#fff;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
-.ev7-case-head h4{min-width:0;font-size:14px;font-weight:600;line-height:22px;color:#263043}
+.ev7-case-head h3{min-width:0;font-size:14px;font-weight:600;line-height:22px;color:#263043}
 .ev7-case-head>.ev7-icon{width:22px;height:22px;color:var(--ev7-case-color);margin-left:auto}
-.ev7-case p{margin-top:10px;color:#6b7585;font-size:12px;line-height:20px}
-.ev7-visual{display:grid;grid-template-columns:292px minmax(0,1fr);gap:28px;padding:24px;border:1px solid var(--ds-line,#e2e5eb);border-radius:var(--ds-radius-card,10px);background:#fff}
-.ev7-radar{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center}
-.ev7-radar figcaption{align-self:flex-start;color:#334155;font-size:14px;font-weight:600;line-height:22px}
-.ev7-radar-plot{display:flex;align-items:center;justify-content:center;max-width:100%;overflow-x:auto;margin-top:14px}
-.ev7-radar-plot>svg{display:block;flex:0 0 292px;width:292px;height:276px;min-width:292px;max-width:none;overflow:visible}
-.ev7-radar-label{font-family:inherit;font-size:12px;font-weight:400;fill:#647083}
-.ev7-radar-scale{display:flex;align-items:center;justify-content:center;gap:6px;color:#929aab;font-size:12px;line-height:20px;margin-top:2px}
-.ev7-radar-scale:before{content:"";display:block;width:14px;height:3px;border-radius:3px;background:#7b61ec}
-.ev7-dimensions{min-width:0;display:grid;align-content:start;gap:16px}
-.ev7-dimension{min-width:0;padding-bottom:16px;border-bottom:1px solid #edf0f5}
-.ev7-dimension:last-child{border-bottom:0;padding-bottom:0}
-.ev7-dim-blue{--ev7-dim:#3b82f6;--ev7-dim-light:#75c5fc;--ev7-dim-wash:#eef5ff}
-.ev7-dim-green{--ev7-dim:#18a872;--ev7-dim-light:#59d5a2;--ev7-dim-wash:#ebf8f2}
-.ev7-dim-purple{--ev7-dim:#a665f0;--ev7-dim-light:#d38af7;--ev7-dim-wash:#f5eefc}
-.ev7-dim-orange{--ev7-dim:#ee972f;--ev7-dim-light:#f6c45d;--ev7-dim-wash:#fff5e7}
-.ev7-dim-head{display:flex;align-items:center;gap:10px;min-width:0}
-.ev7-dim-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ev7-dim-wash);color:var(--ev7-dim)}
-.ev7-dim-icon .ev7-icon{width:18px;height:18px}
-.ev7-dim-head h4{font-size:14px;font-weight:600;line-height:22px;color:#253044}
-.ev7-score{display:inline-flex;align-items:baseline;gap:4px;margin-left:auto;color:#425068;white-space:nowrap;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
-.ev7-score small{font-size:12px;font-weight:400;color:#99a2b0;line-height:20px}
-.ev7-score-track{height:7px;margin-top:10px;background:#f0f2f6;border-radius:5px;overflow:hidden}
-.ev7-score-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ev7-dim),var(--ev7-dim-light))}
-.ev7-dimension p{margin-top:9px;color:#697587;font-size:12px;line-height:20px}
-.ev7-verdict{display:flex;align-items:flex-start;gap:12px;padding:17px 18px;margin-top:14px;border:1px solid #e3ede6;border-radius:var(--ds-radius-card,10px);background:#f7faf8}
-.ev7-verdict>.ev7-icon{color:#2c9b70;width:20px;height:20px;margin-top:1px}
-.ev7-verdict-body{min-width:0}
-.ev7-verdict h3{font-size:14px;line-height:22px;font-weight:600;color:#315444}
-.ev7-verdict p{margin-top:5px;font-size:12px;line-height:21px;color:#627166}
-.ev7-verdict p strong{font-weight:500;color:#445c4d}
-.ev7-verdict .ev7-verdict-boundary{color:#81705a;margin-top:3px}
-.ev7-method{margin-top:28px}
-.ev7-method-title{display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.ev7-method-title>.ev7-icon{width:19px;height:19px;color:#748096}
-.ev7-method-title h3{font-size:16px;font-weight:600;line-height:24px}
-.ev7-method-group+.ev7-method-group{margin-top:20px}
-.ev7-method-group>h4{font-size:14px;font-weight:500;line-height:22px;color:#495569;margin-bottom:12px}
-.ev7-coverage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ev7-coverage-item{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:14px 12px;border:1px solid #eef0f4;border-radius:8px;background:#fafbfc}
-.ev7-coverage-item>.ev7-icon{color:#8290a5;width:19px;height:19px;margin-bottom:9px}
-.ev7-coverage-item strong{font-size:14px;font-weight:600;line-height:21px;color:#465165}
-.ev7-coverage-item p{margin-top:4px;font-size:12px;line-height:20px;color:#8a94a3}
-.ev7-method-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0}
-.ev7-method-step{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.ev7-method-step:not(:last-child):after{content:"";position:absolute;top:13px;left:36px;right:0;border-top:1px dashed #dbe1eb}
-.ev7-step-no{display:grid;place-items:center;width:27px;height:27px;background:#eef2f7;border-radius:50%;font-size:12px;font-weight:600;line-height:20px;color:#728098;margin-bottom:9px;font-variant-numeric:tabular-nums}
-.ev7-method-step strong{font-size:14px;font-weight:600;line-height:21px;color:#465165}
-.ev7-method-step p{margin-top:4px;font-size:12px;line-height:20px;color:#8a94a3}
-.ev7-method-note{display:flex;gap:8px;align-items:flex-start;padding-top:14px;margin-top:18px;border-top:1px solid #edf0f4}
-.ev7-method-note .ev7-icon{width:15px;height:15px;color:#8b96a7;margin-top:2px}
-.ev7-method-note p{font-size:12px;line-height:20px;color:#8a94a3}
-@container ev7-evaluation (max-width:820px){
- .ev7-visual{gap:20px;padding:20px}
- .ev7-dimensions{gap:14px}
- .ev7-dimension{padding-bottom:14px}
+.ev7-case p{margin-top:6px;color:#6b7585;font-size:12px;line-height:20px}
+.evaluation-sample { color:var(--ds-secondary); font-size:12px; line-height:18px; margin-left:3px; }
+#skill-evaluation .section-heading-top { flex-wrap:wrap; row-gap:2px; }
+.ev7-visual {
+  display:grid; grid-template-columns:min(41%,316px) minmax(0,1fr); gap:22px; align-items:center;
+  padding:10px 20px 10px 12px; border:1px solid var(--ds-line); border-radius:var(--ds-radius-card);
+  --skill-bar:#8063eb; --prompt-bar:#9daabd;
 }
-@container ev7-evaluation (max-width:720px){
- .ev7-visual{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px}
- .ev7-radar figcaption{align-self:center}
- .ev7-radar-plot{margin-top:6px}
- .ev7-dimensions{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
- .ev7-dimension{padding-bottom:0;border-bottom:0}
- .ev7-coverage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .ev7-method-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
- .ev7-method-step:nth-child(2n):after{display:none}
+.ev7-radar { display:grid; justify-items:center; min-width:0; }
+.ev7-radar svg { display:block; width:100%; max-width:300px; height:auto; }
+.ev7-legend { display:flex; justify-content:center; gap:18px; color:#58657b; font-size:12px; line-height:20px; }
+.ev7-legend span { display:flex; align-items:center; gap:6px; }
+.ev7-legend span::before { content:""; width:18px; border-top:2px solid var(--skill-bar); }
+.ev7-legend span+span::before { border-top:2px dashed #78859a; }
+.ev7-dimension {
+  display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center;
+  column-gap:14px; row-gap:4px; padding:10px 0;
 }
-@container ev7-evaluation (max-width:480px){
- .ev7-cases{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:18px}
- .ev7-case{padding:13px 14px}
- .ev7-case-head{gap:8px}
- .ev7-case p{margin-top:7px}
- .ev7-visual{padding:17px 16px;gap:24px}
- .ev7-dimensions{grid-template-columns:minmax(0,1fr);gap:16px}
- .ev7-dimension{padding-bottom:16px;border-bottom:1px solid #edf0f5}
- .ev7-dimension:last-child{padding-bottom:0;border-bottom:0}
- .ev7-verdict{padding:15px 14px;gap:9px}
- .ev7-method{margin-top:24px}
- .ev7-coverage-item{padding:12px}
- .ev7-method-note{gap:6px}
+.ev7-dimension+.ev7-dimension { border-top:1px solid #e9edf3; }
+.ev7-dimension h3 { display:flex; align-items:center; gap:8px; grid-row:span 2; font-size:14px; line-height:22px; font-weight:600; }
+.ev7-dimension h3 .ic {
+  box-sizing:content-box; width:16px; height:16px; padding:6px; border-radius:50%;
+  color:var(--metric); background:color-mix(in srgb,var(--metric) 10%,white);
+}
+.ev7-score-row {
+  display:grid; grid-template-columns:62px minmax(0,1fr) 24px; gap:10px; align-items:center;
+  line-height:18px; font-size:12px; color:#596477;
+}
+.ev7-score-row b { font-size:13px; font-weight:600; color:#253044; text-align:right; font-variant-numeric:tabular-nums; }
+.ev7-score-track { height:7px; overflow:hidden; background:#eef1f6; border-radius:4px; }
+.ev7-score-track span { display:block; height:100%; background:linear-gradient(90deg,var(--metric),color-mix(in srgb,var(--metric) 68%,white)); border-radius:inherit; }
+.ev7-score-row+.ev7-score-row .ev7-score-track span { background:var(--prompt-bar); }
+.ev7-score-row+.ev7-score-row b { font-weight:500; color:#596477; }
+.evaluation-summary {
+  margin-top:14px; padding:14px 16px; border-radius:var(--ds-radius-card);
+  background:#f6f7fc; color:#434e64; font-size:14px; line-height:24px;
+}
+.evaluation-summary h3 { display:flex; align-items:center; gap:7px; font-size:14px; line-height:22px; font-weight:600; color:#283853; }
+.evaluation-summary h3 .ic { color:#7254d6; width:17px; height:17px; }
+.evaluation-summary h3+p { margin-top:6px; text-wrap:pretty; }
+@container ev7-evaluation (max-width:740px) {
+  .ev7-visual { gap:14px; padding-inline:12px; }
+  .ev7-dimension { grid-template-columns:94px minmax(0,1fr); column-gap:10px; }
+  .ev7-score-row { gap:6px; }
+}
+@container ev7-evaluation (max-width:640px) {
+  .ev7-visual { grid-template-columns:minmax(0,1fr); gap:10px; padding:14px; }
+  .ev7-radar svg { max-width:276px; }
+  .ev7-dimension { padding:9px 0; }
+}
+@container ev7-evaluation (max-width:500px) {
+  .ev7-cases { grid-template-columns:minmax(0,1fr); gap:10px; margin-bottom:16px; }
+  .ev7-case { padding:12px 14px; }
+  .ev7-case p { margin-top:6px; }
+}
+@container ev7-evaluation (max-width:328px) {
+  .ev7-dimension { grid-template-columns:minmax(0,1fr); }
+  .ev7-dimension h3 { grid-row:auto; }
 }
 
 /* V7: approved delta over the V6 workbench shell. */
@@ -473,21 +448,20 @@
 .save-btn[aria-pressed=true]{color:#ce3e56;border-color:#efbdc7;background:#fff0f3}
 .save-btn[aria-pressed=true] .ic{fill:#fbd2dc}
 .hero-aside.hero-rating{padding:20px;justify-content:flex-start;background:#fcfcfe}
-.hero-rating .rating-large{margin-top:0}
+.hero-rating .rating-large{margin-top:0;width:100%}
+.hero-rating .sample-score{margin-left:auto;color:#727c8c;font-size:12px;font-weight:400;letter-spacing:0}
+.hero-rating-unmeasured .sample-score{display:none}
 .hero-rating .rating-large strong{color:#e38b19;font-size:56px;letter-spacing:-2.5px;line-height:1.12}
 .hero-rating .rating-large>span{font-size:14px;color:#a0a7b1}
 .hero-rating .rating-stars{font-size:24px;line-height:32px;letter-spacing:3px;margin-top:7px;color:#e6e8ed}
 .hero-rating .stars-filled{color:#e99a26}
-.mini-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 15px;width:100%;margin-top:23px}
-.mini-metric{min-width:0;--meter:#3b82f6;--meter-end:#75c5fc}
-.mini-metric.green{--meter:#18a872;--meter-end:#59d5a2}
-.mini-metric.purple{--meter:#a665f0;--meter-end:#d38af7}
-.mini-metric.orange{--meter:#ee972f;--meter-end:#f6c45d}
+.mini-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;width:100%;margin-top:16px}
+.mini-metric{min-width:0}
 .mini-labels{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;line-height:20px;color:#6b7483}
 .mini-labels strong{font-size:12px;font-weight:600;color:#576273;font-variant-numeric:tabular-nums}
-.mini-track{height:6px;background:#eaeef4;border-radius:5px;overflow:hidden;margin-top:6px}
-.mini-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--meter),var(--meter-end))}
-.hero-rating .panel-link{margin-top:auto;padding-top:21px;font-size:13px}
+.mini-track{height:6px;background:#eaeef4;border-radius:5px;overflow:hidden;margin-top:4px}
+.mini-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--metric),color-mix(in srgb,var(--metric) 68%,white))}
+.hero-rating .panel-link{margin-top:auto;padding-top:15px;font-size:13px}
 .hero-agent .hero-kpis{margin-top:auto;padding-top:18px}
 .hero-agent .hero-capabilities{margin-bottom:23px}
 /* Clear titles; real introductions only in the capability section. */
@@ -498,17 +472,7 @@
 .section-heading-top{gap:10px}
 .content-section{margin-bottom:38px}
 .core-intro{font-size:14px;line-height:1.9;color:#657080;max-width:920px;margin-bottom:14px}
-.core-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 22px;padding:0;list-style:none}
-.core-points li{display:flex;align-items:flex-start;gap:8px;min-width:0;color:#7a8594;font-size:12px;line-height:21px}
-.core-points .ic{width:16px;height:16px;margin-top:3px;color:#8b9bb3}
-.core-points strong{display:block;font-size:14px;line-height:22px;font-weight:500;color:#384657;margin-bottom:3px}
-.core-points p{font-size:12px;line-height:21px}
-.ability-card h3{font-size:14px;line-height:23px}
-.fit-boundaries{background:#fff8ef;border-left-color:#f1e3d1}
-.fit-boundaries h3{color:#985d1d}
-.fit-boundaries h3 .ic{color:#d98a26}
-.fit-boundaries li{color:#a56c31}
-.fit-boundaries li .ic{color:#d38a2b}
+
 /* Compact comparison. SVG width is fixed so text does not grow with the column. */
 .pen-head strong{font-size:14px;line-height:22px}
 .pen-tag{font-size:12px;line-height:20px}
@@ -549,16 +513,12 @@
 .page-footnote{margin-top:32px}
 @container detail (max-width:740px){
  .detail-main .cases-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
- .core-points{grid-template-columns:1fr;gap:11px;margin-bottom:20px}
- .core-points strong{display:inline;margin-right:7px}
- .core-points p{display:inline}
  .pen-svg-wrap{padding:12px 8px}
 }
 @container detail (max-width:420px){
  .detail-main .cases-grid{grid-template-columns:minmax(0,1fr);gap:22px}
  .case-preview{aspect-ratio:1.95}
  .case-copy h3{min-height:0}
- .fit-boundaries{border-top-color:#f1e3d1}
 }
 @media(max-width:1280px){
  .detail-page{padding-bottom:100px}
@@ -573,9 +533,8 @@
 }
 @media(max-width:760px){
  .hero-skill .hero-aside.hero-rating{display:flex;flex-direction:column;align-items:flex-start;padding:20px}
- .hero-rating .rating-large{margin-top:0}
  .hero-rating .rating-stars{margin-top:8px}
- .mini-metrics{margin-top:20px;gap:15px 24px}
+ .mini-metrics{margin-top:16px;gap:10px 20px}
  .hero-rating .panel-link{width:100%;margin-top:17px;padding-top:0;border-top:0}
  .hero-agent .hero-kpis{margin-top:0;width:100%}
  .hero-agent .hero-capabilities{margin-bottom:20px}
@@ -614,15 +573,143 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
 .work-topbar .share-btn:hover{background:#f7f9fc;color:#242a33}
 .hero-actions{flex-wrap:wrap;row-gap:10px}
 
-/* Continuous reading above the existing repository and capability cards. */
-.core-intro{font-size:14px;line-height:26px;color:#0f1115;max-width:100%;margin:0 0 16px;font-weight:400}
-.core-points{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 23px;padding:0;list-style:none}
-.core-points li{display:flex;align-items:flex-start;gap:10px;color:#0f1115;font-size:14px;line-height:24px}
-.core-points .ic{width:17px;height:17px;margin-top:3px;color:#77869a}
-.core-points li>div{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
-.core-points strong{display:block;flex:none;margin:0;color:#0f1115;font-size:14px;line-height:24px;font-weight:600}
-.core-point-divider{display:block;width:1px;height:12px;flex:none;background:#dce1e8;align-self:center}
-.core-points p{display:block;flex:1;min-width:0;font-size:14px;line-height:24px;color:#22262d;font-weight:400;margin:0}
+/* Reading Skill header */
+.hero-skill .hero-lead { max-width:100%; text-wrap:pretty; }
+.hero-skill .hero-tags { gap:8px; }
+.hero-skill .hero-tags :is(.detail-exclusive,button.category-badge) { padding-inline:10px; }
+.hero-skill .hero-byline { color:var(--ds-secondary); }
+@media(max-width:480px) {
+  .hero-skill .hero-tags { gap:7px 6px; }
+  .hero-skill .hero-tags :is(.detail-exclusive,button.category-badge) { padding-inline:7px; }
+}
+
+/* Pair the package tree with the four reading highlights. */
+.skill-capability-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; }
+.skill-overview {
+  display:grid; grid-template-columns:clamp(244px,29cqi,272px) minmax(0,1fr);
+  gap:clamp(18px,2.5cqi,28px);
+}
+.repository { display:flex; flex-direction:column; min-width:0; }
+.repository .arch-repo-root strong { font-size:13px; }
+.repository .arch-repo-root > span { white-space:nowrap; }
+.repository .arch-tree { flex:1; display:grid; grid-template-rows:repeat(3,1fr); }
+.repository .arch-tree li { padding-block:5px; }
+.repository .arch-tree li::before { top:16px; }
+.repository .arch-tree li:last-child::after { height:17px; }
+.core-points {
+  display:grid; grid-template-rows:repeat(4,1fr); margin:0; padding:0;
+  list-style:none; color:var(--ds-ink); font-size:14px; line-height:22px;
+}
+.core-points li { display:flex; align-items:center; gap:9px; padding:10px 0; }
+.core-points li+li { border-top:1px solid #edf0f4; }
+.core-points .ic { width:17px; height:17px; color:#77869a; }
+.core-points li>div { display:flex; align-items:center; gap:10px; min-width:0; }
+.core-points strong { flex:none; min-width:7em; font-weight:600; }
+.core-point-divider { width:1px; height:12px; flex:none; background:#dce1e8; }
+.core-points p { min-width:0; color:#424b59; text-wrap:pretty; }
+@container detail (max-width:783px) {
+  .core-points { grid-template-rows:auto; }
+  .core-points li { align-items:flex-start; padding-block:8px; }
+  .core-points .ic { margin-top:2px; }
+  .core-points li>div { display:block; }
+  .core-point-divider { display:none; }
+}
+@container detail (max-width:680px) {
+  .skill-overview { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .skill-capability-layout { gap:18px; }
+  .repository .arch-repo-root { margin-top:12px; }
+  .repository .arch-tree { margin-top:8px; }
+}
+.ability-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.ability-card {
+  padding:18px 20px; border:1px solid var(--ds-line); border-radius:var(--ds-radius-card); min-width:0;
+}
+.ability-card h3 { display:flex; align-items:center; gap:10px; font-weight:600; line-height:24px; }
+.ability-card p { margin-top:10px; line-height:24px; color:var(--ds-secondary); text-wrap:pretty; }
+.ability-icon {
+  flex:none; width:30px; height:30px; border-radius:7px; display:grid; place-items:center;
+  color:var(--ds-primary); background:#edf3fe;
+}
+.ability-icon .ic { width:18px; height:18px; }
+.ability-card:nth-child(2) .ability-icon { color:#7152ad; background:#f3effc; }
+.ability-card:nth-child(3) .ability-icon { color:#1e795c; background:#e8f6ef; }
+.ability-card:nth-child(4) .ability-icon { color:#98641e; background:#fff5e3; }
+.ability-card:nth-child(5) .ability-icon { color:#15738c; background:#e9f6fa; }
+.ability-card:nth-child(6) .ability-icon { color:#a34a61; background:#fceef2; }
+@container detail (max-width:680px) {
+  .ability-grid { gap:14px 12px; }
+  .ability-card { padding:16px; }
+}
+@container detail (max-width:551px) {
+  .ability-grid { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Reading overview */
+.core-intro { font-size:14px; line-height:26px; color:var(--ds-ink); max-width:100%; margin:0; font-weight:400; text-wrap:pretty; }
+.core-intro + .skill-capability-layout { margin-top:24px; }
+
+/* Audience and reading scenarios */
+#skill-abilities .core-intro { line-height:24px; }
+#skill-abilities .core-intro + .core-intro { margin-top:10px; }
+.audience-intro,.tips-intro { margin-bottom:16px; font-size:14px; line-height:24px; text-wrap:pretty; }
+.audience-intro ul { margin:12px 0 0; padding-left:1.2em; }
+.audience-intro li+li { margin-top:4px; }
+.audience-intro li::marker { color:#8293ac; }
+.audience-frame { border:1px solid var(--ds-line); border-radius:var(--ds-radius-card); overflow:hidden; }
+.audience-table {
+  width:100%; table-layout:fixed; border-spacing:0; text-align:left;
+  font-size:14px; line-height:22px; color:#394352;
+}
+.audience-person { width:34%; }
+.stage-name { width:20%; }
+.stage-method { width:47%; }
+.audience-table th,.audience-table td { padding:11px 15px; text-align:left; vertical-align:middle; }
+.audience-table th { color:var(--ds-ink); font-weight:600; }
+.audience-table thead th { background:#f5f7fa; padding-block:10px; color:#485367; }
+.audience-table tbody tr > * { border-top:1px solid #ebedf2; }
+.audience-table tbody th span { display:flex; align-items:center; gap:9px; }
+.audience-table .ic { width:17px; height:17px; color:#7185a4; }
+.audience-table td { text-wrap:pretty; }
+.audience-table td span { display:inline-block; }
+.stage-table td:last-child { color:#242d3b; }
+@media (hover:hover) {
+  .audience-table tbody tr:hover { background:#f7faff; }
+}
+@container detail (max-width:710px) {
+  .audience-table th,.audience-table td { padding-inline:11px; }
+  .audience-person { width:39%; }
+  .stage-name { width:128px; }
+  .audience-table tbody th span { gap:6px; }
+}
+@container detail (max-width:551px) {
+  .audience-table,.audience-table tbody { display:block; }
+  .audience-table colgroup { display:none; }
+  .audience-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .audience-table tbody tr { display:grid; gap:6px; padding:13px 14px; }
+  .audience-table tbody tr+tr { border-top:1px solid var(--ds-line); }
+  .audience-table tbody tr > * { border:0; padding:0; }
+  #skill-audience td { padding-left:23px; }
+  .stage-table td { display:grid; grid-template-columns:4em minmax(0,1fr); gap:10px; }
+  .stage-table td::before { content:attr(data-label); color:var(--ds-secondary); }
+}
+
+#skill-inputs .materials-files { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#skill-inputs .sp-source-delivery-card { padding:14px; height:auto; }
+#skill-inputs .sp-delivery-main { align-items:flex-start; gap:9px; }
+#skill-inputs .sp-delivery-info :is(strong,small) { white-space:normal; overflow:visible; }
+#skill-inputs .sp-delivery-info small { color:var(--ds-secondary); margin-top:4px; }
+.material-icon { flex:none; color:#7286a4; display:flex; margin-top:2px; }
+.material-icon .ic { width:18px; height:18px; }
+.materials-group--final .material-icon { color:#348c68; }
+#skill-inputs .materials-heading { flex-wrap:wrap; row-gap:5px; }
+.materials-note { color:var(--ds-secondary); font-size:13px; line-height:21px; margin:0 0 0 auto; }
+@container detail (max-width:455px) {
+  .materials-note { flex-basis:100%; margin:0; text-wrap:pretty; }
+}
+@container detail (max-width:720px) {
+  #skill-inputs .materials-files { grid-template-columns:minmax(0,1fr); }
+  #skill-inputs .sp-source-delivery-card { padding:12px; min-height:0; }
+}
 
 /* Two identity tags, then the specific institution, then the task. */
 .peer-slide{padding:16px;min-height:238px}
@@ -655,17 +742,11 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
  .follow-actions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:8px}
  .follow-actions .primary-btn,.follow-actions .secondary-btn{padding:0 8px;gap:6px;min-width:0;font-size:14px;font-weight:500}
  .follow-actions .task-start .ic,.follow-actions .task-start .ds-icon{width:16px;height:16px}
- .core-points li{gap:8px}
- .core-points li>div{gap:8px}
  .peer-slide{padding:16px}
 }
 @media(max-width:360px){
  .follow-actions{grid-template-columns:minmax(0,1fr)}
  .detail-page{padding-bottom:144px}
- .core-points li>div{display:block}
- .core-points strong{display:inline;margin-right:8px}
- .core-point-divider{display:none}
- .core-points p{display:inline}
 }
 
 /* V8 evaluation conclusion: restrained report summary, scoped to this component. */
@@ -793,200 +874,326 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
  .hero-tags button.category-badge:active{transform:none}
 }
 </style><!-- workbench-theme --></head>
-<body data-page="skill"><svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"></path></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"></path></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol><symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></symbol><symbol id="i-message-square-plus" viewBox="0 0 24 24"><path d="M21 11.5c0 5-4 8.5-9 8.5-2 0-3.3-.3-5-1l-4 2v-5a8.7 8.7 0 0 1-1-4.5C2 6.6 6.5 3 12 3s9 3.5 9 8.5z"></path><path d="M12 7v8m-4-4h8"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c-3-2-4-4-4-7a7 7 0 0 1 14 0c0 3-1 5-4 7l-1 2h-4z"></path></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="m8 12-2 9 6-3 6 3-2-9"></path></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 .9-2.8H19c2 0 3-1.8 3-4A9 9 0 0 0 12 3Z"></path><circle cx="7" cy="11" r="1"></circle><circle cx="10" cy="7" r="1"></circle><circle cx="15" cy="7" r="1"></circle></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h8l-1 8 9-12h-8z"></path></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="9" y="15" width="7" height="6" rx="1"></rect><path d="M6.5 10v3h11v-3M12.5 13v2"></path></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5v15h4V5H4Zm6-2v17h4V3h-4Zm6 4v13h4V7h-4Z"></path></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3z"></path></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3-6 8-6s8 2 8 6"></path></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.5c0 4-8.5 10-8.5 10s-8.5-6-8.5-10a5 5 0 0 1 8.5-3.3 5 5 0 0 1 8.5 3.3Z"></path></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 13.4 6.6 4.2M15.3 6.4 8.7 10.6"></path></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2ZM12 7v14"></path></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><circle cx="11" cy="14" r="3"></circle><path d="m13.2 16.2 3 3"></path></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 7 2 2 4-4M12 7h9M3 17l2 2 4-4m3 2h9"></path></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 10h18M10 3v18"></path></symbol><symbol id="i-file-chart" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path><path d="M8 17v-3m4 3v-6m4 6v-4"></path></symbol><symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-7-3 4 4 0 0 0-1 6 4 4 0 0 0 1 6 4 4 0 0 0 7 3V8Zm0 0a4 4 0 0 1 7-3 4 4 0 0 1 1 6 4 4 0 0 1-1 6 4 4 0 0 1-7 3V8Z"></path><path d="M8 9v5m8-4v5"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="m12 6-7 10m7-10 7 10M7 18h10"></path></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"></rect><rect x="9" y="2" width="6" height="4" rx="1"></rect><path d="M9 11h6m-6 4h6m-6 4h4"></path></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm5 3v5c3 3 7 3 10 0v-5M21 10v7"></path></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3M3 3h5M16 3h5"></path><path d="M12 16v2a4 4 0 0 0 8 0v-2"></path><circle cx="20" cy="14" r="2"></circle></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"></path></symbol><symbol id="i-users-round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M2 20v-1c0-4 3-6 7-6s7 2 7 6v1M16 5a3 3 0 0 1 0 6M18 14c3 0 4 3 4 6"></path></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m10.3 3.7-8.5 14.5A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.7a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v5m0 3h.01"></path></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"></path><circle cx="11" cy="11" r="3"></circle><path d="m13.5 13.5 3 3"></path></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><circle cx="6" cy="3" r="2"></circle><circle cx="6" cy="21" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M6 5v14m0-7c9 0 12-2 12-4"></path></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="m2 12 4 4 8-8m-6 4 4 4 10-10"></path></symbol><symbol id="i-file-stack" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v13m5-11v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V11l-5-4zM16 7v5h5"></path></symbol><symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3M8 15h8"></path></symbol><symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11a2 2 0 0 0-2 2c0 3-.7 5-2 7m4-9a2 2 0 0 1 2 2c0 3-.7 6-1.5 8M6 15v-2a6 6 0 0 1 12 0v3M3 15v-2a9 9 0 0 1 18 0v2"></path></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-7M3 5v5h5M12 7v5l4 2"></path></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 2 4 3 9 3s9-1 9-3V5M3 12c0 2 4 3 9 3s9-1 9-3"></path></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5v7h5V7Zm10 0h-4v7h5V7Z"></path></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 7 2 2 4-4"></path></symbol><symbol id="i-file-input" viewBox="0 0 24 24"><path d="M12 2h6l4 4v14a2 2 0 0 1-2 2H9m9-20v5h4M2 13h14m-4-4 4 4-4 4"></path></symbol><symbol id="i-file-output" viewBox="0 0 24 24"><path d="M12 2h6l4 4v14a2 2 0 0 1-2 2H9m9-18v5h4M2 13h14m-4-4 4 4-4 4"></path></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"></path></symbol><symbol id="i-book-marked" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4V3Z"></path></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M9 4v6M15 14v6"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2ZM12 7v14"></path></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path><path d="M8 17v-3m4 3v-6m4 6v-4"></path></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 7 2 2 4-4"></path></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"></path></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"></path></symbol><!-- capability-symbols --></defs></svg><div class="work-area"><main class="detail-page"><header class="hero hero-skill" id="top"><div class="hero-primary"><div class="hero-kicker"><span class="kind-badge skill"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg>科研 Skill</span><span class="detail-exclusive"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ds-exclusive"></use></svg>专享</span></div><h1>SCI 论文精读与证据核验 Skill</h1><p class="hero-lead">将论文观点、关键数据与图表放在一起精读，逐条关联 DOI 和原文位置，生成可复核、可用于组会与综述的阅读成果。</p><div class="hero-tags" role="group" aria-label="能力标签" data-tag-kind="skill"><button class="category-badge" type="button" aria-pressed="false">论文精读</button><button class="category-badge" type="button" aria-pressed="false">证据核验</button><button class="category-badge" type="button" aria-pressed="false">图表联动</button><button class="category-badge" type="button" aria-pressed="false">组会汇报</button></div><p class="hero-byline"><span>数愈科研评测团队</span><i aria-hidden="true"></i><span>更新于 2026-11-18</span></p><div class="hero-actions"><button class="primary-btn local-action task-start" data-message="静态设计预览：此入口将连接科研工作台中的真实任务。" aria-label="使用Skill开始任务"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>使用Skill开始任务</span></button><button class="secondary-btn save-btn" aria-pressed="false"><svg class="ic " aria-hidden="true"><use href="#i-heart"></use></svg><span>收藏</span></button></div></div><div class="hero-aside hero-rating ds-card-interaction" aria-label="综合评分与能力概览"><div class="rating-large"><strong>4.7</strong><span>/ 5.0</span></div><div class="rating-stars" role="img" aria-label="4.7 星，页面设计模拟评分"><span aria-hidden="true">★★★★★</span><span class="stars-filled" aria-hidden="true">★★★★★</span></div><div class="mini-metrics"><div class="mini-metric blue"><div class="mini-labels"><span>观点保真</span><strong>4.8</strong></div><div class="mini-track" role="meter" aria-label="观点保真" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.8"><span style="width:96%"></span></div></div><div class="mini-metric green"><div class="mini-labels"><span>证据追溯</span><strong>4.9</strong></div><div class="mini-track" role="meter" aria-label="证据追溯" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.9"><span style="width:98%"></span></div></div><div class="mini-metric purple"><div class="mini-labels"><span>图表联动</span><strong>4.6</strong></div><div class="mini-track" role="meter" aria-label="图表联动" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.6"><span style="width:92%"></span></div></div><div class="mini-metric orange"><div class="mini-labels"><span>复杂附表</span><strong>3.8</strong></div><div class="mini-track" role="meter" aria-label="复杂附表" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3.8"><span style="width:76%"></span></div></div></div><a class="panel-link hero-certification-link" href="#skill-evaluation" title="查看完整评测"><!-- evaluation-certification --><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></header><nav class="anchor-nav" aria-label="详情页章节"><a href="#skill-abilities" class="current">核心能力</a><a href="#skill-audience" class="">适用人群和边界</a><a href="#skill-inputs" class="">准备与交付</a><a href="#skill-evaluation" class="">多维评测</a><a href="#skill-compare" class="">实例穿透</a><a href="#skill-cases" class="">真实案例</a></nav><div class="detail-grid"><div class="detail-main"><section class="content-section" id="skill-abilities"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">01</span><h2>核心能力</h2></div></header><p class="core-intro">面向英文医学科研论文，围绕研究问题、研究设计与关键结局开展结构化精读，将作者的核心观点、限定条件和阴性结果放回原文语境中理解。阅读过程中，逐项关联关键数据、图表与证据出处，保留 DOI 和原文位置，方便核对结论依据。最终形成相互对应的精读笔记、证据清单与图表解读，便于文献综述、组会汇报和课题讨论，并标明缺失信息及仍需人工复核的内容。</p><ul class="core-points"><li><svg class="ic" aria-hidden="true"><use href="#i-book-open"></use></svg><div><strong>读懂核心</strong><span class="core-point-divider" aria-hidden="true"></span><p>梳理研究设计与主要结局，保留作者观点及其适用条件。</p></div></li><li><svg class="ic" aria-hidden="true"><use href="#i-file-search"></use></svg><div><strong>核对证据</strong><span class="core-point-divider" aria-hidden="true"></span><p>将关键数据与 DOI、原文位置对应，标明待核验信息。</p></div></li><li><svg class="ic" aria-hidden="true"><use href="#i-file-stack"></use></svg><div><strong>形成成果</strong><span class="core-point-divider" aria-hidden="true"></span><p>整理精读笔记、证据清单与图表解读，便于复核和汇报。</p></div></li></ul><div class="skill-capability-layout"><aside class="repository" aria-label="论文精读技能包"><div class="repository-heading"><svg class="ic " aria-hidden="true"><use href="#i-code"></use></svg>SKILL PACKAGE</div><div class="repository-root"><svg class="ic " aria-hidden="true"><use href="#i-folder"></use></svg>paper-reading/</div><ul class="repository-tree"><li><strong>SKILL.md</strong><span>精读规则与输出约束</span></li><li><strong>references/</strong><span>方法与核验规范</span></li><li><strong>scripts/</strong><span>数据与引用检查</span></li><li><strong>assets/</strong><span>精读报告模板</span></li></ul></aside><div class="ability-grid"><article class="ability-card"><div class="ability-icon"><svg class="ic " width="23" height="23" aria-hidden="true"><use href="#i-book-open"></use></svg></div><div class="ability-text"><h3>核心观点精读</h3><p>区分研究发现、限制条件和作者原意。</p></div></article><article class="ability-card"><div class="ability-icon"><svg class="ic " width="23" height="23" aria-hidden="true"><use href="#i-file-search"></use></svg></div><div class="ability-text"><h3>证据来源核验</h3><p>将引文、DOI 与原文位置对应呈现。</p></div></article><article class="ability-card"><div class="ability-icon"><svg class="ic " width="23" height="23" aria-hidden="true"><use href="#i-table-2"></use></svg></div><div class="ability-text"><h3>图表数据联动</h3><p>正文指标、表格与图像一起理解。</p></div></article><article class="ability-card"><div class="ability-icon"><svg class="ic " width="23" height="23" aria-hidden="true"><use href="#i-list-checks"></use></svg></div><div class="ability-text"><h3>结构化精读成果</h3><p>输出可复核、便于汇报的研究笔记。</p></div></article></div></div></section><section class="content-section" id="skill-audience"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">02</span><h2>适用人群和边界</h2></div></header><div class="fit-grid"><div class="fit-audience"><h3><svg class="ic " width="16" height="16" aria-hidden="true"><use href="#i-users-round"></use></svg> 适用人群</h3><div class="audience-list"><div class="audience-item"><div class="audience-glyph"><svg class="ic " width="19" height="19" aria-hidden="true"><use href="#i-graduation-cap"></use></svg></div><div><strong>医学硕博生</strong><span>论文选题、文献综述与组会准备</span></div></div><div class="audience-item"><div class="audience-glyph"><svg class="ic " width="19" height="19" aria-hidden="true"><use href="#i-stethoscope"></use></svg></div><div><strong>临床医生</strong><span>快速掌握高质量临床研究要点</span></div></div><div class="audience-item"><div class="audience-glyph"><svg class="ic " width="19" height="19" aria-hidden="true"><use href="#i-briefcase-business"></use></svg></div><div><strong>医学研究团队</strong><span>对比干预证据、核对研究结果</span></div></div></div></div><div class="fit-boundaries"><h3><svg class="ic " width="16" height="16" aria-hidden="true"><use href="#i-shield-check"></use></svg> 使用边界</h3><ul><li><svg class="ic " width="14" height="14" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><span>无法可靠读取的扫描件需要先整理文本</span></li><li><svg class="ic " width="14" height="14" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><span>复杂附表与关键数值仍需人工回源核对</span></li><li><svg class="ic " width="14" height="14" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><span>不替代系统综述的正式双人独立提取</span></li></ul></div></div></section><section class="content-section" id="skill-inputs"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">03</span><h2>准备与交付</h2></div></header><div class="materials-group"><div class="materials-heading "><svg class="ic " aria-hidden="true"><use href="#i-file-input"></use></svg><h3>需要准备</h3><span class="materials-count">2 项</span></div><div class="materials-files"><article class="sp-source-delivery-card">
-  <div class="sp-delivery-main">
-    <span class="sp-delivery-file-icon is-pdf" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M8.8 2.2c-.7 3.2.2 6.5 2.4 9.2 1.3 1.6 2.7 2.7 3.8 2.9.8.1 1.1-.6.6-1.2-.8-1-3.6-1.1-6.4-.5-2.8.6-5.5 1.8-6.5 2.8-.6.6-.1 1.3.7 1 1.8-.8 3.6-3.5 4.8-6.1 1.3-2.8 2-5.7 1.5-7.8-.2-.8-.8-.9-.9-.3z"></path></svg></span>
-    <span class="sp-delivery-info">
-      <strong title="论文原文全文.pdf">论文原文全文.pdf</strong>
-      <small>必需 · 包含正文与图表 · PDF</small>
-    </span>
+<body data-page="skill"><svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"></path></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"></path></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol><symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></symbol><symbol id="i-message-square-plus" viewBox="0 0 24 24"><path d="M21 11.5c0 5-4 8.5-9 8.5-2 0-3.3-.3-5-1l-4 2v-5a8.7 8.7 0 0 1-1-4.5C2 6.6 6.5 3 12 3s9 3.5 9 8.5z"></path><path d="M12 7v8m-4-4h8"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c-3-2-4-4-4-7a7 7 0 0 1 14 0c0 3-1 5-4 7l-1 2h-4z"></path></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="m8 12-2 9 6-3 6 3-2-9"></path></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 .9-2.8H19c2 0 3-1.8 3-4A9 9 0 0 0 12 3Z"></path><circle cx="7" cy="11" r="1"></circle><circle cx="10" cy="7" r="1"></circle><circle cx="15" cy="7" r="1"></circle></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h8l-1 8 9-12h-8z"></path></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="9" y="15" width="7" height="6" rx="1"></rect><path d="M6.5 10v3h11v-3M12.5 13v2"></path></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5v15h4V5H4Zm6-2v17h4V3h-4Zm6 4v13h4V7h-4Z"></path></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3z"></path></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3-6 8-6s8 2 8 6"></path></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.5c0 4-8.5 10-8.5 10s-8.5-6-8.5-10a5 5 0 0 1 8.5-3.3 5 5 0 0 1 8.5 3.3Z"></path></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 13.4 6.6 4.2M15.3 6.4 8.7 10.6"></path></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2ZM12 7v14"></path></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><circle cx="11" cy="14" r="3"></circle><path d="m13.2 16.2 3 3"></path></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 7 2 2 4-4M12 7h9M3 17l2 2 4-4m3 2h9"></path></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 10h18M10 3v18"></path></symbol><symbol id="i-file-chart" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path><path d="M8 17v-3m4 3v-6m4 6v-4"></path></symbol><symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-7-3 4 4 0 0 0-1 6 4 4 0 0 0 1 6 4 4 0 0 0 7 3V8Zm0 0a4 4 0 0 1 7-3 4 4 0 0 1 1 6 4 4 0 0 1-1 6 4 4 0 0 1-7 3V8Z"></path><path d="M8 9v5m8-4v5"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="m12 6-7 10m7-10 7 10M7 18h10"></path></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"></rect><rect x="9" y="2" width="6" height="4" rx="1"></rect><path d="M9 11h6m-6 4h6m-6 4h4"></path></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm5 3v5c3 3 7 3 10 0v-5M21 10v7"></path></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3M3 3h5M16 3h5"></path><path d="M12 16v2a4 4 0 0 0 8 0v-2"></path><circle cx="20" cy="14" r="2"></circle></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"></path></symbol><symbol id="i-users-round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M2 20v-1c0-4 3-6 7-6s7 2 7 6v1M16 5a3 3 0 0 1 0 6M18 14c3 0 4 3 4 6"></path></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m10.3 3.7-8.5 14.5A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.7a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v5m0 3h.01"></path></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"></path><circle cx="11" cy="11" r="3"></circle><path d="m13.5 13.5 3 3"></path></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><circle cx="6" cy="3" r="2"></circle><circle cx="6" cy="21" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M6 5v14m0-7c9 0 12-2 12-4"></path></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="m2 12 4 4 8-8m-6 4 4 4 10-10"></path></symbol><symbol id="i-file-stack" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v13m5-11v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V11l-5-4zM16 7v5h5"></path></symbol><symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3M8 15h8"></path></symbol><symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11a2 2 0 0 0-2 2c0 3-.7 5-2 7m4-9a2 2 0 0 1 2 2c0 3-.7 6-1.5 8M6 15v-2a6 6 0 0 1 12 0v3M3 15v-2a9 9 0 0 1 18 0v2"></path></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-7M3 5v5h5M12 7v5l4 2"></path></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 2 4 3 9 3s9-1 9-3V5M3 12c0 2 4 3 9 3s9-1 9-3"></path></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5v7h5V7Zm10 0h-4v7h5V7Z"></path></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 7 2 2 4-4"></path></symbol><symbol id="i-file-input" viewBox="0 0 24 24"><path d="M12 2h6l4 4v14a2 2 0 0 1-2 2H9m9-20v5h4M2 13h14m-4-4 4 4-4 4"></path></symbol><symbol id="i-file-output" viewBox="0 0 24 24"><path d="M12 2h6l4 4v14a2 2 0 0 1-2 2H9m9-18v5h4M2 13h14m-4-4 4 4-4 4"></path></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"></path></symbol><symbol id="i-book-marked" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4V3Z"></path></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M9 4v6M15 14v6"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2ZM12 7v14"></path></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path><path d="M8 17v-3m4 3v-6m4 6v-4"></path></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 7 2 2 4-4"></path></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"></path></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"></path></symbol><!-- capability-symbols --></defs></svg><div class="work-area"><main class="detail-page"><header class="hero hero-skill" id="top"><div class="hero-primary"><div class="hero-kicker"><span class="kind-badge skill"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg>科研 Skill</span><span class="detail-exclusive"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ds-exclusive"></use></svg>专享</span></div>
+<h1></h1>
+<p class="hero-lead"></p>
+<div class="hero-tags" role="group" aria-label="能力标签" data-tag-kind="skill"></div>
+<p class="hero-byline"></p>
+<div class="hero-actions"><button class="primary-btn local-action task-start" data-message="静态设计预览：此入口将连接科研工作台中的真实任务。" aria-label="使用Skill开始任务"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>使用Skill开始任务</span></button><button class="secondary-btn save-btn" aria-pressed="false"><svg class="ic " aria-hidden="true"><use href="#i-heart"></use></svg><span>收藏</span></button></div></div><div class="hero-aside hero-rating ds-card-interaction" aria-label="综合评分与能力概览"><div class="rating-large"><strong>4.7</strong><span>/ 5.0</span><small class="sample-score">示例评分</small></div><div class="rating-stars" role="img" aria-label="4.7 星，页面设计模拟评分"><span aria-hidden="true">★★★★★</span><span class="stars-filled" aria-hidden="true">★★★★★</span></div><div class="mini-metrics">
+  <div class="mini-metric" style="--metric:#3b82f6" data-icon="book-open" data-prompt="3.8">
+    <div class="mini-labels"><span>观点保真</span><strong>4.8</strong></div><div class="mini-track"></div>
   </div>
-</article><article class="sp-source-delivery-card">
-  <div class="sp-delivery-main">
-    <span class="sp-delivery-file-icon is-generic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
-    <span class="sp-delivery-info">
-      <strong title="精读关注重点.txt">精读关注重点.txt</strong>
-      <small>可选 · 关注的结局与研究问题 · TXT</small>
-    </span>
+  <div class="mini-metric" style="--metric:#10ad77" data-icon="shield-check" data-prompt="3.1">
+    <div class="mini-labels"><span>证据追溯</span><strong>4.9</strong></div><div class="mini-track"></div>
   </div>
-</article></div></div><div class="materials-group materials-group--final"><div class="materials-heading outputs"><svg class="ic " aria-hidden="true"><use href="#i-file-output"></use></svg><h3>最终交付</h3><span class="materials-count">2 项</span></div><div class="materials-files"><article class="sp-source-delivery-card">
-  <div class="sp-delivery-main">
-    <span class="sp-delivery-file-icon is-word" aria-hidden="true"><svg class="sp-delivery-file-letter" viewBox="0 0 18 18"><path d="M1.8 3h2.8l1.7 7.7L8 3h2.2l1.7 7.7L13.6 3h2.7l-3 12h-2.6L9 8.2 7.3 15H4.7z"></path></svg></span>
-    <span class="sp-delivery-info">
-      <strong title="结构化论文精读报告.docx">结构化论文精读报告.docx</strong>
-      <small>研究设计、核心观点与局限 · Word</small>
-    </span>
+  <div class="mini-metric" style="--metric:#a15cef" data-icon="table-2" data-prompt="3.7">
+    <div class="mini-labels"><span>图表联动</span><strong>4.6</strong></div><div class="mini-track"></div>
   </div>
-</article><article class="sp-source-delivery-card">
-  <div class="sp-delivery-main">
-    <span class="sp-delivery-file-icon is-generic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
-    <span class="sp-delivery-info">
-      <strong title="证据与图表核对清单.xlsx">证据与图表核对清单.xlsx</strong>
-      <small>关键数据、DOI 与原文页码 · XLSX</small>
-    </span>
+  <div class="mini-metric" style="--metric:#ed8b22" data-icon="scan-search" data-prompt="3.6">
+    <div class="mini-labels"><span>复杂附表</span><strong>3.8</strong></div><div class="mini-track"></div>
   </div>
-</article></div></div></section><section class="content-section" id="skill-evaluation"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">04</span><h2>多维评测报告</h2></div></header><div class="ev7-evaluation">
-  <h3 class="ev7-subheading">代表性测试用例</h3>
+  <div class="mini-metric" style="--metric:#0699ac" data-icon="brain-circuit" data-prompt="3.9">
+    <div class="mini-labels"><span>方法拆解</span><strong>4.5</strong></div><div class="mini-track"></div>
+  </div>
+</div><a class="panel-link hero-certification-link" href="#skill-evaluation" title="查看完整评测"><!-- evaluation-certification --><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></header><nav class="anchor-nav" aria-label="详情页章节"><a href="#skill-abilities" class="current">核心能力</a><a href="#skill-audience" class="">适用人群</a><a href="#skill-tips">科研技巧</a><a href="#skill-evaluation">多维评测</a><a href="#skill-inputs">准备与交付</a><a href="#skill-cases" class="">真实案例</a></nav><div class="detail-grid"><div class="detail-main"><section class="content-section" id="skill-abilities"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">01</span><h2>核心能力</h2></div></header>
+<p class="core-intro">以三遍递进式阅读为核心，融合5C文献评估框架、批判性阅读方法与证据分析机制，将一篇论文系统拆解为研究背景、科学问题、创新贡献、技术方法、实验设计、研究结论与潜在局限。</p>
+<p class="core-intro">第一遍快速判断论文的研究价值与阅读优先级，第二遍深入理解研究方法、核心图表和实验数据，第三遍站在研究者与审稿人的视角，推演研究过程、审查论证逻辑、识别复现风险。进一步结合原文证据溯源、多篇文献交叉对比与七大深度追问，帮助你理解作者为什么这样研究、现有证据能否支撑结论，以及哪些研究方法值得借鉴、哪些问题仍有进一步探索的空间。</p>
+<div class="skill-capability-layout">
+<div class="skill-overview">
+<aside class="arch-package repository" aria-label="论文精读技能包">
+  <div class="arch-package-heading"><svg class="arch-icon" aria-hidden="true"><use href="#i-code"></use></svg><span>SKILL PACKAGE</span></div>
+  <div class="arch-repo-root"><svg class="arch-icon" aria-hidden="true"><use href="#i-folder"></use></svg><strong></strong><span>技能包</span></div>
+  <ul class="arch-tree">
+    <li><span class="arch-file-name arch-file-name--entry">SKILL.md</span><span class="arch-file-note">精读与笔记规范</span></li>
+    <li title="references/li-mu-method.md"><span class="arch-file-name">references/</span><span class="arch-file-note">李沐精读方法</span></li>
+    <li title="agents/openai.yaml"><span class="arch-file-name">agents/</span><span class="arch-file-note">助手配置与提示词</span></li>
+  </ul>
+</aside>
+<ul class="core-points">
+  <li><svg class="ic" aria-hidden="true"><use href="#i-file-search"></use></svg><div><strong>5C 文献评估</strong><span class="core-point-divider" aria-hidden="true"></span><p>多维度判断论文价值，智能划分精读、略读与跳过优先级。</p></div></li>
+  <li><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg><div><strong>三遍递进精读</strong><span class="core-point-divider" aria-hidden="true"></span><p>从宏观理解到方法解析，再到批判性审查与复现推演。</p></div></li>
+  <li><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg><div><strong>三色证据评估</strong><span class="core-point-divider" aria-hidden="true"></span><p>关联研究主张与原始数据，识别证据强弱及潜在论证漏洞。</p></div></li>
+  <li><svg class="ic" aria-hidden="true"><use href="#i-book-marked"></use></svg><div><strong>交互式科研笔记</strong><span class="core-point-divider" aria-hidden="true"></span><p>整合原文图表、公式解析、证据评估与七大深度追问。</p></div></li>
+</ul>
+</div>
+<div class="ability-grid" role="group" aria-label="六大核心能力">
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-file-search"></use></svg></span>5C 智能文献筛选</h3>
+    <p>从论文类型、研究背景、假设合理性、核心贡献和表达清晰度五个维度评估文献，结合你的研究方向，给出精读、略读或暂时跳过的建议及理由。</p>
+  </article>
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-brain-circuit"></use></svg></span>研究方法深度拆解</h3>
+    <p>梳理研究动机、技术路线、核心公式与实验流程，用通俗语言解释复杂概念，区分已有方法与真正的创新点，帮助你理解作者为什么这样设计。</p>
+  </article>
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>三色证据评估</h3>
+    <p>将论文核心结论与对应的实验数据、图表逐一关联，使用绿、黄、红三种颜色标记证据支持程度，识别过度解读和仍需验证的结论。</p>
+  </article>
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"></use></svg></span>论文复现推演</h3>
+    <p>按照实际复现流程梳理数据来源、实验条件、关键参数、算法步骤和评价指标，标记论文未交代的细节、潜在风险与待确认事项。</p>
+  </article>
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-network"></use></svg></span>多篇论文对比与文献地图</h3>
+    <p>围绕同一研究问题，横向比较不同论文的方法、数据、实验条件与结果，追踪引用关系和技术演进，梳理研究脉络与尚未解决的问题。</p>
+  </article>
+  <article class="ability-card">
+    <h3><span class="ability-icon"><svg class="ic" aria-hidden="true"><use href="#i-book-marked"></use></svg></span>交互式精读笔记</h3>
+    <p>自动生成结构化 HTML 阅读笔记，整合论文原图、数学公式、方法解析、证据评估和研究建议。支持图表查看、原文定位与追加分析，方便长期保存和复用。</p>
+  </article>
+</div>
+</div>
+</section>
+<section class="content-section" id="skill-audience">
+  <header class="section-heading">
+    <div class="section-heading-top"><span class="section-no" aria-hidden="true">02</span><h2 id="audience-title">适用人群</h2></div>
+  </header>
+  <div class="audience-intro">
+    <p>特别推荐给正在开题选文、撰写综述、定期做组会汇报，或准备复现论文方法的硕博生和科研人员。一批文献里，有的值得逐段精读，有的只需要看懂一张图或一段方法。李沐论文精读 Skill 能帮你先分配阅读时间，再把需要引用的结论、图表和原文位置放在一起。几周后写综述或准备答辩时，你仍然能查到当初为什么采信这条结论。</p>
+    <ul aria-label="论文阅读中的常见问题">
+      <li>开题前下载了几十篇论文，读完摘要还是不知道该先读哪几篇。</li>
+      <li>读懂了方法的大意，却说不清作者沿用了什么、真正改进了什么。</li>
+      <li>组会 PPT 已经做完，导师一问“这个数字出自哪张表”，还得从头翻论文。</li>
+      <li>几篇研究结论看似矛盾，分不清差异来自研究对象、指标定义还是实验条件。</li>
+      <li>准备复现实验，动手后才发现关键参数和数据处理步骤没有交代清楚。</li>
+      <li>想从论文局限里找选题，却不知道下一步该补什么证据、怎样验证。</li>
+    </ul>
+  </div>
+  <div class="audience-frame">
+    <table class="audience-table" aria-labelledby="audience-title">
+      <colgroup><col class="audience-person"><col></colgroup>
+      <thead>
+        <tr><th scope="col">适用人群</th><th scope="col">典型使用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-book-open"></use></svg>本科生与科研入门者</span></th>
+          <td data-label="典型使用场景"><div><span>初次接触英文论文、</span><span>学习专业文献阅读方法</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"></use></svg>硕士研究生</span></th>
+          <td data-label="典型使用场景"><div><span>开题准备、</span><span>文献筛选、</span><span>撰写研究综述</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"></use></svg>博士研究生</span></th>
+          <td data-label="典型使用场景"><div><span>深度精读、</span><span>组会汇报、</span><span>寻找研究创新点</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"></use></svg>临床医生与医学科研人员</span></th>
+          <td data-label="典型使用场景"><div><span>临床研究阅读、</span><span>循证文献分析、</span><span>专业知识更新</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-library"></use></svg>高校教师与科研人员</span></th>
+          <td data-label="典型使用场景"><div><span>课题申报、</span><span>研究方案设计、</span><span>学术论文评审</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-code"></use></svg>算法工程师与研发人员</span></th>
+          <td data-label="典型使用场景"><div><span>前沿技术调研、</span><span>论文复现、</span><span>算法改进</span></div></td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-users-round"></use></svg>科研团队与实验室</span></th>
+          <td data-label="典型使用场景"><div><span>组会研讨、</span><span>研究方向调研、</span><span>团队文献共享</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="content-section" id="skill-tips">
+  <header class="section-heading">
+    <div class="section-heading-top"><span class="section-no" aria-hidden="true">03</span><h2 id="stage-title">科研技巧</h2></div>
+  </header>
+  <p class="tips-intro">一篇论文要读到哪一遍，取决于你打算怎么用它。筛文献时，第一遍先判断哪些内容值得细读。哪怕只用得上一段方法，记下页码也可以先停。写综述或准备组会时，第二遍从准备引用的那句话出发，回到原图和数据，看看证据能否支撑这个说法。准备复现时，第三遍可以先合上论文，自己列一遍步骤，再让 Skill 对照原文，分清哪些细节是自己漏读了，哪些是作者没写清楚。</p>
+  <div class="audience-frame">
+    <table class="audience-table stage-table" aria-labelledby="stage-title">
+      <colgroup><col class="stage-name"><col class="stage-method"><col></colgroup>
+      <thead>
+        <tr><th scope="col">科研阶段</th><th scope="col">使用技巧</th><th scope="col">核心收益</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-network"></use></svg>进入新领域</span></th>
+          <td data-label="使用技巧">选一篇综述和几篇原始研究，让 Skill 标出它们共同引用的论文，画出文献地图。</td>
+          <td data-label="核心收益">找出值得先读的论文，理清主要方法的来龙去脉。</td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg>选题与开题</span></th>
+          <td data-label="使用技巧">带着课题做第一遍筛选。请它按 5C 分出精读、略读和暂跳，标出略读时值得看的页码。</td>
+          <td data-label="核心收益">排出阅读顺序，也能留下与选题不同但方法可借鉴的文献。</td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-book-open"></use></svg>文献综述</span></th>
+          <td data-label="使用技巧">把结论不同的论文放在一起，对照研究对象、测量方法和观察时间，逐项标注出处。</td>
+          <td data-label="核心收益">判断分歧出在哪里，写清哪些结论可以放在一起比较。</td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-file-chart"></use></svg>组会汇报</span></th>
+          <td data-label="使用技巧">把一页 PPT 的标题交给 Skill，用三色证据卡核对原图和数据。遇到“更好”，就查两组是否直接比过。</td>
+          <td data-label="核心收益">提前找出容易被追问的措辞，留下能回查的图表和页码。</td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"></use></svg>实验设计</span></th>
+          <td data-label="使用技巧">第三遍按复现顺序列出参数和步骤，分清原文写明的、推断的和仍需确认的条件。</td>
+          <td data-label="核心收益">动手前就知道还缺哪些参数、数据或对照。</td>
+        </tr>
+        <tr>
+          <th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"></use></svg>科研创新</span></th>
+          <td data-label="使用技巧">挑出一条证据不足的结论，追问“要补什么实验？出现什么结果时，我得放弃这个假设？”</td>
+          <td data-label="核心收益">把论文的局限转成一个可以验证的研究问题。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="content-section" id="skill-evaluation"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">04</span><h2>多维评测报告</h2><span class="evaluation-sample">示意分数 · 每项满分 5.0</span></div></header><div class="ev7-evaluation">
   <div class="ev7-cases">
     <article class="ev7-case ev7-case-blue">
-      <div class="ev7-case-head"><span class="ev7-case-badge">案例 1</span><h4>测试常规文献</h4><svg class="ev7-icon" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
+      <div class="ev7-case-head"><span class="ev7-case-badge">案例 1</span><h3>测试常规文献</h3><svg class="ev7-icon" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
       <p>结构清晰的临床试验 · 研究设计与结局提取</p>
     </article>
     <article class="ev7-case ev7-case-green">
-      <div class="ev7-case-head"><span class="ev7-case-badge">案例 2</span><h4>测试复杂结局</h4><svg class="ev7-icon" aria-hidden="true"><use href="#i-file-search"></use></svg></div>
+      <div class="ev7-case-head"><span class="ev7-case-badge">案例 2</span><h3>测试复杂结局</h3><svg class="ev7-icon" aria-hidden="true"><use href="#i-file-search"></use></svg></div>
       <p>多时间点和亚组分析 · 核对统计口径是否混淆</p>
     </article>
     <article class="ev7-case ev7-case-purple">
-      <div class="ev7-case-head"><span class="ev7-case-badge">案例 3</span><h4>测试图表附表</h4><svg class="ev7-icon" aria-hidden="true"><use href="#i-table-2"></use></svg></div>
+      <div class="ev7-case-head"><span class="ev7-case-badge">案例 3</span><h3>测试图表附表</h3><svg class="ev7-icon" aria-hidden="true"><use href="#i-table-2"></use></svg></div>
       <p>跨页表格与小字号内容 · 核对图表与正文是否一致</p>
     </article>
     <article class="ev7-case ev7-case-orange">
-      <div class="ev7-case-head"><span class="ev7-case-badge">案例 4</span><h4>测试异常材料</h4><svg class="ev7-icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg></div>
+      <div class="ev7-case-head"><span class="ev7-case-badge">案例 4</span><h3>测试异常材料</h3><svg class="ev7-icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg></div>
       <p>缺失字段与扫描资料 · 检查是否明确报告边界</p>
     </article>
   </div>
 
   <div class="ev7-visual">
-    <figure class="ev7-radar">
-      <figcaption>多维能力评测</figcaption>
-      <div class="ev7-radar-plot">
-        <svg viewBox="0 0 292 276" width="292" height="276" role="img" aria-labelledby="ev7-radar-title ev7-radar-desc">
-          <title id="ev7-radar-title">Skill 四维评测雷达图</title>
-          <desc id="ev7-radar-desc">满分五分：观点保真4.8，证据追溯4.9，图表联动4.6，复杂附表3.8。图中数值为页面设计数据。</desc>
-          <g fill="none" stroke="#e7e8f1" stroke-width="1">
-            <polygon points="146,121 163,138 146,155 129,138"></polygon>
-            <polygon points="146,104 180,138 146,172 112,138"></polygon>
-            <polygon points="146,87 197,138 146,189 95,138"></polygon>
-            <polygon points="146,70 214,138 146,206 78,138"></polygon>
-            <polygon points="146,53 231,138 146,223 61,138"></polygon>
-            <path d="M146 53V223M61 138H231"></path>
-          </g>
-          <polygon points="146,56.4 229.3,138 146,216.2 81.4,138" fill="#7b61ec" fill-opacity=".16" stroke="#7b61ec" stroke-width="2.7" stroke-linejoin="round"></polygon>
-          <g fill="#7b61ec" stroke="#fff" stroke-width="1.4"><circle cx="146" cy="56.4" r="3.4"></circle><circle cx="229.3" cy="138" r="3.4"></circle><circle cx="146" cy="216.2" r="3.4"></circle><circle cx="81.4" cy="138" r="3.4"></circle></g>
-          <g class="ev7-radar-label" font-size="12">
-            <text x="146" y="31" text-anchor="middle">观点保真</text>
-            <text x="290" y="142" text-anchor="end">证据追溯</text>
-            <text x="146" y="252" text-anchor="middle">图表联动</text>
-            <text x="2" y="142" text-anchor="start">复杂附表</text>
-          </g>
-        </svg>
-      </div>
-      <div class="ev7-radar-scale">满分 5.0</div>
+    <figure class="ev7-radar" aria-label="五维能力对比">
+      <svg viewBox="0 0 300 244" role="img" aria-label="五维评测雷达图，示意分数详见各维度对比"></svg>
+      <figcaption class="ev7-legend"><span>使用 Skill</span><span>普通提示词</span></figcaption>
     </figure>
-
-    <div class="ev7-dimensions">
-      <article class="ev7-dimension ev7-dim-blue">
-        <div class="ev7-dim-head"><span class="ev7-dim-icon"><svg class="ev7-icon" aria-hidden="true"><use href="#i-book-open"></use></svg></span><h4>观点保真</h4><span class="ev7-score">4.8 <small>/ 5.0</small></span></div>
-        <div class="ev7-score-track" role="meter" aria-label="观点保真" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.8"><span style="width:96%"></span></div>
-        <p>保持作者结论、限定条件与阴性结果。</p>
-      </article>
-      <article class="ev7-dimension ev7-dim-green">
-        <div class="ev7-dim-head"><span class="ev7-dim-icon"><svg class="ev7-icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span><h4>证据追溯</h4><span class="ev7-score">4.9 <small>/ 5.0</small></span></div>
-        <div class="ev7-score-track" role="meter" aria-label="证据追溯" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.9"><span style="width:98%"></span></div>
-        <p>将 DOI、原文位置与关键数据对应呈现。</p>
-      </article>
-      <article class="ev7-dimension ev7-dim-purple">
-        <div class="ev7-dim-head"><span class="ev7-dim-icon"><svg class="ev7-icon" aria-hidden="true"><use href="#i-table-2"></use></svg></span><h4>图表联动</h4><span class="ev7-score">4.6 <small>/ 5.0</small></span></div>
-        <div class="ev7-score-track" role="meter" aria-label="图表联动" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.6"><span style="width:92%"></span></div>
-        <p>联合解读正文指标、表格与图像信息。</p>
-      </article>
-      <article class="ev7-dimension ev7-dim-orange">
-        <div class="ev7-dim-head"><span class="ev7-dim-icon"><svg class="ev7-icon" aria-hidden="true"><use href="#i-scan-search"></use></svg></span><h4>复杂附表</h4><span class="ev7-score">3.8 <small>/ 5.0</small></span></div>
-        <div class="ev7-score-track" role="meter" aria-label="复杂附表" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3.8"><span style="width:76%"></span></div>
-        <p>跨页小字与密集附表需要重点人工复核。</p>
-      </article>
-    </div>
+    <div class="ev7-dimensions"></div>
   </div>
 
-  <dl class="skill-evaluation-notes">
-    <div class="skill-evaluation-note skill-evaluation-scope">
-      <dt><svg aria-hidden="true"><use href="#i-check-check"></use></svg>适用范围</dt>
-      <dd>适用于英文科研文献的结构化精读与证据初核。</dd>
-    </div>
-    <div class="skill-evaluation-note skill-evaluation-review">
-      <dt><svg aria-hidden="true"><use href="#i-alert-triangle"></use></svg>需人工复核</dt>
-      <dd>低清扫描、跨页附表及最终学术判断仍需人工确认。</dd>
-    </div>
-  </dl>
-  <div class="ev7-method">
-    <div class="ev7-method-title"><svg class="ev7-icon" aria-hidden="true"><use href="#i-clipboard-list"></use></svg><h3>评测方法</h3></div>
-    <div class="ev7-method-group">
-      <h4>测试集覆盖</h4>
-      <div class="ev7-coverage">
-        <div class="ev7-coverage-item"><svg class="ev7-icon" aria-hidden="true"><use href="#i-book-open"></use></svg><strong>标准任务</strong><p>常规 RCT 和结构化正文</p></div>
-        <div class="ev7-coverage-item"><svg class="ev7-icon" aria-hidden="true"><use href="#i-git-branch"></use></svg><strong>复杂结局</strong><p>多时间点、亚组和复合终点</p></div>
-        <div class="ev7-coverage-item"><svg class="ev7-icon" aria-hidden="true"><use href="#i-table-2"></use></svg><strong>补充材料</strong><p>小字号表格与图像信息</p></div>
-        <div class="ev7-coverage-item"><svg class="ev7-icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><strong>异常输入</strong><p>缺失数据、扫描件或冲突</p></div>
-      </div>
-    </div>
-    <div class="ev7-method-group">
-      <h4>统一对照流程</h4>
-      <ol class="ev7-method-steps">
-        <li class="ev7-method-step"><span class="ev7-step-no">01</span><strong>固定条件</strong><p>同模型、同文件与统一任务</p></li>
-        <li class="ev7-method-step"><span class="ev7-step-no">02</span><strong>双组运行</strong><p>普通 Prompt 与 Skill 对照</p></li>
-        <li class="ev7-method-step"><span class="ev7-step-no">03</span><strong>标准核对</strong><p>逐项比对原文与目标字段</p></li>
-        <li class="ev7-method-step"><span class="ev7-step-no">04</span><strong>独立评分</strong><p>按统一 Rubric 记录差异</p></li>
-      </ol>
-    </div>
-    <div class="ev7-method-note"><svg class="ev7-icon" aria-hidden="true"><use href="#i-file-check"></use></svg><p>记录模型与 Skill 版本、任务输入、运行次数、评分标准及原始输出，保留错误与复核记录。</p></div>
-  </div>
+  <aside class="evaluation-summary" aria-labelledby="evaluation-conclusion">
+    <h3 id="evaluation-conclusion"><svg class="ic" aria-hidden="true"><use href="#i-file-check"></use></svg>测试结论</h3>
+    <p>筛选 10 篇论文时，普通提示词和 Skill 优先推荐的两篇相同。Skill 还标出了略读时值得回看的方法和页码，方便安排阅读顺序。批量读图时曾把横纵轴读反，关键数据仍需对照原图核查。</p>
+  </aside>
 </div>
-</section><section class="content-section" id="skill-compare"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">05</span><h2>实例穿透</h2></div></header><div class="penetration-grid">
-                  <article class="pen-card is-prompt">
-                    <div class="pen-head"><strong>普通 Prompt 裸跑</strong><span class="pen-tag">典型全局问题</span></div>
-                    <div class="pen-svg-wrap">
-                      <svg viewBox="0 0 320 156" role="img" aria-label="普通Prompt问题示意图">
-                        <rect x="8" y="8" width="176" height="60" rx="7" fill="#fff" stroke="#f2b8c2" stroke-width="1.3"></rect>
-                        <text x="18" y="30" font-size="14" font-weight="600" fill="#be123c">概括摘要（观点偏移）</text>
-                        <line x1="18" y1="44" x2="168" y2="44" stroke="#f5cdd4" stroke-width="4" stroke-linecap="round"></line>
-                        <line x1="18" y1="56" x2="128" y2="56" stroke="#f5cdd4" stroke-width="4" stroke-linecap="round"></line>
-                        <rect x="196" y="8" width="116" height="60" rx="7" fill="#fff5f6" stroke="#f2b8c2" stroke-dasharray="4,3" stroke-width="1.3"></rect>
-                        <text x="254" y="31" text-anchor="middle" font-size="14" font-weight="600" fill="#be123c">证据清单</text>
-                        <text x="254" y="52" text-anchor="middle" font-size="12" fill="#9f4a59">✕ 无 DOI/页码</text>
-                        <rect x="8" y="84" width="136" height="60" rx="7" fill="#fff" stroke="#e2e5eb" stroke-width="1.3"></rect>
-                        <text x="76" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#2c3440">正文数据精读</text>
-                        <text x="76" y="129" text-anchor="middle" font-size="12" fill="#be123c">遗漏失访率/P值</text>
-                        <text x="160" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#be123c">≠</text>
-                        <rect x="176" y="84" width="136" height="60" rx="7" fill="#fff" stroke="#e2e5eb" stroke-width="1.3"></rect>
-                        <text x="244" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#2c3440">图表独立罗列</text>
-                        <text x="244" y="129" text-anchor="middle" font-size="12" fill="#9f4a59">与数据割裂</text>
-                      </svg>
-                    </div>
-                    <ul class="pen-points">
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">观点曲解：</strong><p class="pen-note-description">把无统计学差异的次要结局写为“改善趋势”</p></div></li>
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">证据清单无 DOI：</strong><p class="pen-note-description">仅给笼统结论，无法回查原文与页码</p></div></li>
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">数据精读丢失：</strong><p class="pen-note-description">遗漏失访率、ITT/PP 样本差异等关键口径</p></div></li>
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">表格与数据分离：</strong><p class="pen-note-description">正文与图表数值割裂，人工二次核对繁琐</p></div></li>
-                    </ul>
-                  </article>
-
-                  <article class="pen-card is-good">
-                    <div class="pen-head"><strong>使用本 Skill 精读</strong><span class="pen-tag">结构化全局提升</span></div>
-                    <div class="pen-svg-wrap">
-                      <svg viewBox="0 0 320 156" role="img" aria-label="Skill结构化示意图">
-                        <rect x="8" y="8" width="176" height="60" rx="7" fill="#fff" stroke="#8fd4bc" stroke-width="1.4"></rect>
-                        <text x="18" y="30" font-size="14" font-weight="600" fill="#087f5b">✓ 锚定原始核心观点</text>
-                        <text x="18" y="51" font-size="12" fill="#4f5866">保留限定条件与阴性结果</text>
-                        <line x1="184" y1="38" x2="196" y2="38" stroke="#3964fe" stroke-width="1.8"></line>
-                        <rect x="196" y="8" width="116" height="60" rx="7" fill="#edf3fe" stroke="#b9ccff" stroke-width="1.3"></rect>
-                        <text x="254" y="31" text-anchor="middle" font-size="14" font-weight="600" fill="#3964fe">证据清单</text>
-                        <text x="254" y="52" text-anchor="middle" font-size="12" fill="#2c3440">DOI + 页码可核</text>
-                        <rect x="8" y="84" width="304" height="60" rx="7" fill="#eefaf5" stroke="#8fd4bc" stroke-width="1.4"></rect>
-                        <text x="20" y="106" font-size="14" font-weight="600" fill="#087f5b">数据精读 + 图表解读合并输出</text>
-                        <rect x="20" y="114" width="124" height="22" rx="4" fill="#fff" stroke="#bfe6d7"></rect>
-                        <text x="82" y="129" text-anchor="middle" font-size="12" fill="#2c3440">HR / CI / 失访率</text>
-                        <line x1="144" y1="125" x2="176" y2="125" stroke="#087f5b" stroke-width="1.8"></line>
-                        <rect x="176" y="114" width="124" height="22" rx="4" fill="#fff" stroke="#bfe6d7"></rect>
-                        <text x="238" y="129" text-anchor="middle" font-size="12" fill="#2c3440">Table &amp; Fig 同屏</text>
-                      </svg>
-                    </div>
-                    <ul class="pen-points">
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">保持核心观点：</strong><p class="pen-note-description">严格忠实作者结论与统计显著性边界，零脑补</p></div></li>
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">证据清单可核验：</strong><p class="pen-note-description">每条核心数据附带 DOI 与原文页码，一键回源</p></div></li>
-                      <li><span class="pen-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg></span><div class="pen-note-body"><strong class="pen-note-title">数据和图表精读放到一起：</strong><p class="pen-note-description">正文指标与图表数值联动呈现，直接用于汇报</p></div></li>
-                    </ul>
-                  </article>
-                </div></section><section class="cases-section" id="skill-cases"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">06</span><h2>真实案例</h2></div></header><!-- task-case-cards --></section></div><aside class="right-rail"><h2 class="peer-heading">科研同行都在用</h2><div class="peer-carousel" tabindex="0" aria-roledescription="carousel" aria-label="科研同行使用动态，聚焦或悬停时暂停轮换" aria-live="off"><article class="peer-slide" data-slide="0"><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>林**</strong><time>3天前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"></use></svg>临床医生</span></div></div></div><p class="peer-org" title="北京协和医院 · 心内科">北京协和医院 · 心内科</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="核验心衰研究的主要结局，整理带出处的图表与证据。">核验心衰研究的主要结局，整理带出处的图表与证据。</p></div></article><article class="peer-slide" data-slide="1" hidden><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>陈**</strong><time>4小时前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>院校认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"></use></svg>医学博士生</span></div></div></div><p class="peer-org" title="复旦大学上海医学院">复旦大学上海医学院</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="为组会精读免疫治疗论文，统一提取研究设计与局限。">为组会精读免疫治疗论文，统一提取研究设计与局限。</p></div></article><article class="peer-slide" data-slide="2" hidden><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>周**</strong><time>2周前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>研究人员</span></div></div></div><p class="peer-org" title="中山大学肿瘤防治中心">中山大学肿瘤防治中心</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="对照竞品研究，复核关键指标与原文页码。">对照竞品研究，复核关键指标与原文页码。</p></div></article><article class="peer-slide" data-slide="3" hidden><div class="peer-person"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAIAAAD+THXTAAAVl0lEQVR42pVby5IcR3KMV2ZV92BAcqWVrVY6yPYi01fooJv+/z9EEsBMd2VGhA6emVUDYmWmIQ0g23qq8xHh4eEezf/5X/8tzKpqqmrKzEwkIlasllJrqaXUYiJCRMykpqUUFcnMzCSiJGIiZhYRVdm3um1bLcbMRDTflJkUGZkZkZkZEZnpHhHR3Xv33nvr3bu7h0e4+9H68TyO1ohZRZi5u7fW3IOIiMg9jqMdrWUEiwgzEZmKEDEzEzN995NJmfgL+2ERJqa5GSyaMpmZmYVZmPGw+YBM+n/8MDEx/hgPZGGc5vU96wPG35lJxPOzrJay3pOZa28Z2d3FRV1URERUVFWJySMiUhSvM54kzGpqqjjOsZ/MzB+c1TqxjxtiFpYUymROmQ9h5ohxr0TEwoJ9E0UEUXpERCSLCBOR7ftGRLhoynPrCAxmVhFVNSKsOCJadyKqwioiOo5QRIqpmamqsGC1kZmZTCw4tY97yLlrfKgwkwglMZMkUabgKJv23o/WiZyIVERY1iKJyLt7hEhKMhFZrYWIenfKjEykBM4Am8YBjnwz7Z2YPZOIGReFd6gq3jBDelwTJSVlzE2s1yMykVTXMGYWYUqhD4FFSake7i4ziEQkM1WDiHPujUmIyMx0BUBkCIuqMLMIi4ip1lrMVFQRfmaEdDdVRDxNRFlnQetKkiKTR7RTJmWEAx8yIgIxExFYA+N3c2yDmRixMJKKZ2Yg4NMjVFhGDIwTM5l3zcw5b0lFzMapAwnXBlSVWXCHOLP1eYx1EAMAT6jLM4kRaZHpkR4BxPsAIjx/dWHTgC8CTgjjHwbiITqAgbhTY+akFBLcNjLeTM0M+5ER0SOcmAirH/eI/fDfwcwLFOQFMDImlo+4y+9gYr0yIpeIRSRyXJowsySldsTGzC2AeMaJ0cKipmXdDDJDRISRM8AcyiRm5WQagTEAd4V+rvOllSR01qexlQj8i4eOM2aiPC8qA5EaibjAWctYTKiqKPCPV+qZR6xUZGEVNrNipiN9GHuaax1BLyfqrgIiqChjy7OaAWOYOJkiRgX8iHtj90mjHNEA/lzZiK0ysNcU63EfUcJzM8JCRDawguc6sTZZi51pj2VRysQluZTUS6Ekpsvr2ApeShKUHB5nkcIRLMzxwzqFrTPhnUS6intmIuhV+I/BbhHBzJkkEhlCmRG5ns7j5GR9igoD/HA4I4zm0SJzR8oRxWIETEkcFDily+dTOM9ayTmzbrAEBLwSi2QEsrE1Z6ZiBmKBm8lIYk7OeUtjq+IcHglslZCU+fQLHqqinsrK4AlHg+NdMwpHs3gAhcxQmPjv7HN3yJg8QYKEJZWIWSJDOCJ7d/c+yArrCl0QIuSjzbgnj2DmWSUyMvWS3+sHcSiT9QxGNveD0pRzYUYjNSasOZEQEyXFmZ8ZmZwji3B289oHpQgK8oGas4QmeYDg5iQ6PLeUCyiJSLqYanikZGRoyoiiCdNyYiCoD0+SydjSvJ5EfSPmiHD3OI+M6Sy+yRyrYs9jYh9sAPCclNkneUcWZGbv/Wit9z4gc/Jdw2YWlIcqmEpkZEhEujszSSZgzS/Vw0RVdKT7iDqhWWuATky0yBZx4lMHGYrAbt3dfTAItC30IeDJmTMJ8TMJa66TQs+yUmDUpYz0CFWAyUC7yOy9t070pEV5wOvMdN9qRNZiEy2uZShXlQIBcw/3iIyMbL231p9Ha60dR2utD9KMPk0VN7+2hP8YpWx2Sgh8Jmw1I2KxTcOOfEBODIqKlIhs4UdrrXW+hJyIlGLHvr14+FZLsWIGIiKyiirhXDOzdW+tY9GReRzt29v729vjwKN9nDUxF9Ot1tGiDMa9jooycK9JTIVn5UTuTXZCzHYh+mCYC3MzM929td56JyJTVZUIUU1h7t2Po13rwoWUAMEogjKjt37MVjQijtaPA/fTFm2NTM6MYHf/Y9u3KlJkuntSThYqpdhWy2DoSZlpo/bGKvyZGbhfHLaqEpGooGNX02KmqviM7k4HAGEFyWrdRlveWu/dex8p4+4icrvve1RgK17M1eGJjPZpda/EIqwqrVF3j0yRjpu8329E9Hg8359Hay0iTUWTElmEpbiHa+aok1RMay3FtNa6baWWUkoRYdxeRPSVzTLYw0JQPK21hvxprfXuIqKq21ZltlbuvuQH90hKAbef6Lk6UbBvd1cRL2mqr5/u99v+9dtb/vp7a83dbd8q4tu7E1ItMyLAHFRYVMBi0cBC/ZDgGFSagtIjqHVmzkikwIr+7t66AwZ67707MzN3hA2YMYBBJVM1cJj8Xcc42e7qK4mEuRSrxfCer9/eECD2+vrS3Yno+Txa7+YaMweFOWlw8Yx8Po/H+2jgVLRuZd+qqRKPbux5tN77Yr3EnJQZ0XvHwzMyMttxvL8/jqOL8LZttdo1klcAZ8SZPxE4kPBgZhUtxWot21YhRR1HK8VMtYvb66eX1lpv/aswQj88wlKCcrJVXM7zaMfRHs/jaM1Uf/npdatVzSgTSdJbJ+ZaU3gpUJRE3f04Wu9dVImotf4/v3758vUbE93u+23f933bt1rK2BiqazANzpsUHu7eukcmCytLMdtq2WqppSSlldGsqorVWohp2+pWKwr8yGAzrCoyyCmmfECZ4eFEwFxTdffI7H3wAxWOWhbVGe34YD1o2mnRBETSiq2MSKACswwen6urAk8C8JZSDD/FoDegz2BmUxFT3bZ6v+8sQ6Nzj2KEbsk9ejozm6reBMmtKvfbvm1breXxQCX1iBThJY9k0mAFNO5t1A3TTy83M2VmSJ/F1IohvMPdmVR19OVJGTmlK8gEbKq1DDHKVIlocjE06rN03m87ghL8ZMA3U2vuHvhUUzWzWosI32/7thUQIuQSJQrRUGYooaUFrmX10qXY6+vLp0934NiUbzgjOzk2kJHg7KvPYSb0bTwr0vpZZB+RYSKiSsWs1oIqjv3QaL/G76jqqG6mWy0ism11ho8AYWc1C3f3LmD3s5LGeIjptaW//qAZBUETHXE0pJ7RNocPesX+nQhzCoNDQCZ0QcV6a6dWSkksZKZESD25akbFjJI8XYRrLSwMcoOuBlVytF8xxAMz3fetmC3wiAiPwbGHysMM7W0Vbs4MERCXqYl7rWVWkVgslpIo05DcoMA6hMVTECRmA1mdSp6ZbbWYKTRaHJWaDmKdOV5vHewrZuZD3KzFaikIaZrJ5hFAZyisvsJ3EisswF14SDpLgyEcWndfSpO9P57jTpggdKkqto4cmNgIwgqZIwFi7rHeOWWLABsAVAzRRz5IU5FJM7axLvCfJFFT8qEPjVXPvtjMCP1FJAvXalutELSfz+P5PNyDmUXFvnx9AzICB3VwU9T+wO0VU5ARnryTZ9ewxKq4eBkRSeSUUP8YT1iHmq3jPNHeD1chSZhJlZlBXolk6LI0CBHXEpngrPu+7fsmIu+Px/v74/3xdHe8zb58+SbC+77dZTVEchotEzpVJKdAFws/RonhpTx9UBWH0ALGqXhWRjjUgggWSRKmXOL7klTBnU9jgImZlbgUA/TVUlQlk46jvb0/ns+nRyAv7Nffv5iqR5hpLWUE0HCL5OLfDLUor9YJREkVJg5kKK9tjv6MKJnFTIhIhZcKySgjUCTilCbXjwhUJmIos5SUpCqqVUXNFPHyeB7vj+dxdEoyU2ayX3/7UosR0/2224wuWuo9c6L3kpyoCteCl27OFzadfTSnOA2chcgHIVamJpNJaD+GivKxO2IW5pBhN3oGRYaIgEAKc+v+fB7v74/398fRWlLidXs8nhFx7x6Rp792OhI/kEVRJJb6JSyL0oATrbKYpyz3IVCRsWgxnYT+jlcozMmUCeR0Tl5qrkdSOBp+kM+l9RrUiEHvVXwCzim10YXij3gUVS2m87w4M/tQbRzKNYwBdO1H6733TBIRM0EraqYZ2UW4D/fiqodermsRA3KKiHg8hzSpqu7ee29zS8hDW3kiF/HyDx4q47yRA6Jikx8txT2JwkFoB+kC+EcEWlpoRmg6VKWYZSYW7MG9T6EE5u/a0NiRXEj9kUlRc6sEgaW7d3cmEkkishzMcNhyJ+O+WkNngo0sklNb4fHQ7gGpWsVUyyxxEdGaqiqqoXd31eW6akqaUqfUJI/8IOHmB6hIWCRTpcHNxuwMr5r4YhOj5/S4sv2rozLUfz3rJgtT0tHacOoz1bSabVvdagEXCY9aa+/OjVp35LHpYFgiYpeaO5tP5iU7r4QciIEkFZ5DC8zoDJxpiDC2KCM6alRP4qmPLdF9ZRHwa4JYZHj342i9ddRlm42MmaKMghMH1K/eiQiHB+9HVPTSjcNjhh2LM13ch5lmiXNeyjOPIF8GgvFUXhfIiMIzmb8UMUJQVn8wUWNp1P+3BbhU9TXZ8AFGr+8ZpY8/GIexlod1w+Ua0T7MJD63NFqOedepYjkM6SSK6XzrpHF8GZJARLOIqYaFu09VGE0KEw89EWK8iCyzFEeGBS37+XvZDnJNJFGOAQtmFQkJQBHkwcwJb8zEZIt6ewRwg3mJTaMbO9vU79zXgF5H00FjcOrWuzWFgJqRR2u9dY+cswSn954XBWgNQJzOxyWZl6eKlaHLOI4WEcykqizgMTQmfXrv397egbPDa2ZRFbqOziAOZUwDcQqa2XC4qePDPOJ4HhkJWxqK2nE0j9BR0OxK6nKRkjMQKL/32YEc0d17c+jOR2venZi3WgHUw9jE04+jff36djxbrWMUqhTT0YDy0OtQxofoIfBL5gjT2Qv33iGAgbBmUmuttU7M+1ZVR1d2tdvyrOdD2ZwBnIg0dMet9db6MSXOozWo+1oFUYZANSbOzO4ez/QZmGgH13zHnCJhmroglBx8sLvnJRkyKdw9p82aA9/A1gAB0yZLVNX5EXlFjVFCRrcS7tHdj9afzyeE3tUFm2pSohlhSgvgSVJQuDN062mtYdHZWz9pP2VEiMgwCyM/5DaPgnHOqGSqak4Wj+ChixlBTCiG0znnDxMP4yMCLKS1ISS6Bzac1/E4yPw4fZE1McZydkAJsy2n4HrFhtNymHQb9vjFBh1pvSKQify6H9jrNASmxM3zd8Nzuewp90BZfzwPApma/e/1LOwjKeVtq6+vL/tWBxntfmFxH7eUCSVktUBjVIvoOpXHY06ErxsAY1821N8baVsHBwEZOXm05r0Ts5KQUPgw0JfTYSyTrnsw00+fP/3LP//TttUvX7/99vvXfjTgxDqzH47RoEYqeMBqGXHROirEam8hYixoWa7u3DBNBSamiZi99+M4ns+jtR4ewz8fjCkZ3YdcZoh4TiSUUn7+6fWvf/lzqSUzf/v9a3cXleWs/Lg6LdIEHIs5ocBjNGUO9Fx4VGbMrjEix2APXx54DuaEBzhXP1rr7kmjIbiSng+0FQy/WNlq+fz68unlvt92U62lFDPvzsRTafsASutxkZk+whLrALpcOcAiHu4i04q9otzpyOLXM6fnF7331tdIWDKx6OqMp/E4axplWiapyP22//Lz5z/98tPL/UaZvXdoLKtXPR+ZNCf8HCUSc5TL4pvghYmuGLezBs4uowDomtBWrajzy6fAyDmO1t0pU1Q0wGUJLvgYXxnLGBhpyITbvv3pl5/+8R9+vt12WN+qer/tTPR4Hu4BRxw+DX1svzFIgDp4TiEMBpcwRSGdXymsilAtxWhy+3NwNDxm0OXROmwrYjZVykTULHt6tdU8DQZrvaNtfrnfPn962beKoNq2+vrpRUUi8/39iflGn/gjfDoUIgyJEAwRHFiY6fS2c1VP8OXr2OIouzG5/7jdoaEex/F8PjPJTM2KiDC3WBKuJ6D/il7WWu/FmXnf6u2+FzOg0/22b7Wa6fM4Ho8nwtrdUXZVFebcdNo/cJzhCZQhuB+ttWM46iwM76eUMj2BWH1N5CUhPVBYH49DTfet1lrdukzxfThAs/zIOsjbvt32bd83uGargNRamSky9n17e3+4R0a6R+NO52cnWMWyilGPIKDXYli3PpWIpPv0E4bYDyEuYvIwptUhDZ2kdXAfVam1vNz3iDA7DqhCrc2536lfsxCT/e3f/nXbKrIIeWymMJ6JuZjd9v3lpR3PIyJaa0OcSBud4ByZJFX7mGbTxh6TBgCpKR7JFa89gt1XduIGGqihBxHVUl5e7j99/sTMUMCfz+P98ThaBzO6gqf9x7//TVX3rd72DUNgqgapGkXwftsz45vqt7d39AhIDEiTZ3ViaF1DXfGIbInyDVAVzMtC9QZRnhjqc0AFyAEhpDWHAmOq+769frr/6efPItJ6h2j87e29tQ50BdZDh7K//uXPY2ZyQOxw5YaDIrLvFct6HsdxtIhEsSIbUBWZwGA0qz4qla++ToRFhjFlsG26Z5yGSkZ6dw9H8QRdaK1HhJmKlNttQy6VolvUVjuyt7WGiEWv0ZtHhg0d/KKbXWFKRLZtw9Ty++PRjuGKUe9wnzLJjOTs6SDEnvOii8GueYjIqzwiqPWjb80gZnc/jtZ6Z+b7/Xbb6v12A8wMhdC0mJViY1hLJTwgb0WmQWSZYj1/+DrLBGgzbb3vb9txNHoeaF3W9Lcwp8CGGP/Lqmy8HIDFiYabFqMREqJkyApDSEG74u5IpFrKy33//PoJpuvb27tvvu/bWWSHfaw4kQHi5yzY5BdIjKtbocy12L7Vo20R6fEMT6aIEL9IIXxKNaeivvzcyaxP9ROUFE/wi/+5yrgIl1JqLczcesfw0b5tqGxmJhHY0lW+tw9flFkzxLCpLiOnRLzv22iYe/fu03TQUxCdvRZICnKeckxlMWEW0pNkTn1N2nFgwb6k+WImLEi81jpgEEMFI/aKVce3R6b6PgdP7I9fDcKOwBvG4HmMVoqZe/fH4+i9X9qL02iQaewuLKZMrSfFzDnhDKBDFT4aBIuAayCqzOzuqgaBCcqZQnlmTCKSF5OLkL5GVQ0n+oN563lXUPKYqZTCzLfb9nhsMas++naP4BBizNTF4n7zq2TuHsGEauPd++SEbYpHSTkmAVTOr+MIRwRkIB6j/HNEE7Ew9PExJIFzGwMr57dzKOfIOZOQBM3voiDX7Lbv7VNn4cfjebSeMTpfJsqQWOMKcMvdiah1J3rCqEX5xPfj2tEez2Ow7PG1G7SRlElCATgRj1Js2yrGYXR9I2EqLREpyTmmbGXQsCldJMZ2VgSGBMdkbiLCXKvt24Y2Aho6RKIx0jub78FsAiK353Rr+hzOhdwDtraGEFRUVDJTgnPCfUSwcK1l37et1pNMzmuAA5TjGw5TmqTLXPV1sJOTL2iGjY2iKczXAff1Vy4XZw7OUTJIy5xtzsjz+1gx3aRx9HM8enWEa/puzXD/4CuLF5/6fwG4L804B+1rnwAAAABJRU5ErkJggg==" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>赵**</strong><time>1个月前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"></use></svg>住院医师</span></div></div></div><p class="peer-org" title="四川大学华西医院 · 肿瘤科">四川大学华西医院 · 肿瘤科</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="联合解读正文与森林图，准备课题讨论材料。">联合解读正文与森林图，准备课题讨论材料。</p></div></article></div><div class="follow-actions" aria-label="详情页快捷操作" hidden><button class="primary-btn local-action task-start" data-message="静态设计预览：此入口将连接科研工作台中的真实任务。" aria-label="使用Skill开始任务"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>使用Skill开始任务</span></button><button class="secondary-btn demo-link" data-demo-page="skill"><svg class="ic " aria-hidden="true"><use href="#i-play"></use></svg>查看完整演示</button></div></aside></div></main></div><div class="mock-toast" role="status" aria-live="polite"></div><script data-review-controls>
+</section><section class="content-section" id="skill-inputs">
+  <header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">05</span><h2>准备与交付</h2></div></header>
+  <div class="materials-group">
+    <div class="materials-heading"><svg class="ic" aria-hidden="true"><use href="#i-file-input"></use></svg><h3>需要准备</h3>
+      <p class="materials-note">需要核对原图和页码时，请提供可读取的论文全文 PDF。</p>
+    </div>
+    <div class="materials-files">
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-book-open"></use></svg></span>
+          <span class="sp-delivery-info"><strong>论文原文或文献列表</strong><small>必需 · 可提供 PDF、论文标题、DOI 或链接</small></span>
+        </div>
+      </article>
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg></span>
+          <span class="sp-delivery-info"><strong>研究方向与阅读目标</strong><small>推荐 · 说明是筛选文献、准备组会还是复现方法</small></span>
+        </div>
+      </article>
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-file-search"></use></svg></span>
+          <span class="sp-delivery-info"><strong>重点关注的问题</strong><small>可选 · 指定想看懂的图表、公式或研究结论</small></span>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="materials-group materials-group--final">
+    <div class="materials-heading outputs"><svg class="ic" aria-hidden="true"><use href="#i-file-output"></use></svg><h3>预期交付</h3><span class="materials-count">按阅读目标生成</span></div>
+    <div class="materials-files">
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-book-marked"></use></svg></span>
+          <span class="sp-delivery-info"><strong>交互式论文精读笔记</strong><small>单篇精读 · 在 HTML 笔记中查看原图、公式和证据</small></span>
+        </div>
+      </article>
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-list-checks"></use></svg></span>
+          <span class="sp-delivery-info"><strong>文献筛选与对比清单</strong><small>多篇筛选 · 查看阅读优先级、筛选理由和方法差异</small></span>
+        </div>
+      </article>
+      <article class="sp-source-delivery-card">
+        <div class="sp-delivery-main">
+          <span class="material-icon"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"></use></svg></span>
+          <span class="sp-delivery-info"><strong>复现与研究建议</strong><small>深入追问 · 梳理复现条件、缺失信息和待验证的问题</small></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="cases-section" id="skill-cases"><header class="section-heading"><div class="section-heading-top"><span class="section-no" aria-hidden="true">06</span><h2>真实案例</h2></div></header><!-- task-case-cards --></section></div><aside class="right-rail"><h2 class="peer-heading">科研同行都在用</h2><div class="peer-carousel" tabindex="0" aria-roledescription="carousel" aria-label="科研同行使用动态，聚焦或悬停时暂停轮换" aria-live="off"><article class="peer-slide" data-slide="0"><div class="peer-person"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAIAAAD+THXTAAAVuklEQVR42pVb3ZrcuG7EH6XumbG953z58ha5yW3e/2WSs2t7/rolEkAuiqTUXuci47W945mRRBIoFKog/o///C8iisiMIGZTXdfl+en6jz++/vHty8vz0/XpclmXdV2KmZmqqoowMxERETOriqowy/gXyiRmYhZ8V0Z6OL6Ymdu2/3x9e337uN23+33btv2+7bf7/fZ5f33/eP+41VqZ2czobx9MxMy4Kb4hIjyCMvu9iYzy9APMIv0RRZiFmYmJmP5/H8zExIzfRMnELJnJzET93viQ/jfhJ4RFhFWV/o+b9p8SZubMJKLMpMy+IkoisphfYBbhUspSyrosSyk2FyfCuEVS3w/qj4t9m58RjUfDnYmYOSQjOCKJKIL64/ftUzOVKnPvl1KYOCLm9XHrpCQiFVFVrCczI8I9IqLfWpiIDJ8zEYuo6lLsel2vT5dlXUqxYmqGI6PMjExJykwRwRpl7jRx9vNgRSCK4B6aGSERERGUzDQWo5olI1P3KiIiUoplpqrWWt2DiERYRLAAIlLVUoyJm3ttzd29eWTikTioLwkhIkQqYsWWZVmXMlNHBOfMOMw8RSrTWA2OI0dk4G/h+YPMia9TpIiY2VIsM4goMksxMy3FKFNErLmqePNE+DFTpkdgSaaamewUHhEZY7XzYA2fz7hWUcVvGXHOIwROkDDCMB9ifnxn4ktAiYcEI2ZSlaVYXFbkRSZd1sWb0whhEVmWgh1094jECUcmQi4iPaKHoioSNCOwPMs8HkqYRVh4ruZ3CXpeQ1JEipweGocZESRMSZwyvzcnQuq6Log0IsrE05II0naPiGKmqu6+73XbqyNjMt3D3fEpJTERADgzW6OM6KeUDNzoIQXcEWH+HerkjL5xUJHJkSJByTlBIn3uU8f108YB05DgScTESKRSbF2ru6sIMddaPUKa96ACIER4xBFcTCJywAmRUV9bNHd3z0yVmT4jf7JfDZkamZzByUkpJOHBRJk8CkO/VyalxLwUFo+LdXwzXdaFRYrpsi7emr88t34y++2+7Vu6R2utVjxdeA/APIOhj5RCDlsmMWOzyD1QPRB+M2LwINgmrI+Skgf6E00YHZnG3H+OJRPoN3enn5WwkhKRqpRix4Mm3e73n6/v27Z7hDdvzfdaW/NeVUcYYz0ReVwY8ABAQvwf16V5PvmbXBqlcWJGjKfBZUVw9YwgpnSmJJxkjitkJqsQkwaziubAmoyMzKVspRQzFZWRtIEcOpep334Y9i8iI9LdD0zMY4kTKmRAs7D8mmhJkUFEQkKMcJOeewGyNbcDpQkAFqjI2Hnv0BaisixlXRazu2q/V0Rm9CoyNx6lj5hQQojIVHVkaUZmRv6OVoErga/wzLVTYFJyBwdmVmEVZeF+eIlnYRGSCaPJc6c7ySDKyOYdDIrZspRi1qGKJntJHDcTJbPmLDI9CmxWxnMyqLCZlWKLTa6KojtK1mlRMTgVCRGzipRiOqjDCIE4Mi0z/xY5PUXHhwqo8CA+mUi/CBS9X4kfroD7mYpkpnD4Oa5UlmKXy7pio0xVFAsRFVHRcWDMhADtGa+qItgEGQVrRHCvhaid2QkWAjPH1iTPqB2I0poP0BKRDPczhz3if1Bi6zS4U9PTWY3alJnukUmSrMdGqgghIJJFJJhYVHCSuM48GYBsZHQeMLB4rDQHxgTlCHIVHJSMKBdwKiwjj4j9+3EZM1OS8MjmyL21+7abanjcVWYiIurWpVwu67oUWhcimkeRlKjrE2TdvbljAUhR5qNy4XCyH69YUSZO7g2BqZZil3V9ul7uT1tE3OIeLSJDmFOkIzd2QjoM4g9jYU6cSTBzROx7vd02yrRtJ6LmPggYl2JPT9evX56fn65Yqplh1zLDHf95c2+13bd92/a9NayTicEP5tZnUmQK87oUETYzOpGmZSnXy/ry8tTc3WPbdyAeDi0zfRQZCSBMrysGYptJGSGdFKICpEQQUautNsdZe4SK3Eun6CqCWknEmeQetda9tlobyv/9dt/36hFErMLLuvTm2LRzoogUaS5lQkhPGzLVZV2en5+8+bbtH5+3G9/PnGYSx2Sm3l8SEdn1skbELi0ypLeVvJTy8nR9fr4yc2u+7zUikLtWjJmb+7ZXYo6IZSlmeoR2J2K9eWYRRbcnWootS+kLmtyPmZlraxFxTg5A1NP14u63bX97/7jdypa118yRTpPCSHQUtev14u7MjD/R0y9reX55+ucfX83M3WttE7RAtNxjrxULQI49sHHuwVNKEVUwS1NdllLKCD2cBdGMi9ZaLxKjKqvqZV0y4n7brtfLx+fdI2ptXSl5RIgJXLYsxV0ys7kT0VJARJSIsMjMZOHFCp573/fbbcOlUbwX90BNSOB1gIMgJmejIiLADCZSJTYdYIHWwCNCcdpjVdBtlqUsa1lKWYrtm1Qa/fVjLZ2fmIowkZut6yLM1+t6vazM/PH+efu8o0yp6cvT9du3L5d1FeF9r7U1IIfU5h7hwUwgy+DMo82e7RJ5BPLKVNcVZMewYI9o7tklg7kDkpRCqHXao1VFhKl1TsRTBRoyS+d4LLyg3xR9ul7Qn3183m73LTPN9HJZhfnbty9mCoYyAqbHTESwcHNvrY1uLQdyUK+wze/3ba9VRTwumVQicA64SD+vjIiuNxx5JXwQF35owJD8RyeOwBs9Eqvouq7rsjDTrirMgXIkyszg+c09h9AwqUoX6zwQP8Jcih1Mh8I9h3rG45udmdqhF01lRo52/xRYveN+kA8Y3aSqGEQJEWK2y7ogkcxMRJZSlqWoCossS2GmUspSbCll26vHO85ERCii31+Epe90c89MMxMVyvRId0dLJsxgV8RcTJm5Nm+1JWUp5boupRRsdofpAdQgTz0WB4pLPwMpI/ltLmlZFqLU5s1dmIGxxawUi+sFmhF4YG1tr3XQOTknJs/+KgItt5llBCCHMjPZzJA8oxXIqL2tAy8uxTrcof+PQ/qJeBAPQQ+g6ZVilxWi41iSmeYRl2B2oqYyk1REhD0ia3rmoZnkoZOgZKkIzgdREMyRqZpEBrxG0IM0uDv3fj5BjQXsu/fePnku4mK26KDWQdEJjXWVTlWhWFsnJsFn1VeYrdi5wca/aGRkp5/Y6XE4ycylFOykGa7OImJguF2dFhWJUYhymV0wkruHVmRS9DY2k4CHwNXo5ZvJe5UG7VzXBe0MxHTLiPA4SSHEIlNUmVqMMhNRbW12Pz2vh0KiKkSlBwaRMJtpDtlLRg8Jah+qLIy75KCwMo7g74ia2YU76axcWFhVStFlKctSEHVMZOu6gCxTrTFEWoDv1NG7oCOSlK0BrB0EsbcSebgEObpUEdGhMyAbhvI6nQQBDgX4OgXLTMyOeTORVNXMiqk3jYEWNmAdIY3O266X1Zu31m6jw5HBR91jxqGKqCllblTB+tS0sI1i8GuriZ6nmDGTe9TWethkPwoV/AJaCE5gwsxJ0UC7yma2LkutrdbmIcyELLKBkMwCm8jWZWnSbDMR8UfhoVM1EZybqqC9QVRr9h6XT3LS+eeHSiFELVOd+Mjvo73Dz0aXnR5r3bwsCxfTZbGym6paZil2XdfLZb1e1nVdVBX9dSLniQhyDHNjEfAZHHSvytBHmSJjStuz32Tp+Qb5Wlhoejc4FhEzlu5dJDEJJP+TpJ5jT7qi6p0lT1zBKd1tVxUie3l++scfX1+erpfrpZjW5h8ft9v97igJSVSKLWsBYrTmTd3MoNFAE4IKFx4T2Wc+DIkQyZzEoSwEpI4gwpKUSCdXyiGzIF6BDTFkqr6iSLhZw3cy9zKlna9fXv793/759esLGOnb+8cHKNxeDfErzCrqEtNHYmazzjIQrCDmZ40Si+WhFQkLcRBTZJJ7l871sKCYOUJGP5W/8RGmokUnZRf3Ul1KuVzW1lxEvn55/vr15euX58u6Rsb9vrn77bbd7nfLobJ1TXDUxFFGWIc8gtDCgUAi7OZNl1BIVYG5tXntNCIzFVAPJFGhJB243DtGGqCaRDwcHJSHcdQE3vjy/LQUU9WvX54v64INT+fI3Pd237bP290QCH3fYnpNot3nYzr8JRrC3S/2yXAxmdnZI1pr2Et6IP9SpDMpJnLmnjB5HLoEhRDH0f7M9gsg+azXp+ulFHt+flpKYeaIrLVt277t+33bt73awdSki3gqHVtHzgYRyhTFI65NTTMpPZKS0AKDv0rElJ1VJSKak0RXjLtw3XwK5cIS3Nv7eZ+JGb2WmHZN4umyrgsL171+fH5+fHzeNyg3biKM/kRFQxP5M4TyaF0bSqL0yDh5vdJ7cvQ4iT533+s0daaVoCoayu6tNVixy1JMNft2dKUhI2B1xQF9ffeSkoJIuw21FLteLtfLWlt72z7++vH6/efb/b5RprDYyHJRlcxjrCEysR50YLhBa71dpSHTeAQTRWRt/fQjAiY0Qc8AuEc0Im/uHuAcYPeIK56mL0jwcLTooeZ2QwjVBXHe3N/eP//66+ePn2/7XvGoRiflkTkmuUKbGRkW0XWziFabRwhCJBPK0TBVo7bWs3EMCUCLJqLwoCQwqUhYb5FJEIaEhTPmWmiwSppOdnJ0JilmKszbtn/e7u/vn//68/v3H6/v7x/7XsG57JcRiR5v7riBiIBiZYRHQJ4WEdV099v9fh5K6cx19IU6JHJhjsAFAsrJPbcKgam77dNXftBlTxMCvbagxCflz9f3n6/v33++/vnnjx8/3273LUZdtjP9oeF/ccTQ5HJK9FBSUW1ZJIlqcyKf2jLUjqm/9/V0+SFmV5eZewS37icwc459CZzVxJ5xVtMXdo99r5H51/ef//2vv378fHt9+7jd7u4+2Ywdl+A+C3FUu/H/Xcpyd7jzmbNVFpFi1vt+aBInVIxM8u48TtY3rYqkbsh7+qmhfKCKoCxdmUm63e/vH5/btr++vv94ffv4uO3b/uD0EPW6xMOeOw83yDAgwFAgSk4fGsC1FLte1lIKMYVHa/0sR1OQjmIKRcTURIhJTo8NaSFm/jwYi4Qrwat29/e321/ff7y9f2773mpr7oFRmdm5ENlEFREZNsXRtI+DciTYyUqCmwRnv0APauQgaychOTFkkUQiOan99N6nxztq96gKeRh+gS4yMyJu9/v3H28/X9+gzj8IEmM/LMdMlIqQHrulIqWPjzV3yea1NcC6ikRweLTaNuJMsl2ZO/uc0uR0frvEI+zu1rx7R5i2YiLiw2yiDu6gscMnpoCYs9c+LQBGxvkwMDPV1qN4Y9FDDYaowiMpKffWfNt2FZG1EHNnX7VCWkLXPYFr8sacYz5BRF65melSChnZ43H1hXQ94zCYhaWF4+6tNQjLyXnWEc7iuM1i2l3KzGyew+gDlYxIUQkPd1eVdVkul9WGeHBqaRTZP6wAn5Iy0P+YoJuu5IwZJpojdt0Ih97QtbSGftbhFPLfE29G3jEWhUVDWmvtaNoXESa6mWEf12X549uXr19fEJZTFYMSwMJYUnNHU73DaNr27oyI9Bk8nsNgFJKqSuQnGQ2H3PMRe9TcJyv3fKCbc+7wqEuzzHPP1D6CYKZmykxlPEQp9vLy9I9vXwEJs/GdawPzqK2BIN/uGzFHZBOB0jsFEOExsKeSIafhnqMpRNDizEHJz3TslwFRTH3ZbydHQWGmXt97J1Pk7r7V2/0esUwFk5MBxh59dqE1h+KfGdy1JIZ2OxWgMZUD/0WpQ7b70f1mRmIl0GL6A43IOjUFrEPZNPD2wM6MQ0SK19rkBCmllFrafdv/+19/vX98Pj1dn54ul3WZlsEcigPVqK2hdAwOJfBU4OZ3RjIEFlVh4dgrqnm3qHp72r+nKwKzKTzmklL6MKH0wMtTi4Kr4zK1tZmGTLSY7Wb7vn//8fr69v7y8vzt68v1smIoAvWlzwPEAQ+wqKFZ2xiGwH5T9CkPTG0I6G9rtbZjPcd5JZ1cuT5cxww3dM4VsIg9tP1EomKhIUmZtTbKFBVTJWYrthRDg4CitG+7ilAhhUrMpCJOMTseOvwS7QYtCFE8sC3uvHZggHfJzx/mI7qgMGSWzEgSmkE4GOPflqQishR447VWOCvwl7rytKaoIJbgtYTZolJKMVUIkdu219a6Zs90Htjps0LU1Ytu1LuDodTaWnM0KbACIFIcpHnQpxDQ6zPBHWrrLxLNFAxqJfdg8taaqmKEAM45vKMxu0LMJCxzdAi8CeRQ4JvPGes53RRHH4Hd3Fvz5g026Wifx3RkXx4gp0sRJ279UKByzInzmHQZA+rEo7fda5vCAzolPARIgJky8xyonVeATQCLb0gZnZsHqhZUB2YVgXdWgSVd2et8arongxD1RQsCp0uc3d2plYTZxjRE/z2LA3IgejC0qTjDGBfhpZR1KUgRADdXnlIW4P7cmU5PDfMArTXux87UvDbfW4PHgxkgqNk8FOrmft/A8lqcnnA2B3utUA1sjvY/rGqaKyMk1HTl0uvuMFqwHh7J2i3kxyblF3U7ehHHWMockqHMOCrpgAA8Q/fsenq3Y3y/O2KUSRnpwHpie4zDnJN/6FF3otx34AR0s/NbD7+4FZHJmTpM1amBzDEQ3HvyF0Tm9J1EuLWI08AA9CBhUVXqHOKowBEhwnP2nfH2A6XRr13XJOYY1OBAUImMTq778rOlP6Ya+xsZLEOMREiAi3ThhY72dk4mT66Y1GDLJ8a/TEspMlqsieiD2OYQN0eXganJ3062Z8Ze01vb9rrv1T1EfJy4iFASw0XtXrLghCkiiZMolCQH34nDlIAyM5k4Z6c5edb/+25ictwUAAPyGiNP6OBSv8a5HeQXSSLMzPvu7+8f7x+f+14BBhlZW9Mq4w0mwgRuHyclZU6SQXnZmcYrOTiig4L2qd45utxa22vF3mWmaieT0odRS/eFoxM8nNgcRGXm84wfnRv1qX8Lc3N/fX3/nz+/u8f1enl5vhKRN9+5hmUh0pPeIiI5CFFyHm7fye1Fvo8wGQ8QMTXafa8ogHZ6e8VUrVirraN/BGWOkWGePZLwJFn0EHjThKse27a/fXx+//HGTMtS8HCR2dw7NgzyO+cK5qs9QUEtIpOGsDb73PMsTncTm++1YTwCfdTDGKKKijiq/9STH99OAbrQwAY6QFz6yChG5z9v97f3j/f3DyuWeBmn6JglD5FgFjNRlWJWTDEfgku35pRE7ses/yCgfvA3wqAHtIRMwioKHGa4QDQmbICcnXIExgw4EgNz2NMkovAHeJhTFf1llG2/3/f7tl/6OJiaao0WEc6svQvqZBR+IVraOSIzB0qODsEDO9KLowfaRMx+zbmZSQV/GUnrg9j9tbDjbTnIJHM8MeGy/CKdHYRqNMbT5zvZI49m4JzGFv7lfSAae5wnQzbGSMhsjX55P/CYFjrF2O/elzgOZH72vySs498kfgbPAAAAAElFTkSuQmCC" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>林**</strong><time>3天前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"></use></svg>临床医生</span></div></div></div><p class="peer-org" title="北京协和医院 · 心内科">北京协和医院 · 心内科</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="核验心衰研究的主要结局，整理带出处的图表与证据。">核验心衰研究的主要结局，整理带出处的图表与证据。</p></div></article><article class="peer-slide" data-slide="1" hidden><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>陈**</strong><time>4小时前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>院校认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"></use></svg>医学博士生</span></div></div></div><p class="peer-org" title="复旦大学上海医学院">复旦大学上海医学院</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="为组会精读免疫治疗论文，统一提取研究设计与局限。">为组会精读免疫治疗论文，统一提取研究设计与局限。</p></div></article><article class="peer-slide" data-slide="2" hidden><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>周**</strong><time>2周前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>研究人员</span></div></div></div><p class="peer-org" title="中山大学肿瘤防治中心">中山大学肿瘤防治中心</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="对照竞品研究，复核关键指标与原文页码。">对照竞品研究，复核关键指标与原文页码。</p></div></article><article class="peer-slide" data-slide="3" hidden><div class="peer-person"><img src="data:image/png;base64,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" alt="模拟用户头像" width="36" height="36"><div class="peer-identity"><div class="peer-name-row"><strong>赵**</strong><time>1个月前</time></div><div class="peer-tags"><span class="peer-type"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>医院认证</span><span class="peer-role"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"></use></svg>住院医师</span></div></div></div><p class="peer-org" title="四川大学华西医院 · 肿瘤科">四川大学华西医院 · 肿瘤科</p><div class="peer-task"><span class="used">使用</span><a class="capability-link skill" href="#top"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>SCI 论文精读</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><p title="联合解读正文与森林图，准备课题讨论材料。">联合解读正文与森林图，准备课题讨论材料。</p></div></article></div><div class="follow-actions" aria-label="详情页快捷操作" hidden><button class="primary-btn local-action task-start" data-message="静态设计预览：此入口将连接科研工作台中的真实任务。" aria-label="使用Skill开始任务"><svg class="ds-icon" aria-hidden="true"><use href="#ds-skill"></use></svg><span>使用Skill开始任务</span></button><button class="secondary-btn demo-link" data-demo-page="skill"><svg class="ic " aria-hidden="true"><use href="#i-play"></use></svg>查看完整演示</button></div></aside></div></main></div><div class="mock-toast" role="status" aria-live="polite"></div><script>
+(() => {
+  const report = document.querySelector('#skill-evaluation .ev7-visual');
+  if (!report) return;
+  // Use the same preview dimensions for the summary, radar and detailed comparison.
+  const scores = Array.from(document.querySelectorAll('.mini-metric'), metric => {
+    const name = metric.querySelector('.mini-labels span').textContent;
+    const value = Number(metric.querySelector('strong').textContent);
+    const bar = document.createElement('span');
+    bar.style.width = value * 20 + '%';
+    const track = metric.querySelector('.mini-track');
+    track.append(bar);
+    track.setAttribute('aria-hidden','true');
+    return [name, value, Number(metric.dataset.prompt), metric.style.getPropertyValue('--metric'), metric.dataset.icon];
+  });
+  const svg = report.querySelector('svg');
+  const rows = report.querySelector('.ev7-dimensions');
+  const point = (index, score) => {
+    const theta = 2 * Math.PI * index / scores.length;
+    return [150 + 19 * score * Math.sin(theta), 130 - 19 * score * Math.cos(theta)];
+  };
+  function draw(tag, attrs) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    svg.append(node);
+    return node;
+  }
+  const polygon = values => values.map((value,i) => point(i,value).join(',')).join(' ');
+  for (let ring = 5; ring >= 1; ring--) {
+    draw('polygon', {points:polygon(scores.map(()=>ring)), stroke:'#e1e3f1', fill:ring%2 ? '#f9f9fe' : '#fff'});
+  }
+  const labels = [[150,20],[269,80],[211,227],[89,227],[31,80]];
+  scores.forEach(([name],i) => {
+    const [x2,y2] = point(i,5);
+    draw('line', {x1:150,y1:130,x2,y2,stroke:'#dfe6f1'});
+    const [x,y] = labels[i];
+    draw('text', {x,y,'text-anchor':'middle','font-size':13,fill:'#4e5b72'}).textContent = name;
+  });
+  function series(index, color, dashed) {
+    const values = scores.map(row => row[index]);
+    draw('polygon', {points:polygon(values), stroke:color, fill:color,
+      'fill-opacity':dashed ? 0.04 : 0.13, 'stroke-width':dashed ? 1.6 : 2,
+      'stroke-dasharray':dashed ? '4 3' : 'none', 'stroke-linejoin':'round'});
+    values.forEach((score,i) => {
+      const [cx,cy] = point(i,score);
+      draw('circle', {cx, cy, r:dashed ? 2.6 : 3.8, fill:dashed ? '#fff' : scores[i][3],
+        stroke:dashed ? color : '#fff', 'stroke-width':dashed ? 1.5 : 1});
+    });
+  }
+  series(1,'var(--skill-bar)',false);
+  series(2,'#76859e',true);
+  function meter(name,label,value) {
+    return `<div class="ev7-score-row"><span>${label}</span>
+      <div class="ev7-score-track" role="meter" aria-label="${name} · ${label}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${value}">
+        <span style="width:${value * 20}%"></span>
+      </div><b>${value.toFixed(1)}</b></div>`;
+  }
+  rows.innerHTML = scores.map(([name,skill,prompt,color,icon]) => `
+    <article class="ev7-dimension" style="--metric:${color}">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-${icon}"></use></svg>${name}</h3>
+      ${meter(name,'使用 Skill',skill)}
+      ${meter(name,'普通提示词',prompt)}
+    </article>`).join('');
+})();
+</script>
+<script data-review-controls>
 (() => {
   'use strict';
   const body=document.body;
@@ -1063,6 +1270,11 @@ body[data-page="skill"] .task-start:hover{background:#2f55e7;border-color:#2f55e
   function refreshPosition(){
     let active=0;
     targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<=115)active=i;});
+    // The short final section may reach the scroll limit before its heading reaches the toolbar.
+    const scroll=document.scrollingElement;
+    if (targets.length && scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 1) {
+      active=targets.length-1;
+    }
     links.forEach((a,i)=>{a.classList.toggle('current',i===active);if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
     const docked=document.querySelector('.anchor-nav').getBoundingClientRect().top<=1;
     const state=docked+':'+active;

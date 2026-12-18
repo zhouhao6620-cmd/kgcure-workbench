@@ -121,33 +121,6 @@ html { scroll-padding-top: 0; }
   .follow-actions.catalog-detail-follow:not([hidden]) { display:grid; grid-template-columns:1fr; }
 }
 
-.ev7-radar figcaption {
-  align-self:stretch; text-align:center;
-  color:var(--ds-ink); font-size:16px; font-weight:600; line-height:24px;
-}
-.skill-evaluation-notes {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
-  margin:16px 0 0;
-}
-.skill-evaluation-note {
-  min-width:0; padding:14px 16px;
-  border:1px solid; border-radius:var(--ds-radius-card);
-}
-.skill-evaluation-scope { background:#f0faf4; border-color:#cce8d6; color:#216445; }
-.skill-evaluation-review { background:#fff6eb; border-color:#f0dbc2; color:#855319; }
-.skill-evaluation-note dt {
-  display:flex; align-items:center; gap:7px; margin:0 0 5px;
-  font-size:14px; line-height:22px; font-weight:600;
-}
-.skill-evaluation-note dt svg {
-  flex:none; width:16px; height:16px; fill:none; stroke:currentColor;
-  stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;
-}
-.skill-evaluation-note dd { margin:0; color:var(--ds-secondary); font-size:14px; line-height:22px; }
-@container ev7-evaluation (max-width:480px) {
-  .skill-evaluation-notes { grid-template-columns:minmax(0,1fr); }
-}
-
 .arch-demo-toolbar :is(.arch-demo-status,.arch-demo-count,.arch-demo-button) { font-size:14px; line-height:20px; }
 .arch-demo-toolbar .arch-demo-button {
   box-sizing:border-box; height:var(--ds-button-compact); min-height:var(--ds-button-compact); padding-block:0;
