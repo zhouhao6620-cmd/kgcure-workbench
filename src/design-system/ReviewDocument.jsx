@@ -69,7 +69,7 @@ function withSkillEvaluationCertification(html, certified) {
   return '<!doctype html>\n' + page.documentElement.outerHTML;
 }
 
-function CasePrompt({ example, onClose, onStart }) {
+function CasePrompt({ example, onClose, onStart, ducktor = false }) {
   const [status, setStatus] = useState('复制提示词');
   const prompt = useRef(null);
   async function copy() {
@@ -84,13 +84,14 @@ function CasePrompt({ example, onClose, onStart }) {
   return <Modal wide className="ds-case-prompt" title={example.title} onClose={onClose}
     footer={<div className="ds-case-actions"><Button onClick={onClose}>关闭</Button>
       <Button variant="primary" onClick={onStart}>用此案例开始</Button></div>}>
+    {ducktor && <h3>案例背景</h3>}
     <p className="ds-case-brief">{example.description}</p>
     <h3>准备材料</h3><p>{example.materials}</p>
-    <div className="ds-case-prompt-head"><h3>任务提示词</h3>
+    <div className="ds-case-prompt-head"><h3>{ducktor ? '案例提示词' : '任务提示词'}</h3>
       <Button small onClick={copy}><span aria-live="polite">{status}</span></Button>
     </div>
     <p className="ds-case-quote" ref={prompt}>{example.request}</p>
-    <h3>预期交付</h3><p>{example.delivery}</p>
+    <h3>{ducktor ? '预期成果' : '预期交付'}</h3><p>{example.delivery}</p>
   </Modal>;
 }
 
@@ -161,7 +162,7 @@ export function ReviewDocument({ kind, title, mode = 'skill', item, unrated = fa
     : 'allow-scripts';
   return <>{navigation?.docked && <PageNavigation><nav className="ds-review-tabs" aria-label="详情章节">{navigation.labels.map((label,index)=><button type="button" key={label} aria-current={navigation.active===index?'location':undefined} onClick={()=>frame.current.contentWindow.postMessage({type:'kgcure-review-jump',index},'*')}>{label}</button>)}</nav></PageNavigation>}
     <iframe ref={frame} className="ds-review-document" title={title} srcDoc={document.html} sandbox={sandbox} onLoad={syncFavorite}/>
-    {caseIndex !== null && <CasePrompt example={item.examples[caseIndex]} onClose={() => setCaseIndex(null)}
+    {caseIndex !== null && <CasePrompt ducktor={item.id === 'ducktor'} example={item.examples[caseIndex]} onClose={() => setCaseIndex(null)}
       onStart={() => onCase(item, item.reviewCases[caseIndex])}/>}
   </>;
 }

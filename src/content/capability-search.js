@@ -5,7 +5,7 @@ import { REVIEW_CAPABILITIES } from './review-capabilities.js';
 export const CAPABILITY_SEARCH_PATH = '/workspace/capability-search';
 
 export const capabilityChannels = {
-  skill: [REVIEW_CAPABILITIES.find(item => item.kind === 'skill'), ...BUSINESS_SKILLS.flatMap((item, index) => {
+  skill: [...REVIEW_CAPABILITIES.filter(item => item.kind === 'skill'), ...BUSINESS_SKILLS.flatMap((item, index) => {
     const example = index < 6 && index % 2 === 1 ? COMMUNITY_SKILL_EXAMPLES[(index - 1) / 2] : null;
     return example ? [item, example] : [item];
   })],

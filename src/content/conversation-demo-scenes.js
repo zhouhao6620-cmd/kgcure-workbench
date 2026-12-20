@@ -126,6 +126,15 @@ export function demoWork(item, caseReplay, contextual, request) {
   if (contextual) {
     if (item.examples) {
       const example = item.examples.find(entry => entry.request === request);
+      if (item.kind === 'skill') {
+        const notes = ['从材料中提取需要判断的主张。', '比较可能的解释，保留不确定性。', '列出需要研究者确认的问题。'];
+        return {
+          steps: item.steps.map((label, index) => ({ label, summary: notes[index] })),
+          delay: 1600, checkpoints: [], files: [],
+          result: '鸭博士科研指导演示 · ' + (example?.category ?? '项目讨论'),
+          points: [example?.takeaway ?? '试着说出这项选择的依据。如果更换对照组，原来的理由还成立吗？', '本地演示未调用模型，也不会写入项目记录。'],
+        };
+      }
       const steps = example === item.examples[0]
         ? item.stages.map(([, label, summary]) => ({ label, summary }))
         : item.steps.map((label, i) => ({ label, summary: item.abilities[i][1] }));

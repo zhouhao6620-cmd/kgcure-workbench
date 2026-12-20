@@ -134,6 +134,7 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
   const type = isSkill ? 'Skill' : 'Agent';
   const items = capabilityChannels[kind];
   const [reviewExample] = items;
+  const canPreview = item => item === reviewExample || (isSkill && Boolean(item.reviewCases));
   const openPreview = () => onNavigate(capabilityPath(reviewExample));
   const notifyUnavailable = () => onToast('暂无接入');
   const description = isSkill ? '发现、评测和使用专业科研 AI 技能' : '探索专业科研工作流，让复杂任务更高效地完成';
@@ -163,7 +164,8 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
     sessionStorage.setItem(`kgcure-store-page-${kind}`, String(current));
   }, [current, kind]);
   useEffect(() => {
-    if (router.get('ability') === reviewExample.id) openPreview();
+    const selected = items.find(item => item.id === router.get('ability'));
+    if (selected && canPreview(selected)) onNavigate(capabilityPath(selected));
   }, [router.search]);
 
   function updateFilter(setFilter, value) {
@@ -209,8 +211,8 @@ export function CapabilityStore({ kind, onNavigate, onRecommend, onToast }) {
         source={source} onSource={value => updateFilter(setSource, value)} showSources={isSkill}
         heading={<h2 id={`ds-${kind}-hub`} tabIndex={-1}>{type} Hub</h2>}
         count={<p className="ds-result-caption" aria-live="polite">{catalogCount > 0 || demoCount === 0 ? <>共 <strong>{catalogCount}</strong> 项 {type}{demoCount > 0 && ' · '}</> : null}{demoCount > 0 && <span>{demoCount} 项演示</span>}</p>}/>
-      <CapabilityGrid grid={grid} kind={kind} items={visible} canOpen={item => item.id === reviewExample.id}
-        onOpen={openPreview} onUnavailable={notifyUnavailable}/>
+      <CapabilityGrid grid={grid} kind={kind} items={visible} canOpen={canPreview}
+        onOpen={item => onNavigate(capabilityPath(item))} onUnavailable={notifyUnavailable}/>
       {!filtered.length &&
         <EmptyState icon={SearchEmptyIllustration}
           description="试试其他关键词或分类。"

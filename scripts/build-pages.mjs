@@ -30,6 +30,7 @@ const directRoutes = [
   "workspace/agents",
   "workspace/capability-search",
   "workspace/skills/sci-paper-evidence-review",
+  "workspace/skills/ducktor",
   "workspace/agents/research-topic-feasibility",
   "workspace/agents/humanities-thesis",
   "workspace/evaluation-standards",

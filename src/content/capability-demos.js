@@ -1,3 +1,5 @@
+import { ducktor } from './ducktor.js';
+
 export const capabilityDemoTitle = '案例演示';
 export const capabilityDemoPrefix = '/workspace/chats/demo-';
 export const capabilityDemoPath = id => capabilityDemoPrefix + id;
@@ -33,6 +35,22 @@ export const capabilityDemos = {
     ],
     result: '精读摘要与核验清单已整理。清单分开列出疗效和安全性，方便逐项回到正文与图表核对。',
     file: '论文精读与证据核验清单',
+  },
+  [ducktor.id]: {
+    request: ducktor.examples[0].request,
+    understanding: '两种方法是否在相同条件下做过重复实验？这决定了能不能把一次观察到的分差写成稳定优势。',
+    configuration: [
+      ['研究任务', '同一测试集上比较两种模型，指标越高越好'],
+      ['已有材料', '新方法 70.9，基线 70.6，各运行一次'],
+      ['修改范围', '只讨论依据，保留原稿'],
+    ],
+    steps: [
+      ['核对原始记录', '在本次运行中，新方法比基线高 0.3 分。'],
+      ['检查论断强度', '现有材料没有给出重复运行结果和波动范围，无法判断差异是否稳定。'],
+      ['拟定摘要措辞', '保留实测数值和运行条件，暂不使用“显著优于”。'],
+    ],
+    result: '建议写为“在同一测试集的单次运行中，新方法与基线的得分分别为 70.9 和 70.6”。如要讨论显著性，请先补充可比条件下的重复实验，报告不确定性并说明统计检验依据。',
+    file: '摘要措辞与证据核对笔记',
   },
   'research-topic-feasibility': {
     request: '我想用公开数据库研究肿瘤患者的预后。请比较可以做的方向，说明需要哪些数据，并整理一版研究方案。',

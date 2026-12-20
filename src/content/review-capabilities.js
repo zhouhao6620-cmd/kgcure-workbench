@@ -1,3 +1,4 @@
+import { ducktor } from './ducktor.js';
 import { humanitiesAgent } from './humanities-agent.js';
 
 export const EVALUATION_PATH = '/workspace/evaluation-standards';
@@ -40,6 +41,7 @@ export const REVIEW_CAPABILITIES = [
     deliverables: '论文精读报告与证据核验清单',
     reviewCases: ['免疫治疗临床研究全文精读', '心血管试验效果指标回源核对', '临床队列论文局限性提炼', '临床研究森林图与附表联合解读'],
   },
+  ducktor,
   humanitiesAgent,
   {
     id: 'research-topic-feasibility',

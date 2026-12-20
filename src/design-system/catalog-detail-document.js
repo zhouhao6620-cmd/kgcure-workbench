@@ -1,6 +1,7 @@
 import { assessmentDimensions } from '../content/skill-assessment-examples.js';
 import { capabilityTags } from '../content/capability-search.js';
 import { humanitiesAgent } from '../content/humanities-agent.js';
+import { renderDucktor } from './review-pages/ducktor.js';
 import { renderHumanities } from './review-pages/humanities.js';
 
 export function capabilityDetailDocument(html, item, canLaunch) {
@@ -60,6 +61,7 @@ export function capabilityDetailDocument(html, item, canLaunch) {
   find('.hero-byline').replaceChildren(el('span', '', item.author || '—'), source, updated);
 
   if (item.reviewCases) {
+    if (item.id === 'ducktor') renderDucktor(page, item);
     if (item.id === humanitiesAgent.id) renderHumanities(page, item);
     if (isSkill) {
       const files = find('#skill-abilities .repository');
