@@ -93,7 +93,7 @@ export function capabilityDetailDocument(html, item, canLaunch) {
   const assessment = item.assessment;
   if (isSkill) {
     const badge = aside.querySelector('.evaluation-certification');
-    const title = el('h2', 'hero-panel-title', assessment ? '模拟评测' : '评测信息');
+    const title = el('h2', 'hero-panel-title', '评测信息');
     const copy = el('p', 'core-intro', assessment ? assessment.summary : '');
     if (assessment) {
       const rating = aside.querySelector('.rating-large');
@@ -159,7 +159,7 @@ export function capabilityDetailDocument(html, item, canLaunch) {
     assessmentDimensions.forEach((dimension, index) => {
       metrics.append(el('dt', '', dimension), el('dd', '', String(assessment.scores[index])));
     });
-    section('catalog-assessment', '模拟评测', [metrics, paragraph(assessment.summary)]);
+    section('catalog-assessment', '多维评测', [metrics, paragraph(assessment.summary)]);
   }
   page.title = item.name;
   return '<!doctype html>\n' + page.documentElement.outerHTML;

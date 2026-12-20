@@ -76,7 +76,7 @@ export function AgentBadge() {
 
 export function StarRating({ score }) {
  const rated=Number.isFinite(score);
- return <span className="sp-five-rating" aria-label={rated?`${score.toFixed(1)} / 5 星，示例评分`:'暂无评分'}><span className="sp-five-stars" aria-hidden="true">{Array.from({length:5},(_,i)=><span className="sp-rating-star" key={i}><Star size={14}/><span style={{width:`${rated?Math.max(0,Math.min(1,score-i))*100:0}%`}}><Star size={14}/></span></span>)}</span><b>{rated?score.toFixed(1):'待评'}</b></span>;
+ return <span className="sp-five-rating" aria-label={rated?`${score.toFixed(1)} / 5 星`:'暂无评分'}><span className="sp-five-stars" aria-hidden="true">{Array.from({length:5},(_,i)=><span className="sp-rating-star" key={i}><Star size={14}/><span style={{width:`${rated?Math.max(0,Math.min(1,score-i))*100:0}%`}}><Star size={14}/></span></span>)}</span><b>{rated?score.toFixed(1):'待评'}</b></span>;
 }
 
 function EvaluationCardFooter({ item, id, compact }) {

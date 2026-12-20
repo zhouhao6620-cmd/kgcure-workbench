@@ -16,10 +16,6 @@ export function renderDucktor(page, item) {
       else node.remove();
     });
   }
-  const summary = element('p', '');
-  summary.className = 'duck-overview';
-  summary.append(element('strong', '能力速览'), '　' + item.overview);
-  find('.hero-byline').after(summary);
   for (const [id, label] of [['cases', '典型应用案例'], ['evaluation', '多维能力评测']]) {
     set('#skill-' + id + ' h2', label);
     set('.anchor-nav a[href="#skill-' + id + '"]', label);
@@ -72,7 +68,7 @@ export function renderDucktor(page, item) {
   });
   if (find('#skill-evaluation')) {
     set('.rating-large strong', item.score.toFixed(1));
-    find('.rating-stars').setAttribute('aria-label', item.score + ' 星，页面设计模拟评分');
+    find('.rating-stars').setAttribute('aria-label', item.score + ' 星');
     find('.stars-filled').style.width = item.score * 20 + '%';
     populate('.ev7-case', item.dimensions, (card, [title, copy], i) => {
       card.querySelector('.ev7-case-badge').textContent = '维度 ' + (i + 1);
@@ -98,8 +94,6 @@ export function renderDucktor(page, item) {
 
   const style = page.createElement('style');
   style.textContent = `
-    .duck-overview { text-wrap:balance; margin:12px 0 0; font-size:14px; line-height:24px; color:var(--ds-secondary); }
-    .duck-overview strong { color:var(--ds-ink); font-weight:600; }
     .core-points { grid-template-rows:auto; }
     .core-points strong { min-width:10em; }
     .audience-intro p+p { margin-top:8px; }
