@@ -6,6 +6,7 @@ import { DeliveryFileIcon, RecordContributor } from '../design-preview/Conversat
 import { HighlightedTitle } from './Typography.jsx';
 import { capabilityById, capabilityPath, downloadText, hasPreviewDetail } from '../content/catalog.js';
 import { downloadWord } from '../design-preview/word-file.js';
+import { WorkspaceSelect } from './WorkspaceSelect.jsx';
 import { Pagination } from './Pagination.jsx';
 import { AttachmentFileList, AttachmentSourceMenu } from './ComposerAttachmentPicker.jsx';
 import { addSpaceLog, DEFAULT_PROJECT_FOLDER, downloadRequestFor, ORIGINAL_SPACE_ID, researchRecordFolderId, spaceMemberPreview, spaceOwnerId, spaceOwnerPreview } from './space-access.js';
@@ -119,8 +120,8 @@ export function spaceMembers(space) {
 
 const SPACE_FILTERS = ['全部', '文件成果', '我上传的', '任务对话', '空间日志'];
 
-export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onToast,fileCount=0,actor=spaceOwnerPreview,onSettings,requests=[],onRequestDownload,attachmentLibrary=[]}){
- const [selectedFolder,setFolder]=useState(()=>new URLSearchParams(location.search).get('folder')),[filter,setFilter]=useState('全部'),[page,setPage]=useState(1),[dialog,setDialog]=useState(null),[name,setName]=useState(''),[goal,setGoal]=useState(''),[preview,setPreview]=useState(null),[openMoveId,setOpenMoveId]=useState(null),[openMoreId,setOpenMoreId]=useState(null),[renameTarget,setRenameTarget]=useState(null),[shareRecord,setShareRecord]=useState(null),[folderMoveTargetId,setFolderMoveTargetId]=useState(null);
+export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onToast,fileCount=0,actor=spaceOwnerPreview,onSettings,onNewSpace,onStart,requests=[],onRequestDownload,attachmentLibrary=[]}){
+ const [selectedFolder,setFolder]=useState(()=>new URLSearchParams(location.search).get('folder')),[filter,setFilter]=useState('全部'),[page,setPage]=useState(1),[dialog,setDialog]=useState(null),[name,setName]=useState(''),[preview,setPreview]=useState(null),[openMoveId,setOpenMoveId]=useState(null),[openMoreId,setOpenMoreId]=useState(null),[renameTarget,setRenameTarget]=useState(null),[shareRecord,setShareRecord]=useState(null),[folderMoveTargetId,setFolderMoveTargetId]=useState(null);
  const [downloadTarget,setDownloadTarget]=useState(null);
  const [folderMenu,setFolderMenu]=useState(null);
  const [folderTarget,setFolderTarget]=useState(null);
@@ -142,31 +143,23 @@ export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onTo
    return action ? addSpaceLog(next,actor,action,subject,date) : next;
   }));
  }
- function open(type){setName('');setGoal('');setFolderMoveTargetId(null);setRenameTarget(null);setDialog(type);}
+ function open(type){setName('');setFolderMoveTargetId(null);setRenameTarget(null);setDialog(type);}
  function closeDialog(){setDialog(null);setFolderMoveTargetId(null);setFolderTarget(null);}
  function beginNewFolder(recordId=null){setOpenMoveId(null);setName('');setFolderMoveTargetId(recordId);setDialog('folder');}
- function create(event){
+ function createFolder(event){
   event.preventDefault();
   const title=name.trim();
   if(!title)return;
   const date=Date.now();
-  if(dialog==='space'){
-   const id=crypto.randomUUID();
-   const created={id,ownerId:actor.id,name:title,goal:goal.trim(),members:[{...actor,role:'管理员'}],capabilityIds:[],folders:[DEFAULT_PROJECT_FOLDER],files:[]};
-   onSpaces(current=>[...current,addSpaceLog(created,actor,'创建科研空间',title,date)]);
-   closeDialog();
-   onNavigate('/workspace/research-space/'+id);
-  }else if(dialog==='folder'){
-   const newFolder={id:crypto.randomUUID(),name:title};
-   onSpaces(current=>current.map(item=>{
-    if(item.id!==space.id)return item;
-    const next=addSpaceLog({...item,folders:[...item.folders,newFolder]},actor,'新建项目分组',title,date);
-    return folderMoveTargetId?assignRecordFolder(next,folderMoveTargetId,newFolder.id):next;
-   }));
-   if(folderMoveTargetId)onToast?.('已移动到「'+title+'」');
-   closeDialog();
-   setPage(1);
-  }
+  const newFolder={id:crypto.randomUUID(),name:title};
+  onSpaces(current=>current.map(item=>{
+   if(item.id!==space.id)return item;
+   const next=addSpaceLog({...item,folders:[...item.folders,newFolder]},actor,'新建项目分组',title,date);
+   return folderMoveTargetId?assignRecordFolder(next,folderMoveTargetId,newFolder.id):next;
+  }));
+  if(folderMoveTargetId)onToast?.('已移动到「'+title+'」');
+  closeDialog();
+  setPage(1);
  }
  useEffect(()=>{
   if(!openMoveId&&!openMoreId&&!folderMenu&&!uploadOpen)return;
@@ -206,9 +199,8 @@ export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onTo
     <span><FileText size={16}/>{fileCount} 个文件<ArrowRight className="ds-card-interaction-arrow" size={16}/></span>
    </button>
    {visibleSpaces.map(item=><button type="button" className="ds-space-entry ds-card-interaction" key={item.id} onClick={()=>onNavigate('/workspace/research-space/'+item.id)}><span className="ds-space-entry-icon" aria-hidden="true"><SpaceFolderMark/></span><h2 className="workSpaceTitle"><span>{item.name}</span>{item.isPrivate&&<PrivacyMark/>}</h2><p>{item.goal||'科研任务、共享成果与团队协作'}</p><span><Users size={16}/>{item.members.length} 位成员 · {(item.files?.length||0)+item.folders.filter(folder=>folder.id!==DEFAULT_PROJECT_FOLDER.id).length} 个任务<ArrowRight className="ds-card-interaction-arrow" size={16}/></span></button>)}
-   {actor.id===spaceOwnerPreview.id&&<button type="button" className="ds-space-create-entry" onClick={()=>open('space')}><span className="ds-space-create-icon"><Plus size={24}/></span><strong>创建科研空间</strong></button>}
+   {actor.id===spaceOwnerPreview.id&&<button type="button" className="ds-space-create-entry" onClick={onNewSpace}><span className="ds-space-create-icon"><Plus size={24}/></span><strong>创建科研空间</strong></button>}
   </div>
-  {dialog==='space'&&<Modal title="新建科研空间" onClose={()=>setDialog(null)}><form className="ds-space-dialog-form" onSubmit={create}><label className="sp-field"><span>空间名称</span><input autoFocus required value={name} onChange={e=>setName(e.target.value)} placeholder="例如：临床队列研究"/></label><label className="sp-field"><span>研究目标</span><input value={goal} onChange={e=>setGoal(e.target.value)} placeholder="例如：制作风险预测模型"/></label><div className="sp-dialog-actions"><Button onClick={()=>setDialog(null)}>取消</Button><button type="submit" className="sp-button sp-button-primary"><Plus size={16}/>创建空间</button></div></form></Modal>}
  </div>;}
  if(!space)return <div className="view ds-page-empty"><h1>未找到此科研空间</h1><Button onClick={()=>onNavigate('/workspace/research-space')}>返回空间列表</Button></div>;
  const demoConversations=space.id===ORIGINAL_SPACE_ID?DEMO_SPACE_CONVERSATIONS.map(demoConversationSession):[];
@@ -399,7 +391,7 @@ export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onTo
        event.currentTarget.value='';
       }}/>
      </div>
-     <Button variant="primary" aria-disabled="true" tabIndex={-1}><Plus size={16} aria-hidden="true"/>创建新任务</Button>
+     <Button variant="primary" onClick={()=>open('task')}><Plus size={16} aria-hidden="true"/>创建新任务</Button>
     </div>
    </div>
   </section>
@@ -464,6 +456,7 @@ export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onTo
   <button type="button" role="menuitem" autoFocus onClick={()=>beginFolderAction('rename-folder')}><Pencil size={14} aria-hidden="true"/>重命名</button>
   <button type="button" role="menuitem" className="sp-danger-text" onClick={()=>beginFolderAction('delete-folder')}><Trash2 size={14} aria-hidden="true"/>删除</button>
  </div>}
+ {dialog==='task'&&<SpaceTaskDialog space={space} folder={folder} actor={actor} onStart={onStart} onClose={closeDialog}/>}
  {dialog==='rename-folder'&&folderTarget&&<Modal title="重命名项目分组" onClose={closeDialog}>
   <form onSubmit={renameFolder}><label className="sp-field"><span>分组名称</span><input autoFocus required value={name} onChange={event=>setName(event.target.value)}/></label>
    <div className="sp-dialog-actions"><Button onClick={closeDialog}>取消</Button><Button type="submit" variant="primary" disabled={!name.trim()}>保存</Button></div>
@@ -487,7 +480,7 @@ export function ResearchSpaces({spaces,onSpaces,sessions,onNavigate,spaceId,onTo
   }}/>}
  {dialog==='rename'&&renameTarget&&<Modal title="重命名" onClose={()=>{setDialog(null);setRenameTarget(null);}}><form onSubmit={renameRecord}><label className="sp-field"><span>记录名称</span><input autoFocus required value={name} onChange={e=>setName(e.target.value)}/></label><div className="sp-dialog-actions"><Button onClick={()=>{setDialog(null);setRenameTarget(null);}}>取消</Button><button type="submit" className="sp-button sp-button-primary">保存</button></div></form></Modal>}
  {shareRecord&&<Modal title="分享" onClose={()=>setShareRecord(null)}><div className="ds-prose"><p>分享「{shareRecord.name}」</p><p>本地预览不会创建公开链接。真实产品中可生成仅空间成员可访问的分享入口。</p></div><div className="sp-dialog-actions"><Button onClick={()=>setShareRecord(null)}>完成</Button></div></Modal>}
- {(dialog==='folder'||dialog==='capability')&&<Modal title={{folder:'新建项目分组',capability:'管理科研能力'}[dialog]} wide={dialog==='capability'} className={dialog==='capability'?'sp-modal-large-title':undefined} onClose={closeDialog}>{dialog==='capability'?<CapabilityChoices selected={space.capabilityIds} onToggle={id=>patch({capabilityIds:space.capabilityIds.includes(id)?space.capabilityIds.filter(x=>x!==id):[...space.capabilityIds,id]})}/>:<form onSubmit={create}><label className="sp-field"><span>分组名称</span><input autoFocus required value={name} onChange={e=>setName(e.target.value)} placeholder="例如：文献调研"/></label><p className="ds-muted">项目分组用于归集相关对话和文件。{folderMoveTargetId?' 创建后将自动移动当前记录。':''}</p><div className="sp-dialog-actions"><Button onClick={closeDialog}>取消</Button><button type="submit" className="sp-button sp-button-primary">创建分组</button></div></form>}</Modal>}
+ {(dialog==='folder'||dialog==='capability')&&<Modal title={{folder:'新建项目分组',capability:'管理科研能力'}[dialog]} wide={dialog==='capability'} className={dialog==='capability'?'sp-modal-large-title':undefined} onClose={closeDialog}>{dialog==='capability'?<CapabilityChoices selected={space.capabilityIds} onToggle={id=>patch({capabilityIds:space.capabilityIds.includes(id)?space.capabilityIds.filter(x=>x!==id):[...space.capabilityIds,id]})}/>:<form onSubmit={createFolder}><label className="sp-field"><span>分组名称</span><input autoFocus required value={name} onChange={e=>setName(e.target.value)} placeholder="例如：文献调研"/></label><p className="ds-muted">项目分组用于归集相关对话和文件。{folderMoveTargetId?' 创建后将自动移动当前记录。':''}</p><div className="sp-dialog-actions"><Button onClick={closeDialog}>取消</Button><button type="submit" className="sp-button sp-button-primary">创建分组</button></div></form>}</Modal>}
  {preview&&<Modal title={preview.name||preview.title} wide onClose={()=>setPreview(null)}>{preview.messages?<div className="ds-prose">{preview.summary&&<p>{preview.summary}</p>}{preview.messages.map((message,index)=><p key={index}><b>{message.role==='user'?'提问':'回复'}：</b>{message.text}</p>)}<p className="ds-muted">本地模拟对话，未调用科研模型。</p></div>:preview.content?<><pre className="sp-file-preview">{preview.content}</pre><Button onClick={()=>downloadRecord(preview)}>下载文件</Button>{preview.sessionId&&<Button onClick={()=>{setPreview(null);onNavigate('/workspace/chats/'+preview.sessionId);}}>查看来源对话</Button>}</>:<div className="ds-prose"><p>{preview.source==='原克隆成果记录'?'这是原克隆空间保留的成果记录。当前未取得文件正文，因此仅展示文件元数据。':preview.source==='历史交付文件记录'?'已保存历史交付记录。原始文件未收录于本地样板。':preview.source==='我的文件库'?'此文件来自「我的文件库」，本地预览仅收录文件记录。':'已在本机保留附件名称；未读取或上传文件正文。'}</p><p>文件名称：{preview.name}</p>{preview.date&&<p>来源记录时间：{preview.date}</p>}</div>}</Modal>}</article>;
 }
 import { CAPABILITIES } from '../content/catalog.js';
@@ -600,17 +593,47 @@ export function DeleteResearchSpaceDialog({space,onClose,onDelete}){
  </Modal>;
 }
 
+function SpaceTaskDialog({space,folder,actor,onStart,onClose}){
+ const formId=useId();
+ const [folderId,setFolderId]=useState(folder==='all'?DEFAULT_PROJECT_FOLDER.id:folder);
+ const [topic,setTopic]=useState('');
+ const hasFolder=space.folders.some(group=>group.id===folderId);
+ const valid=hasFolder && Boolean(topic.trim());
+ function submit(event){
+  event.preventDefault();
+  if(!valid)return;
+  onStart({text:topic.trim(),space:space.id,origin:{folderId},author:actor.name});
+ }
+ return <Modal title="创建新任务" className="sp-modal-large-title workSettingsModal workTaskModal" onClose={onClose}
+  footer={<div className="workSettingsSaveActions">
+   <Button onClick={onClose}>取消</Button>
+   <Button variant="primary" type="submit" form={formId} disabled={!valid}>开始对话</Button>
+  </div>}>
+  <form id={formId} className="workSettingsForm" onSubmit={submit}>
+   <WorkspaceSelect label="选择项目分组" showLabel value={hasFolder?folderId:''} onChange={setFolderId}
+    placeholder="请选择项目分组" options={space.folders.map(group=>({
+     value:group.id,
+     label:<><Folder size={16} strokeWidth={1.7} aria-hidden="true"/><span title={group.name}>{group.name}</span></>
+    }))}/>
+   <label className="sp-field"><span>研究主题内容</span>
+    <textarea rows={2} required value={topic} placeholder="输入研究问题" onChange={event=>setTopic(event.target.value)}/>
+   </label>
+  </form>
+ </Modal>;
+}
+
 export function ResearchSpaceSettings({space,onSave,onClose,onToast,onDelete}){
  const formId=useId();
  const privacyTitleId=useId();
  const descriptionId=useId();
- const [name,setName]=useState(space.name);
- const [goal,setGoal]=useState(space.goal || '');
- const [isPrivate,setIsPrivate]=useState(Boolean(space.isPrivate));
+ const creating=!space;
+ const [name,setName]=useState(space?.name || '');
+ const [goal,setGoal]=useState(space?.goal || '');
+ const [isPrivate,setIsPrivate]=useState(Boolean(space?.isPrivate));
  const [removed,setRemoved]=useState([]);
  const [confirmDelete,setConfirmDelete]=useState(false);
- const members=spaceMembers(space).filter(member=>!removed.some(entry=>memberKey(entry)===memberKey(member)));
- const owner=space.members.find(member=>member.id===spaceOwnerId(space)) || space.members[0];
+ const members=creating?[]:spaceMembers(space).filter(member=>!removed.some(entry=>memberKey(entry)===memberKey(member)));
+ const owner=creating?null:space.members.find(member=>member.id===spaceOwnerId(space)) || space.members[0];
  async function copyInvite(){
   const link=new URL(sitePath('/workspace/research-space/'+space.id)+'?invite=1',window.location.href).href;
   try{
@@ -626,8 +649,11 @@ export function ResearchSpaceSettings({space,onSave,onClose,onToast,onDelete}){
   onSave({name:name.trim(),goal:goal.trim(),isPrivate},removed);
  }
  if(confirmDelete)return <DeleteResearchSpaceDialog space={space} onClose={()=>setConfirmDelete(false)} onDelete={onDelete}/>;
- return <Modal title="科研空间设置" className="sp-modal-large-title workSettingsModal" onClose={onClose}
-  footer={<div className="workSettingsActions">
+ return <Modal title={creating?"新建科研空间":"科研空间设置"} className="sp-modal-large-title workSettingsModal" onClose={onClose}
+  footer={creating?<div className="workSettingsSaveActions">
+   <Button onClick={onClose}>取消</Button>
+   <Button variant="primary" type="submit" form={formId} disabled={!name.trim()}><Plus size={16}/>创建空间</Button>
+  </div>:<div className="workSettingsActions">
    <Button variant="ghost" className="workSettingsDelete" onClick={()=>setConfirmDelete(true)}><Trash2 size={16} strokeWidth={1.65} aria-hidden="true"/>删除空间</Button>
    <div className="workSettingsSaveActions">
     <Button onClick={copyInvite}><UserPlus size={16} strokeWidth={1.65} aria-hidden="true"/>邀请新成员</Button>
@@ -635,8 +661,8 @@ export function ResearchSpaceSettings({space,onSave,onClose,onToast,onDelete}){
    </div>
   </div>}>
   <form id={formId} className="workSettingsForm" onSubmit={submit}>
-   <label className="sp-field"><span>空间名称</span><input required value={name} onChange={event=>setName(event.target.value)}/></label>
-   <label className="sp-field"><span>研究目标</span><textarea rows={2} placeholder="填写研究目标" value={goal} onChange={event=>setGoal(event.target.value)}/></label>
+   <label className="sp-field"><span>空间名称</span><input required placeholder="例如：临床队列研究" value={name} onChange={event=>setName(event.target.value)}/></label>
+   <label className="sp-field"><span>研究目标</span><textarea rows={2} placeholder={creating?'例如：制作风险预测模型':'填写研究目标'} value={goal} onChange={event=>setGoal(event.target.value)}/></label>
    <div className="workPrivacySetting">
     <div><h3 id={privacyTitleId}>隐私安全设置</h3>
      <p id={descriptionId}>开启开关后，空间成员下载文件，需经过所有者审批</p>
@@ -644,7 +670,7 @@ export function ResearchSpaceSettings({space,onSave,onClose,onToast,onDelete}){
     <button type="button" className="workPrivacySwitch" role="switch" aria-labelledby={privacyTitleId} aria-describedby={descriptionId}
      aria-checked={isPrivate} onClick={()=>setIsPrivate(value=>!value)}><span/></button>
    </div>
-   <section className="workSettingsMembers" aria-label="空间成员">
+   {!creating&&<section className="workSettingsMembers" aria-label="空间成员">
     <h3>空间成员 <span>{members.length}</span></h3>
     <ul className="workMemberChoices">
      {members.map((member,index)=><li key={member.id??member.name}>
@@ -659,7 +685,7 @@ export function ResearchSpaceSettings({space,onSave,onClose,onToast,onDelete}){
       }}><MinusCircle size={16} strokeWidth={1.65} aria-hidden="true"/></IconButton>}
      </li>)}
     </ul>
-   </section>
+   </section>}
   </form>
  </Modal>;
 }

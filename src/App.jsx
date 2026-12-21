@@ -61,7 +61,7 @@ import { conversationDemoHistory, conversationDemosPath, conversationSceneId, co
 import { downloadConversation } from './content/conversation-transcript.js';
 import { ResearchConversation, ResearchConversationDemo, makeSession } from './design-system/ResearchConversation.jsx';
 import { ResearchSpaces, ResearchSpaceSettings, applyResearchSpaceSettings, initialResearchSpaces, rememberOriginalSpaceDeletion, researchSpaceFiles, spaceMembers } from './design-system/ResearchSpaces.jsx';
-import { researchRecordFolderId, spaceMemberPreview, spaceOwnerId, spaceOwnerPreview, useSpaceDownloadRequests } from './design-system/space-access.js';
+import { addSpaceLog, DEFAULT_PROJECT_FOLDER, researchRecordFolderId, spaceMemberPreview, spaceOwnerId, spaceOwnerPreview, useSpaceDownloadRequests } from './design-system/space-access.js';
 import { ComposerSources } from './design-system/composer-sources.js';
 import { ContributionPage } from './design-system/ContributionPage.jsx';
 import { CapabilityCase } from './design-system/CapabilityCase.jsx';
@@ -735,7 +735,10 @@ export function App() {
 
   function startTask(data={}) {
     if (!requireCapabilityAccess(data.ability)) return false;
-    const session=makeSession(data);setLocalSessions(items=>[session,...items]);navigate('/workspace/chats/'+session.id);
+    const session=makeSession(data);
+    if(data.author)session.author=data.author;
+    setLocalSessions(items=>[session,...items]);
+    navigate('/workspace/chats/'+session.id);
   }
   function spaceAction(type,item){
     if(!item)return;
@@ -772,6 +775,19 @@ export function App() {
       showToast('空间已删除，文件仍可在「我的文件库」中查看');
       if(path.startsWith('/workspace/research-space/'+item.id))navigate('/workspace/research-space');
     }
+  }
+  function openNewSpace(){
+    if(memberPreview)return navigate('/workspace/research-space');
+    setMobileOpen(false);
+    setSpaceSettingsId('new');
+  }
+  function createSpace(settings){
+    const id=crypto.randomUUID();
+    const space={id,ownerId:spaceActor.id,...settings,members:[{...spaceActor,role:'管理员'}],capabilityIds:[],folders:[DEFAULT_PROJECT_FOLDER],files:[]};
+    const created=addSpaceLog(space,spaceActor,'创建科研空间',settings.name,Date.now());
+    setSpaces(current=>[...current,created]);
+    setSpaceSettingsId(null);
+    navigate('/workspace/research-space/'+id);
   }
   function saveSpaceSettings(settings,removed){
     const date=Date.now();
@@ -910,8 +926,8 @@ export function App() {
     if (path === "/workspace/topic-selection") return <ServicePage key="topic" kind="topic" onDemo={openTaskCaseDemo} onStart={startTask} onToast={showToast} />;
     if (path === "/workspace/grant-application") return <ServicePage key="grant" kind="grant" onDemo={openTaskCaseDemo} onStart={startTask} onToast={showToast} />;
     if (path === "/workspace/scientific-drawing") return <DrawingPage onStart={startTask} onOpenChat={() => navigate("/workspace/chats/e9dd87e0-b232-479d-b0a9-5ba249a76a78")} onToast={showToast} />;
-    if (path === "/workspace/research-space") return <ResearchSpaces spaces={accessibleSpaces} actor={spaceActor} onSpaces={setSpaces} sessions={localSessions} onNavigate={navigate} onToast={showToast} fileCount={libraryFileCount}/>;
-    if (path.startsWith("/workspace/research-space/")) return <ResearchSpaces key={path} spaces={accessibleSpaces} actor={spaceActor} onSettings={setSpaceSettingsId} requests={downloadRequests} onRequestDownload={requestSpaceDownload} onSpaces={setSpaces} sessions={localSessions} attachmentLibrary={attachmentLibrary} onNavigate={navigate} spaceId={path.split('/').at(-1)} onToast={showToast}/>;
+    if (path === "/workspace/research-space") return <ResearchSpaces spaces={accessibleSpaces} actor={spaceActor} onSpaces={setSpaces} sessions={localSessions} onNavigate={navigate} onToast={showToast} fileCount={libraryFileCount} onNewSpace={openNewSpace}/>;
+    if (path.startsWith("/workspace/research-space/")) return <ResearchSpaces key={path} spaces={accessibleSpaces} actor={spaceActor} onSettings={setSpaceSettingsId} onStart={startTask} requests={downloadRequests} onRequestDownload={requestSpaceDownload} onSpaces={setSpaces} sessions={localSessions} attachmentLibrary={attachmentLibrary} onNavigate={navigate} spaceId={path.split('/').at(-1)} onToast={showToast}/>;
     if (path === "/workspace/workflows") return <CapabilityStore onRecommend={task=>startTask({text:task.name,origin:{category:task.category}})} key="legacy-agents" kind="agent" onNavigate={navigate} onToast={showToast}/>;
     if (path.startsWith("/workspace/workflows/template/")) {
       const sourceId=path.split('/')[4],item=capabilityById(sourceId);
@@ -1058,7 +1074,7 @@ export function App() {
 
   return (
     <ComposerSources.Provider value={composerSources}>
-    <BusinessFrame path={path} inlineChatNavigation={Boolean(activeConversationScene || demo)} filePreviewOpen={Boolean(currentFile)} account={spaceActor} approvalCount={pendingApprovalCount} accountTier={tier} accountQuotaRemaining={hasBillingMembership ? (resetUsed ? 100 : SAMPLE_QUOTA_REMAINING) : null} collapsed={collapsed} mobileOpen={mobileOpen} onCollapsed={setCollapsed} onMobileOpen={setMobileOpen} onNavigate={navigate} onSearch={() => setSearchOpen(true)} onNotice={showToast} sessions={demoHistory} onSessionAction={sessionAction} onSpaceAction={spaceAction} spaces={accessibleSpaces}>
+    <BusinessFrame path={path} inlineChatNavigation={Boolean(activeConversationScene || demo)} filePreviewOpen={Boolean(currentFile)} account={spaceActor} approvalCount={pendingApprovalCount} accountTier={tier} accountQuotaRemaining={hasBillingMembership ? (resetUsed ? 100 : SAMPLE_QUOTA_REMAINING) : null} collapsed={collapsed} mobileOpen={mobileOpen} onCollapsed={setCollapsed} onMobileOpen={setMobileOpen} onNavigate={navigate} onSearch={() => setSearchOpen(true)} onNotice={showToast} sessions={demoHistory} onSessionAction={sessionAction} onSpaceAction={spaceAction} onNewSpace={openNewSpace} spaces={accessibleSpaces}>
       <ConversationDemos activeScene={activeConversationScene} launch={conversationLaunch} getDelivery={scene => getChatDelivery(conversationSceneId(scene), true)}
         getTitle={getDemoTitle} onBack={exitCapabilityDemo} onOpenNav={openConversationNavigation} onShare={openConversationShare}
         onOpenDemo={scene => navigate('/workspace/chats/' + conversationSceneId(scene), { state: { conversationDemoEntry: true } })}
@@ -1066,6 +1082,7 @@ export function App() {
       {!activeConversationScene && (isChat ? renderChat() : isStore ? <SecondaryPageShell key={path} path={path} firstLevel onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell> : isFirstLevel ? <div className={cx("page-scroll",isHome&&"ds-business-home-scroll","ds-first-level")} ref={scrollRef}>{renderStandard()}</div> : <SecondaryPageShell key={path} path={path} onNavigate={navigate} onToast={showToast} scrollRef={scrollRef}>{renderStandard()}</SecondaryPageShell>)}
       {currentFile && <ConversationFilePreview key={currentFile.file.id} file={currentFile.file} demoReport={currentFile.demoReport}
         onNotice={showToast} onClose={() => setFilePreview(null)}/>}
+      {spaceSettingsId==='new'&&!memberPreview&&<ResearchSpaceSettings onSave={createSpace} onClose={()=>setSpaceSettingsId(null)}/>}
       {settingsSpace&&<ResearchSpaceSettings key={settingsSpace.id} space={settingsSpace} onSave={saveSpaceSettings} onClose={()=>setSpaceSettingsId(null)} onToast={showToast} onDelete={()=>spaceAction('delete',settingsSpace)}/>}
       {searchOpen ? <HistorySearch sessions={searchableHistory} onClose={() => setSearchOpen(false)} onChoose={item=>{setSearchOpen(false);navigate("/workspace/chats/"+item.id,{state:{conversationDemoEntry:true}});}}/> : null}
       {conversationShare && <Modal title="分享对话" onClose={() => setConversationShare(null)}>

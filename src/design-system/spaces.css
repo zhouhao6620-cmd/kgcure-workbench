@@ -128,10 +128,3 @@
   .ds-space-entry,
   .ds-space-create-entry { min-height: 218px; padding: 18px 20px; }
 }
-
-.ds-space-dialog-form .sp-field > span {
-  color: var(--ds-ink);
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: 600;
-}

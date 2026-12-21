@@ -178,6 +178,24 @@
 }
 .workSettingsForm .sp-field input { min-height:44px; }
 .workSettingsForm .sp-field textarea { min-height:68px; }
+.workTaskModal .sp-field textarea { min-height:96px; }
+.workTaskModal .ds-field-select-trigger { min-height:44px; padding-inline:11px; }
+.workTaskModal .ds-field-select-trigger > svg { color:var(--ds-secondary); }
+.workTaskModal .ds-field-select-trigger[aria-expanded=true] { border-color:var(--ds-primary); }
+.workTaskModal .ds-field-select-trigger[aria-expanded=true] > svg { transform:rotate(180deg); }
+.workTaskModal .ds-field-select button > span { display:flex; align-items:center; gap:9px; min-width:0; }
+.workTaskModal .ds-field-select button > span svg { color:var(--ds-secondary); flex:none; }
+.workTaskModal .ds-field-select button > span span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.workTaskModal .ds-field-select-menu { width:100%; max-width:100%; max-height:146px; overscroll-behavior:contain; }
+.workTaskModal .ds-field-select-menu button[aria-checked=true] {
+ color:var(--ds-primary); background:#f0f4ff; font-weight:500;
+}
+.workTaskModal .ds-field-select-menu button[aria-checked=true] svg { color:inherit; }
+.workTaskModal .ds-field-select-menu button:focus-visible { outline-offset:-2px; }
+@media (min-height:460px) {
+ .workTaskModal .sp-modal-body { overflow:visible; }
+ .workTaskModal .ds-field-select-menu { max-height:214px; }
+}
 .workPrivacySetting {
  display:flex; align-items:center; justify-content:space-between; gap:16px;
 }
@@ -250,6 +268,8 @@
 .workApprovalActions .workRecordContributor { width:auto; max-width:128px; margin-inline-end:4px; }
 @media (max-width:480px) {
  .workSettingsForm { gap:18px; }
+ .workTaskModal .ds-field-select-menu button { min-height:32px; padding-block:5px; }
+ .workTaskModal .ds-field-select-menu { max-height:min(202px,40dvh); }
  .workSettingsModal .sp-modal-body { padding-block:10px 22px; }
  .workMemberChoices { column-gap:12px; }
  .workMemberChoices > li { gap:5px; }
